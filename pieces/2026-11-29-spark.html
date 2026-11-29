@@ -1,0 +1,69 @@
+<section data-date='2026-11-29' data-type='spark'>
+<style>
+#s{background:#08060f;margin:0;padding:0;line-height:0;cursor:crosshair}
+#s canvas{width:100%;max-width:480px;display:block;margin:auto}
+</style>
+<div id=s><canvas id=c width=480 height=300></canvas></div>
+<script>
+(function(){
+var c=document.getElementById('c'),x=c.getContext('2d'),W=480,H=300,
+P=[['FLINT','STEEL','SPARK'],['SALT','WATER','SEA'],['NIGHT','DAY','DUSK'],['I','YOU','WE'],['GRIEF','LOVE','LIFE']],
+k=0,ax=70,ay=50,mx=70,my=50,m=0,ps=[],R=Math.random;
+c.onmousemove=function(e){
+ if(m)return;
+ var r=c.getBoundingClientRect();
+ mx=(e.clientX-r.left)/r.width*W;
+ my=(e.clientY-r.top)/r.height*H;
+};
+c.onclick=function(){
+ if(m){k=(k+1)%P.length;m=0;ps=[];ax=70;ay=50;mx=70;my=50}
+ else{mx=W/2;my=H/2}
+};
+function T(s,X,Y,col,a,sz){
+ x.globalAlpha=a;x.fillStyle=col;
+ x.font='bold '+sz+'px monospace';
+ x.fillText(s,X,Y);
+}
+function f(){
+ var w=P[k],A=w[0],B=w[1],C=w[2];
+ x.globalCompositeOperation='source-over';
+ x.globalAlpha=.22;x.fillStyle='#08060f';x.fillRect(0,0,W,H);
+ x.textAlign='center';x.textBaseline='middle';
+ x.font='bold 44px monospace';
+ var wa=x.measureText(A).width,wb=x.measureText(B).width;
+ if(!m){
+  ax+=(mx-ax)*.07;ay+=(my-ay)*.07;
+  var bx=W-ax,by=H-ay,gap=bx-ax-(wa+wb)/2;
+  if(gap<0&&Math.abs(by-ay)<30){
+   m=.01;
+   for(var i=0;i<90;i++){
+    var a=R()*6.283,v=R()*5+1;
+    ps.push({x:W/2,y:H/2,u:Math.cos(a)*v,v:Math.sin(a)*v,l:1,h:i%2?'#08f':'#f80'});
+   }
+  }else{
+   var n=Math.max(0,1-gap/260);
+   x.globalCompositeOperation='lighter';
+   x.strokeStyle='#8af';x.globalAlpha=n*.6;x.lineWidth=1+n*5;
+   x.beginPath();x.moveTo(ax+wa/2,ay);
+   x.quadraticCurveTo(W/2,H/2+(R()-.5)*n*40,bx-wb/2,by);x.stroke();
+   T(A,ax,ay,'#08f',1,44);
+   T(B,bx,by,'#f80',1,44);
+  }
+ }
+ if(m){
+  m=Math.min(1,m+.015);
+  x.globalCompositeOperation='lighter';
+  T(C,W/2,H/2,'#fff',m,44+m*30);
+  ps.forEach(function(p){
+   p.x+=p.u;p.y+=p.v;p.u*=.96;p.v*=.96;p.l-=.012;
+   if(p.l>0){x.globalAlpha=p.l;x.fillStyle=p.h;x.fillRect(p.x,p.y,2,2)}
+  });
+ }
+ x.globalCompositeOperation='source-over';
+ T(m?'click: again':'move to meet · click to collide',W/2,H-14,'#789',.7,11);
+ requestAnimationFrame(f);
+}
+f();
+})();
+</script>
+</section>
