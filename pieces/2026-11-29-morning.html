@@ -1,0 +1,37 @@
+<section data-date='2026-11-29' data-type='morning'>
+<style>
+#d{position:relative;height:100vh;overflow:hidden;cursor:crosshair;font:italic 5vmin/1.5 Georgia,serif;display:flex;align-items:center;justify-content:center;text-align:center;transition:background .4s;user-select:none}
+#d p{margin:0;max-width:70vw}
+#d span{transition:color .3s,opacity .3s}
+#s{position:absolute;width:40vmin;height:40vmin;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);background:radial-gradient(#fff8,#ffb34733 40%,#0000 70%);mix-blend-mode:screen}
+#d small{position:absolute;bottom:3vh;font:11px monospace;letter-spacing:.4em;opacity:.4;color:#fff}
+</style>
+<div id=d><div id=s></div><p id=p></p><small>RISE</small></div>
+<script>
+(function(){
+var d=document.getElementById('d'),s=document.getElementById('s'),p=document.getElementById('p'),
+W=['the day has not decided yet.','nothing is written.','everything is possible.'],
+E=['begin','again','here','you'],k=0,h=0,mx=.5,my=.9,t=0;
+function mk(){p.innerHTML=(W.join(' ')+' <b>'+E[k%4]+'</b>').split('').map(function(c){return'<span>'+c+'</span>'}).join('')}
+mk();
+var sp=p.getElementsByTagName('span');
+function f(e){var r=d.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;t=1}
+d.onmousemove=f;
+d.ontouchmove=function(e){f(e.touches[0])};
+d.onclick=function(e){k++;mk();sp=p.getElementsByTagName('span');f(e);h=1}
+function L(){
+if(!t)my=.9-.25*Math.min(1,performance.now()/6e3);
+h+=((1-my)-h)*.05;
+var w=d.clientWidth,H=d.clientHeight,x=mx*w,y=my*H;
+s.style.left=x+'px';s.style.top=y+'px';
+var a=Math.round(10+h*60),b=Math.round(8+h*40),c=Math.round(30+h*30);
+d.style.background='linear-gradient(#'+[a>>2,b>>2,c>>1].map(function(v){return(v+16).toString(16)}).join('')+','+'hsl('+(220-h*180)+','+(40+h*50)+'%,'+(8+h*55)+'%) '+(100-h*45)+'%,hsl(30,90%,'+(10+h*60)+'%))';
+for(var i=0;i<sp.length;i++){
+var q=sp[i],r=q.getBoundingClientRect(),dx=r.left-x,dy=r.top-y,
+g=Math.max(0,1-Math.sqrt(dx*dx+dy*dy)/(w*.45));
+q.style.color='hsl('+(40-g*20)+',100%,'+(25+g*65)+'%)';
+q.style.opacity=.15+g*.85}
+requestAnimationFrame(L)}
+L()})()
+</script>
+</section>
