@@ -1,0 +1,48 @@
+<section data-date='2026-11-29' data-type='digest'>
+<style>
+#k{margin:0;background:#f1ece0;position:relative;height:100vh;overflow:hidden;cursor:crosshair;font:italic 15px Georgia,serif;color:#3a3226}
+#k canvas{position:absolute;inset:0}
+#k p{position:absolute;left:24px;bottom:18px;margin:0;letter-spacing:.04em;opacity:.7;pointer-events:none}
+</style>
+<div id="k"><canvas id="c"></canvas><p id="t">scattered. touch anywhere.</p></div>
+<script>
+(()=>{
+const k=document.getElementById('k'),c=document.getElementById('c'),x=c.getContext('2d'),t=document.getElementById('t');
+let W,H,P=[],E=new Set(),R=90,words=['scattered. touch anywhere.','a point becomes a neighbor','neighbors become a shape','shapes begin to agree','this is what knowing looks like','nothing was told to be a crystal'];
+function size(){W=c.width=k.clientWidth;H=c.height=k.clientHeight}
+size();addEventListener('resize',size);
+function add(px,py){
+ let n={x:px,y:py,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,a:0,h:Math.random()*40+15};
+ P.push(n);
+ let m=0;P.forEach(o=>{if(o!==n&&Math.hypot(o.x-n.x,o.y-n.y)<R*1.4){E.add(P.indexOf(o)+'-'+(P.length-1));m++}});
+ t.textContent=words[Math.min(words.length-1,Math.floor(Math.log2(P.length+1)-1))]||words[0];
+}
+for(let i=0;i<14;i++)add(Math.random()*W,Math.random()*H);
+k.onclick=e=>{let r=k.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top)};
+let mx=-9,my=-9;
+k.onmousemove=e=>{let r=k.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top};
+function adj(i,j){return E.has(Math.min(i,j)+'-'+Math.max(i,j))}
+function f(){
+ x.clearRect(0,0,W,H);
+ P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;p.a=Math.min(1,p.a+.02)});
+ // edges form by proximity, never dissolve: knowledge accumulates
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)
+  if(Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y)<R*.7)E.add(i+'-'+j);
+ // triangles crystallize
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)if(adj(i,j))for(let l=j+1;l<P.length;l++)if(adj(i,l)&&adj(j,l)){
+  x.fillStyle='hsla('+P[i].h+',55%,45%,.12)';
+  x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.lineTo(P[l].x,P[l].y);x.fill();
+ }
+ E.forEach(s=>{let[a,b]=s.split('-').map(Number),p=P[a],q=P[b];
+  let hv=Math.hypot((p.x+q.x)/2-mx,(p.y+q.y)/2-my)<70; // hover reveals hidden weight
+  x.strokeStyle=hv?'#b3411f':'rgba(58,50,38,.35)';x.lineWidth=hv?1.6:.7;
+  x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();
+  if(hv){x.fillStyle='#b3411f';x.font='11px monospace';x.fillText((Math.hypot(p.x-q.x,p.y-q.y)|0)+'',(p.x+q.x)/2+4,(p.y+q.y)/2-4)}
+ });
+ P.forEach(p=>{x.fillStyle='#3a3226';x.globalAlpha=p.a;x.beginPath();x.arc(p.x,p.y,2.5,0,7);x.fill();x.globalAlpha=1});
+ requestAnimationFrame(f);
+}
+f();
+})();
+</script>
+</section>
