@@ -1,0 +1,26 @@
+<section data-date='2026-11-30' data-type='morning'>
+<style>
+#d{position:relative;height:100vh;min-height:420px;overflow:hidden;cursor:crosshair;font:italic 22px/1.4 Georgia,serif;color:#fff;background:linear-gradient(0deg,hsl(var(--a),80%,calc(30% + var(--h)*55%)) 0,hsl(calc(var(--a) + 190),45%,calc(6% + var(--h)*70%)) 85%)}
+#d i{position:absolute;left:var(--x);bottom:calc(var(--h)*60% - 60px);width:120px;height:120px;margin-left:-60px;border-radius:50%;background:#fff6c8;box-shadow:0 0 calc(40px + var(--h)*160px) calc(var(--h)*60px) hsla(40,100%,70%,.6);opacity:calc(.2 + var(--h))}
+#d p{position:absolute;margin:0;transform:translate(-50%,-50%);opacity:0;animation:u 5s forwards;mix-blend-mode:difference;pointer-events:none}
+#d b{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:11px monospace;letter-spacing:.4em;opacity:.5}
+@keyframes u{20%{opacity:1}to{opacity:0;margin-top:-80px}}
+</style>
+<div id=d style="--h:0;--x:50%;--a:250"><i></i><b>NOTHING IS WRITTEN YET</b></div>
+<script>
+(function(){
+var d=document.getElementById('d'),w='begin|again|now|yet|open|light|unmarked|enough|you'.split('|'),n=0;
+d.onmousemove=function(e){
+var r=d.getBoundingClientRect();
+d.style.setProperty('--h',Math.max(0,Math.min(1,1-(e.clientY-r.top)/r.height)));
+d.style.setProperty('--x',(e.clientX-r.left)+'px')};
+d.onclick=function(e){
+var r=d.getBoundingClientRect(),p=document.createElement('p');
+p.textContent=w[n++%w.length];
+p.style.left=e.clientX-r.left+'px';p.style.top=e.clientY-r.top+'px';
+d.appendChild(p);
+d.style.setProperty('--a',(n*37+250)%360);
+setTimeout(function(){p.remove()},5000)};
+})();
+</script>
+</section>
