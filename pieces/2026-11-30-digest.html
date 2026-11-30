@@ -1,0 +1,42 @@
+<section data-date='2026-11-30' data-type='digest'>
+<style>
+.cx{position:relative;background:#efe8d8;height:100vh;overflow:hidden;cursor:crosshair;font:italic 15px Georgia,serif;color:#2b2a26}
+.cx canvas{display:block;width:100%;height:100%}
+.cx p{position:absolute;left:24px;bottom:18px;margin:0;letter-spacing:.08em;opacity:.55;transition:opacity 2s}
+</style>
+<div class="cx"><canvas></canvas><p>touch the paper</p></div>
+<script>
+(()=>{
+const w=document.currentScript.previousElementSibling,c=w.querySelector('canvas'),x=c.getContext('2d'),p=w.querySelector('p');
+let W,H,N=[],D=[],m={x:-9,y:-9},R=130,
+words='almost a pattern,a margin note,the third time,what stayed,a quiet rule,rhyme,habit,proof,weight,return,this is how a map begins,nobody planned this'.split(',');
+const rs=()=>{W=c.width=w.clientWidth;H=c.height=w.clientHeight};rs();addEventListener('resize',rs);
+const add=(a,b)=>{N.push({x:a,y:b,t:0,w:words[N.length%words.length],h:210+N.length*17%90})};
+for(let i=0;i<60;i++)D.push({x:Math.random()*W,y:Math.random()*H,a:Math.random()*6.28});
+w.onclick=e=>{let r=c.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top);p.style.opacity=0;p.textContent=N.length+' known'};
+w.onmousemove=e=>{let r=c.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top}};
+const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+(function f(){
+x.fillStyle='rgba(239,232,216,.25)';x.fillRect(0,0,W,H);
+// dust drifts; drawn to nearest knowledge, absorbed to become structure
+D.forEach(q=>{q.a+=(Math.random()-.5)*.4;q.x+=Math.cos(q.a)*.6;q.y+=Math.sin(q.a)*.6;
+ let n=N.reduce((s,k)=>!s||d(q,k)<d(q,s)?k:s,0);
+ if(n&&d(q,n)<R*1.4){q.x+=(n.x-q.x)*.01;q.y+=(n.y-q.y)*.01;if(d(q,n)<6){n.t+=.15;q.x=Math.random()*W;q.y=Math.random()*H}}
+ q.x=(q.x+W)%W;q.y=(q.y+H)%H;
+ x.fillStyle='rgba(43,42,38,.35)';x.fillRect(q.x,q.y,1.5,1.5)});
+// triangles crystallize
+for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++)if(d(N[i],N[j])<R)for(let k=j+1;k<N.length;k++)
+ if(d(N[i],N[k])<R&&d(N[j],N[k])<R){x.fillStyle=`hsla(${N[i].h},55%,45%,.07)`;
+ x.beginPath();x.moveTo(N[i].x,N[i].y);x.lineTo(N[j].x,N[j].y);x.lineTo(N[k].x,N[k].y);x.fill()}
+// edges
+x.lineWidth=.7;
+for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){let l=d(N[i],N[j]);
+ if(l<R){x.strokeStyle=`rgba(43,42,38,${(1-l/R)*.7})`;x.beginPath();x.moveTo(N[i].x,N[i].y);x.lineTo(N[j].x,N[j].y);x.stroke()}}
+// nodes; hover reveals hidden layer
+N.forEach(n=>{let r=3+n.t;x.fillStyle=`hsl(${n.h},60%,38%)`;x.beginPath();x.arc(n.x,n.y,r,0,6.28);x.fill();
+ if(d(n,m)<45){x.fillStyle='#2b2a26';x.font='italic 15px Georgia';x.fillText(n.w+' · '+n.t.toFixed(1),n.x+10,n.y-8);
+  x.strokeStyle=`hsl(${n.h},60%,38%)`;x.strokeRect(n.x-r-5,n.y-r-5,2*r+10,2*r+10)}});
+requestAnimationFrame(f)})();
+})()
+</script>
+</section>
