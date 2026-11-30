@@ -1,0 +1,42 @@
+<section data-date='2026-11-30' data-type='spark'>
+<style>
+#c{background:#07070c;display:block;width:100%;height:320px;cursor:crosshair}
+.t{font:11px/1.4 Georgia,serif;color:#8a8aa0;text-align:center;background:#07070c;margin:0;padding:6px;letter-spacing:.2em}
+</style>
+<canvas id="c" width="640" height="320"></canvas>
+<p class="t">move to carry one. click to throw two at each other.</p>
+<script>
+(()=>{
+const c=document.getElementById('c'),x=c.getContext('2d'),W=640,H=320;
+let B=[],S=[],m=null,T=0;
+const R=Math.random;
+const mk=(px,py,vx,vy,h)=>B.push({x:px,y:py,vx,vy,h,r:7+R()*5});
+for(let i=0;i<8;i++)mk(R()*W,R()*H,R()*2-1,R()*2-1,i%2?200:20);
+c.onmousemove=e=>{const q=c.getBoundingClientRect();m=[(e.clientX-q.left)*W/q.width,(e.clientY-q.top)*H/q.height]};
+c.onmouseleave=()=>m=null;
+c.onclick=e=>{const q=c.getBoundingClientRect(),px=(e.clientX-q.left)*W/q.width,py=(e.clientY-q.top)*H/q.height;
+mk(px-90,py,2.5,0,20);mk(px+90,py,-2.5,0,200)};
+function boom(a,b){
+const h=(a.h+b.h)/2+(Math.abs(a.h-b.h)>100?140:0),px=(a.x+b.x)/2,py=(a.y+b.y)/2;
+for(let i=0;i<24;i++){const t=R()*6.28,s=R()*3;S.push({x:px,y:py,vx:Math.cos(t)*s,vy:Math.sin(t)*s,l:1,h:h%360})}
+B.splice(B.indexOf(a),1);B.splice(B.indexOf(b),1);
+mk(px,py,(a.vx+b.vx)/2,(a.vy+b.vy)/2,h%360);
+B[B.length-1].r=Math.min(a.r+b.r,22);B[B.length-1].s=1}
+function f(){
+x.fillStyle='rgba(7,7,12,.18)';x.fillRect(0,0,W,H);
+T++;
+if(m&&B[0]){const a=B[0];a.vx+=(m[0]-a.x)*.01;a.vy+=(m[1]-a.y)*.01;a.vx*=.95;a.vy*=.95}
+for(const a of B){a.x+=a.vx;a.y+=a.vy;
+if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1}
+for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){
+const a=B[i],b=B[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+if(d<70&&a.h!=b.h){x.strokeStyle=`hsla(${(a.h+b.h)/2},80%,65%,${1-d/70})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+if(d<a.r+b.r&&a.h!=b.h&&B.length>2){boom(a,b);return requestAnimationFrame(f)}}
+for(const a of B){x.fillStyle=`hsl(${a.h},85%,60%)`;x.beginPath();x.arc(a.x,a.y,a.r,0,6.28);x.fill()}
+for(const s of S){s.x+=s.vx;s.y+=s.vy;s.l-=.02;x.fillStyle=`hsla(${s.h},90%,70%,${Math.max(s.l,0)})`;x.fillRect(s.x,s.y,2,2)}
+S=S.filter(s=>s.l>0);
+if(T%240==0&&B.length<6){mk(0,R()*H,2,R()-.5,20);mk(W,R()*H,-2,R()-.5,200)}
+requestAnimationFrame(f)}
+f()})();
+</script>
+</section>
