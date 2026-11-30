@@ -1,0 +1,33 @@
+<section data-date='2026-11-29' data-type='reflection'>
+<style>
+.nt{position:relative;height:100vh;background:linear-gradient(#0b1026,#1b1633 70%,#2d1f3d);overflow:hidden;cursor:crosshair;font:italic 20px Georgia,serif;color:#e8e2cf}
+.nt canvas{position:absolute;inset:0;width:100%;height:100%}
+.nt p{position:absolute;bottom:7%;width:100%;text-align:center;margin:0;opacity:.35;letter-spacing:.3em;font-size:14px;transition:opacity 3s}
+</style>
+<div class="nt"><canvas></canvas><p>the day is complete</p></div>
+<script>
+(()=>{
+const d=document.currentScript.previousElementSibling,c=d.querySelector('canvas'),x=c.getContext('2d'),p=d.querySelector('p');
+const W=['rest','enough','still','soft','done','breathe','dark','held','tomorrow','sleep'];
+let w,h,m={x:-9,y:-9},S=[],t=0;
+const add=(X,Y,l)=>S.push({x:X,y:Y,r:Math.random()*2+.6,b:0,ph:Math.random()*9,l});
+function rs(){w=c.width=d.clientWidth;h=c.height=d.clientHeight}
+rs();addEventListener('resize',rs);
+for(let i=0;i<60;i++)add(Math.random()*w,Math.random()*h*.85);
+d.onclick=e=>{const r=c.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top,W[S.length%W.length]);p.style.opacity=0};
+d.onmousemove=e=>{const r=c.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top}};
+(function f(){
+t+=.02;x.clearRect(0,0,w,h);x.textAlign='center';
+let n=S.filter(s=>Math.hypot(s.x-m.x,s.y-m.y)<130);
+for(let i=0;i<n.length;i++)for(let j=i+1;j<n.length;j++){
+x.strokeStyle='rgba(232,226,207,.25)';x.beginPath();x.moveTo(n[i].x,n[i].y);x.lineTo(n[j].x,n[j].y);x.stroke()}
+for(const s of S){
+s.b+=(1-s.b)*.02;
+const g=Math.hypot(s.x-m.x,s.y-m.y)<130?1:0,a=s.b*(.5+.3*Math.sin(t+s.ph)+g*.3);
+x.fillStyle='rgba(255,244,214,'+a+')';x.shadowColor='#ffe9a8';x.shadowBlur=g?14:4;
+x.beginPath();x.arc(s.x,s.y,s.r+g,0,7);x.fill();
+if(s.l){x.shadowBlur=0;x.font='italic 16px Georgia';x.fillText(s.l,s.x,s.y-12)}}
+requestAnimationFrame(f)})();
+})();
+</script>
+</section>
