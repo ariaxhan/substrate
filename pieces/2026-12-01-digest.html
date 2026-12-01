@@ -1,0 +1,43 @@
+<section data-date='2026-12-01' data-type='digest'>
+<style>
+#t{position:relative;background:#f1ece0;height:100vh;overflow:hidden;cursor:crosshair;font:italic 15px Georgia,serif;color:#1c2b3a}
+#t canvas{position:absolute;inset:0}
+#t p{position:absolute;left:24px;bottom:18px;margin:0;letter-spacing:.08em;opacity:.7;pointer-events:none}
+</style>
+<div id=t><canvas></canvas><p id=m>scatter. then, click.</p></div>
+<script>
+(()=>{
+const t=document.getElementById('t'),c=t.querySelector('canvas'),x=c.getContext('2d'),m=t.querySelector('#m');
+let W,H,N=[],D=[],k=0;
+const R=()=>{W=c.width=t.clientWidth;H=c.height=t.clientHeight};R();onresize=R;
+const words=['noise','signal','habit','pattern','memory','edge','shape','law','proof','form'];
+for(let i=0;i<260;i++)D.push({x:Math.random()*W,y:Math.random()*H,a:Math.random()*6.28});
+const add=(px,py)=>{N.push({x:px,y:py,w:words[k++%10],r:0});
+ if(k==3)m.textContent='dust remembers where you were.';
+ if(k==8)m.textContent='nothing was added. everything was arranged.'};
+t.onclick=e=>add(e.offsetX,e.offsetY);
+let mx=-9,my=-9,hv=null;
+t.onmousemove=e=>{mx=e.offsetX;my=e.offsetY;hv=N.find(n=>Math.hypot(n.x-mx,n.y-my)<22)};
+(function f(){
+ x.fillStyle='rgba(241,236,224,.25)';x.fillRect(0,0,W,H);
+ x.fillStyle='#1c2b3a';
+ for(const d of D){
+  let b=null,bd=1e9;
+  for(const n of N){const q=Math.hypot(n.x-d.x,n.y-d.y);if(q<bd){bd=q;b=n}}
+  if(b&&bd>26){d.x+=(b.x-d.x)/bd*.5;d.y+=(b.y-d.y)/bd*.5;d.x+=Math.cos(d.a)*.3}
+  else if(b){const a=Math.atan2(d.y-b.y,d.x-b.x)+.02;d.x=b.x+Math.cos(a)*bd;d.y=b.y+Math.sin(a)*bd}
+  else{d.a+=Math.random()*.2-.1;d.x+=Math.cos(d.a)*.8;d.y+=Math.sin(d.a)*.8}
+  if(Math.hypot(d.x-mx,d.y-my)<60){d.x+=(d.x-mx)*.02;d.y+=(d.y-my)*.02}
+  d.x=(d.x+W)%W;d.y=(d.y+H)%H;
+  x.fillRect(d.x,d.y,1.4,1.4)}
+ for(let i=0;i<N.length;i++){const a=N[i];a.r=Math.min(a.r+.04,1);
+  for(let j=i+1;j<N.length;j++){const b=N[j],q=Math.hypot(a.x-b.x,a.y-b.y);
+   if(q<220){x.strokeStyle=`rgba(160,50,30,${1-q/220})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
+    for(let l=j+1;l<N.length;l++){const e=N[l];
+     if(Math.hypot(a.x-e.x,a.y-e.y)<220&&Math.hypot(b.x-e.x,b.y-e.y)<220){x.fillStyle='rgba(160,50,30,.07)';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.lineTo(e.x,e.y);x.fill()}}}}
+  x.fillStyle='#a0321e';x.beginPath();x.arc(a.x,a.y,4*a.r,0,6.28);x.fill();
+  if(a==hv){x.fillStyle='#1c2b3a';x.fillText(a.w+' · '+N.filter(n=>n!=a&&Math.hypot(n.x-a.x,n.y-a.y)<220).length+' ties',a.x+10,a.y-8)}}
+ requestAnimationFrame(f)})();
+})();
+</script>
+</section>
