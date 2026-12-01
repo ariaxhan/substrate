@@ -1,0 +1,40 @@
+<section data-date='2026-12-01' data-type='pulse'>
+<style>
+#h{position:relative;height:100vh;overflow:hidden;margin:0;background:#0d1230}
+#h canvas{display:block;width:100%;height:100%;cursor:crosshair}
+</style>
+<div id=h><canvas id=c></canvas></div>
+<script>
+(function(){
+var c=document.getElementById('c'),x=c.getContext('2d'),W,H,t=0,a=0,f=1,n=0;
+function R(){W=c.width=c.clientWidth;H=c.height=c.clientHeight}
+R();addEventListener('resize',R);
+c.onmousemove=function(e){var r=c.getBoundingClientRect();t=((e.clientX-r.left)/W-.5)*.7};
+c.onclick=function(){f=-f};
+function D(){
+n++;
+a+=(t-a)*.04+Math.sin(n*.013)*.0004;
+var py=H*.62,L=W*.42,g=x.createLinearGradient(0,0,W,0),
+A=f>0?['#f4dcaa','#e7a37a']:['#0d1230','#1d1a4a'],
+B=f>0?['#1d1a4a','#0d1230']:['#e7a37a','#f4dcaa'];
+x.fillStyle=A[0];x.fillRect(0,0,W/2,H);
+g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,A[0]);g.addColorStop(1,A[1]);
+x.fillStyle=g;x.fillRect(0,0,W/2,H);
+g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,B[0]);g.addColorStop(1,B[1]);
+x.fillStyle=g;x.fillRect(W/2,0,W/2,H);
+x.save();x.translate(W/2,py);x.rotate(a);
+x.strokeStyle='#8886';x.lineWidth=2;x.beginPath();x.moveTo(-L,0);x.lineTo(L,0);x.stroke();
+for(var s=-1;s<2;s+=2)for(var i=0;i<12;i++){
+var r=4+s*a*22+Math.sin(n*.05-i*.5)*1.3;if(r<1)r=1;
+x.fillStyle=(s*f<0)?'#1d1a4a':'#f4dcaa';
+x.beginPath();x.arc(s*(i+1)*L/12,-r-2,r,0,7);x.fill()}
+x.restore();
+x.fillStyle='#888';x.beginPath();x.moveTo(W/2,py);x.lineTo(W/2-16,py+40);x.lineTo(W/2+16,py+40);x.fill();
+var o=Math.max(0,1-Math.abs(a)*30);
+x.globalAlpha=o;x.fillStyle='#fff';x.font='italic 22px Georgia,serif';x.textAlign='center';
+x.fillText('halfway',W/2,py-L*.5);
+x.globalAlpha=1;
+requestAnimationFrame(D)}
+D()})();
+</script>
+</section>
