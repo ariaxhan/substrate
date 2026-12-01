@@ -1,0 +1,23 @@
+<section data-date='2026-12-01' data-type='morning'>
+<style>
+#d{--p:.1;--x:50%;position:relative;height:100vh;overflow:hidden;cursor:crosshair;font:italic 5vmin/1.5 Georgia,serif;color:hsl(30,30%,calc(80% - var(--p)*70%));
+background:radial-gradient(circle at var(--x) calc(112% - var(--p)*60%),hsl(42,100%,calc(40% + var(--p)*45%)),hsl(18,80%,calc(18% + var(--p)*40%)) 28%,hsl(230,40%,calc(5% + var(--p)*40%)) 75%);transition:filter 1s}
+#d b{position:absolute;left:0;right:0;text-align:center;font-weight:400;opacity:0;animation:u 3s forwards;pointer-events:none}
+@keyframes u{to{opacity:.9;transform:translateY(-1.5vmin)}}
+#d i{position:absolute;bottom:3vmin;width:100%;text-align:center;font-size:2vmin;letter-spacing:.5em;opacity:calc(1 - var(--p)*1.4)}
+#d:hover i{letter-spacing:1em}
+#d i{transition:letter-spacing 2s}
+</style>
+<div id=d><i>nothing is written yet</i></div>
+<script>
+(d=>{
+const W="begin,again,warm,open,now,you,light,said,first,still".split(","),
+S=e=>{let r=d.getBoundingClientRect();d.style.setProperty("--p",1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))*.95);d.style.setProperty("--x",e.clientX-r.left+"px")};
+d.onmousemove=S;
+d.onclick=e=>{S(e);let r=d.getBoundingClientRect(),b=document.createElement("b");
+b.textContent=W[Math.random()*W.length|0];b.style.top=e.clientY-r.top-20+"px";b.style.left=(e.clientX-r.left-innerWidth/2)*.3+"px";
+d.append(b);setTimeout(()=>b.remove(),9e3)};
+d.ontouchmove=e=>S(e.touches[0])
+})(document.getElementById("d"))
+</script>
+</section>
