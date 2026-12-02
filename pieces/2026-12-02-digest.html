@@ -1,0 +1,40 @@
+<section data-date='2026-12-02' data-type='digest'>
+<style>
+.cx{position:relative;background:#f1ebdd;height:100vh;overflow:hidden;cursor:crosshair;font:italic 15px/1.4 Georgia,serif;color:#1d2a3a}
+.cx canvas{position:absolute;inset:0;width:100%;height:100%}
+.cx p{position:absolute;left:5vw;bottom:5vh;margin:0;max-width:60ch;pointer-events:none;opacity:.8;transition:opacity 2s}
+</style>
+<div class="cx"><canvas></canvas><p>noise, until something touches it.</p></div>
+<script>
+(()=>{
+const d=document.currentScript.previousElementSibling,c=d.querySelector('canvas'),x=c.getContext('2d'),p=d.querySelector('p');
+const W=['signal','link','claim','source','trace','proof','echo','seed','node','edge','memory','pattern'];
+let w,h,P=[],G=44,m={x:-9,y:-9},k=0,sd=[];
+const R=Math.random;
+function rs(){w=c.width=d.clientWidth;h=c.height=d.clientHeight;P=[];
+for(let i=0;i<260;i++)P.push({x:R()*w,y:R()*h,vx:R()-.5,vy:R()-.5,s:0,t:W[i%12]})}
+rs();onresize=rs;
+const snap=(q)=>{q.gx=Math.round(q.x/G)*G+(Math.round(q.y/G)&1?G/2:0);q.gy=Math.round(q.y/G)*G};
+function seed(a,b){sd.push([a,b]);P.forEach(q=>{if(Math.hypot(q.x-a,q.y-b)<170){snap(q);q.s=1}});
+k=P.filter(q=>q.s).length;p.textContent=k+' facts, '+sd.length+' crystal'+(sd.length>1?'s':'')+'. hover a node.'}
+d.onmousemove=e=>{const r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;
+P.forEach(q=>{if(!q.s&&Math.hypot(q.x-m.x,q.y-m.y)<26){snap(q);q.s=1;k++}})};
+d.onclick=e=>{const r=c.getBoundingClientRect();seed(e.clientX-r.left,e.clientY-r.top)};
+function f(){x.fillStyle='rgba(241,235,221,.35)';x.fillRect(0,0,w,h);
+let hv=null;
+P.forEach(q=>{
+if(q.s){q.x+=(q.gx-q.x)*.06;q.y+=(q.gy-q.y)*.06}
+else{q.x=(q.x+q.vx+w)%w;q.y=(q.y+q.vy+h)%h}
+if(Math.hypot(q.x-m.x,q.y-m.y)<14&&q.s)hv=q});
+x.lineWidth=1;
+for(let i=0;i<P.length;i++){const a=P[i];if(!a.s)continue;
+for(let j=i+1;j<P.length;j++){const b=P[j];if(!b.s)continue;
+const dd=Math.hypot(a.x-b.x,a.y-b.y);
+if(dd<G*1.1){x.strokeStyle='rgba(29,42,58,'+(1-dd/(G*1.1))*.7+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
+P.forEach(q=>{x.fillStyle=q.s?'#b3412b':'rgba(29,42,58,.4)';x.beginPath();x.arc(q.x,q.y,q.s?3:1.5,0,7);x.fill()});
+if(hv){x.fillStyle='#1d2a3a';x.font='italic 18px Georgia';x.fillText(hv.t,hv.x+10,hv.y-8)}
+requestAnimationFrame(f)}
+f();
+})();
+</script>
+</section>
