@@ -1,0 +1,48 @@
+<section data-date='2026-12-02' data-type='spark'>
+<style>
+#m{position:relative;background:#07060b;margin:0;height:100vh;overflow:hidden;cursor:crosshair;font:13px/1.6 Georgia,serif}
+#m canvas{display:block;width:100%;height:100%}
+#m p{position:absolute;left:0;right:0;bottom:6vh;margin:0;text-align:center;color:#8a8499;letter-spacing:.3em;text-transform:lowercase;pointer-events:none;transition:opacity 1.5s}
+</style>
+<div id="m"><canvas id="c"></canvas><p id="t">two things, almost touching</p></div>
+<script>
+(()=>{
+const c=document.getElementById('c'),x=c.getContext('2d'),t=document.getElementById('t');
+let W,H,mx=.3,my=.5,P=[],S=[],n=0;
+const words=['two things, almost touching','closer','what neither was','a third color','again'];
+function rs(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;mx=W*.3;my=H*.5}
+rs();addEventListener('resize',rs);
+function pair(){P.push({x:W*.8,y:Math.random()*H,vx:0,vy:0,h:200,f:0},{x:mx,y:my,vx:0,vy:0,h:20,f:1})}
+pair();
+c.onmousemove=e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top};
+c.onclick=e=>{const r=c.getBoundingClientRect();P.push({x:e.clientX-r.left,y:e.clientY-r.top,vx:0,vy:0,h:200,f:0});if(P.length>14)P.splice(0,2)};
+function boom(a,b){
+ const X=(a.x+b.x)/2,Y=(a.y+b.y)/2,h=(a.h+b.h)/2+140;
+ for(let i=0;i<60;i++){const q=Math.random()*6.283,s=Math.random()*3+.5;S.push({x:X,y:Y,vx:Math.cos(q)*s,vy:Math.sin(q)*s,l:1,h:h+Math.random()*40})}
+ t.textContent=words[Math.min(++n,4)];
+ a.x=Math.random()*W;a.y=Math.random()*H;a.vx=a.vy=0
+}
+function step(){
+ x.fillStyle='rgba(7,6,11,.18)';x.fillRect(0,0,W,H);
+ x.globalCompositeOperation='lighter';
+ const A=P.filter(p=>!p.f),B=P.filter(p=>p.f);
+ B.forEach(p=>{p.vx+=(mx-p.x)*.02;p.vy+=(my-p.y)*.02});
+ A.forEach(a=>{
+  let b=B[0];
+  if(b){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)+1;
+   a.vx+=dx/d*.12;a.vy+=dy/d*.12;
+   if(d<260){x.strokeStyle='hsla('+(a.h+b.h)/2+',90%,65%,'+(1-d/260)*.6+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+   if(d<16)boom(a,b)}
+ });
+ P.forEach(p=>{p.vx*=.93;p.vy*=.93;p.x+=p.vx;p.y+=p.vy;
+  x.fillStyle='hsl('+p.h+',90%,60%)';x.beginPath();x.arc(p.x,p.y,6,0,6.283);x.fill()});
+ S=S.filter(s=>s.l>0);
+ S.forEach(s=>{s.x+=s.vx;s.y+=s.vy;s.vx*=.97;s.vy*=.97;s.l-=.012;
+  x.fillStyle='hsla('+s.h+',95%,70%,'+s.l+')';x.fillRect(s.x,s.y,2,2)});
+ x.globalCompositeOperation='source-over';
+ requestAnimationFrame(step)
+}
+step()
+})();
+</script>
+</section>

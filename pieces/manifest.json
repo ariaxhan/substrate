@@ -981,6 +981,7 @@
     {"file": "2026-12-01-pulse.html", "date": "2026-12-01", "type": "pulse", "timestamp": 1796155376},
     {"file": "2026-12-01-reflection.html", "date": "2026-12-01", "type": "reflection", "timestamp": 1796180988},
     {"file": "2026-12-01-spark.html", "date": "2026-12-01", "type": "spark", "timestamp": 1796144573},
-    {"file": "2026-12-02-morning.html", "date": "2026-12-02", "type": "morning", "timestamp": 1796223860}
+    {"file": "2026-12-02-morning.html", "date": "2026-12-02", "type": "morning", "timestamp": 1796223860},
+    {"file": "2026-12-02-spark.html", "date": "2026-12-02", "type": "spark", "timestamp": 1796230901}
   ]
 }
