@@ -1,0 +1,38 @@
+<section data-date='2026-12-03' data-type='spark'>
+<style>
+#tp{display:block;width:100%;max-width:640px;height:auto;background:#0b0a10;cursor:crosshair}
+</style>
+<canvas id=tp width=640 height=360 title="move to pull. click to throw two words at each other."></canvas>
+<script>
+(()=>{
+const c=document.getElementById('tp'),x=c.getContext('2d'),W=640,H=360,R=Math.random,
+P=[['fire','water','steam'],['salt','wound','sting'],['stone','wind','sand'],['you','I','us'],['ash','rain','clay']];
+let ps=[],fx=[],m=null;
+const add=(k,s,px,py,v)=>ps.push({k,s,w:P[k][s],x:px??(s?W*(.6+R()*.4):W*R()*.4),y:py??30+R()*(H-60),vx:(s?-1:1)*(v||.5+R()*.5),vy:0});
+for(let i=0;i<12;i++){add(i%5,0);add(i%5,1)}
+c.onmousemove=e=>{const r=c.getBoundingClientRect();m={x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};
+c.onmouseleave=()=>m=null;
+c.onclick=e=>{c.onmousemove(e);const k=0|R()*5;add(k,0,m.x-70,m.y,2.5);add(k,1,m.x+70,m.y,2.5)};
+(function f(){
+x.fillStyle='rgba(11,10,16,.22)';x.fillRect(0,0,W,H);
+x.textAlign='center';x.font='15px Georgia';
+for(const p of ps){
+if(m){const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy)+1;if(d<150){p.vx+=dx/d*.06;p.vy+=dy/d*.06}}
+p.vx=Math.max(-2.5,Math.min(2.5,p.vx));p.vy*=.98;p.x+=p.vx;p.y+=p.vy;
+if(p.x<-50)p.vx=Math.abs(p.vx);if(p.x>W+50)p.vx=-Math.abs(p.vx);
+if(p.y<10||p.y>H-10)p.vy*=-1;
+x.fillStyle=p.s?'#6cf':'#f84';x.fillText(p.w,p.x,p.y)}
+const dead=new Set();
+for(const a of ps)if(!a.s)for(const b of ps)if(b.s&&b.k==a.k&&!dead.has(a)&&!dead.has(b)){
+const d=Math.hypot(a.x-b.x,a.y-b.y);
+if(d<24){dead.add(a);dead.add(b);fx.push({t:P[a.k][2],x:(a.x+b.x)/2,y:(a.y+b.y)/2,a:1,r:0})}
+else if(d<130){x.strokeStyle=`rgba(255,255,255,${.35*(1-d/130)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+if(dead.size){ps=ps.filter(p=>!dead.has(p));for(const p of dead)if(ps.length<28)add(p.k,p.s,p.s?W+40:-40)}
+fx=fx.filter(o=>o.a>0);
+for(const o of fx){o.y-=.35;o.a-=.007;o.r+=2.2;
+x.strokeStyle=`rgba(255,230,160,${o.a*.6})`;x.beginPath();x.arc(o.x,o.y,o.r,0,7);x.stroke();
+x.fillStyle=`rgba(255,240,200,${o.a})`;x.shadowColor='#fc6';x.shadowBlur=14;x.font='28px Georgia';x.fillText(o.t,o.x,o.y);x.shadowBlur=0}
+requestAnimationFrame(f)})()
+})()
+</script>
+</section>
