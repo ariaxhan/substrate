@@ -1,0 +1,26 @@
+<section data-date='2026-12-03' data-type='morning'>
+<style>
+@property --t{syntax:'<number>';inherits:true;initial-value:0}
+#d{transition:--t 2.5s;position:relative;height:100vh;overflow:hidden;margin:0;cursor:crosshair;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(#0b0d1c,#2b2347 55%,#c9684f 90%,#f5c77a);background:linear-gradient(hsl(230 40% calc(6% + var(--t)*40%)),hsl(260 35% calc(14% + var(--t)*40%)) 55%,hsl(12 60% calc(40% + var(--t)*25%)) 90%,hsl(40 90% calc(55% + var(--t)*30%)))}
+#d i{position:absolute;left:calc(var(--x)*1%);top:calc(70% - var(--t)*45%);width:18vmin;height:18vmin;margin:-9vmin;border-radius:50%;background:radial-gradient(#fff8dc 8%,#ffd68a 30%,#ffd68a00 70%);transition:top 2s,left .6s}
+#d p{position:absolute;left:0;right:0;top:22%;margin:0;text-align:center;font-size:5vmin;letter-spacing:.25em;color:#fff}
+#d b{font-weight:400;opacity:calc(.08 + var(--o,0));transition:opacity .4s}
+#d u{position:absolute;bottom:0;left:0;right:0;height:22%;background:#06070d;text-decoration:none;clip-path:polygon(0 60%,15% 40%,30% 55%,48% 25%,65% 50%,80% 35%,100% 55%,100% 100%,0 100%)}
+</style>
+<div id=d style="--t:0;--x:50"><i></i><p></p><u></u></div>
+<script>
+(function(){
+var d=document.getElementById('d'),p=d.querySelector('p'),t=0,w='nothing is written yet and everything could be'.split(' ');
+w.forEach(function(s){var b=document.createElement('b');b.textContent=s+' ';p.appendChild(b)});
+var bs=p.children;
+d.onmousemove=function(e){
+var r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
+d.style.setProperty('--x',x*100);
+for(var k=0;k<bs.length;k++){var q=bs[k].getBoundingClientRect(),dx=e.clientX-q.left-q.width/2,dy=e.clientY-q.top,
+v=Math.max(0,1-Math.hypot(dx,dy)/(r.width/3));
+bs[k].style.setProperty('--o',v*(.5+t*.5))}};
+d.onclick=function(){t=t?0:1;d.style.transition='--t 2s';d.style.setProperty('--t',t);
+if(t)for(var k=0;k<bs.length;k++)bs[k].style.setProperty('--o',.9)};
+})();
+</script>
+</section>
