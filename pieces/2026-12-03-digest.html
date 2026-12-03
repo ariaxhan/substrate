@@ -1,0 +1,31 @@
+<section data-date='2026-12-03' data-type='digest'>
+<style>
+#k{background:#0b0d12;position:relative;height:100vh;overflow:hidden;font:italic 15px Georgia,serif;color:#e8dcc0;cursor:crosshair}
+#k canvas{position:absolute;inset:0;width:100%;height:100%}
+#k p{position:absolute;left:5vw;bottom:5vh;margin:0;opacity:.6;pointer-events:none;letter-spacing:.05em}
+</style>
+<div id=k><canvas></canvas><p id=t>a single point is only noise. touch.</p></div>
+<script>
+(()=>{const k=document.getElementById('k'),c=k.firstChild,x=c.getContext('2d'),t=document.getElementById('t'),
+W=['seen','kept','linked','named','held','known','twice','folded','joined','stayed'],
+P=[];let w,h,n=0,m=0;
+const R=()=>{w=c.width=k.clientWidth;h=c.height=k.clientHeight};R();onresize=R;
+const add=(a,b,s)=>{P.push({x:a,y:b,vx:0,vy:0,w:W[n++%W.length],a:1,s})};
+k.onclick=e=>{const r=k.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top,1);
+for(let i=0;i<5;i++)add(e.clientX-r.left+Math.random()*60-30,e.clientY-r.top+Math.random()*60-30,0);
+t.textContent=P.length<30?'it wants to be a lattice.':P.length<80?'order, borrowed from what you gave it.':'nothing was added. everything was arranged.'};
+k.onmousemove=e=>{if(++m%40==0){const r=k.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top,0)}};
+const D=70;
+(function f(){x.fillStyle='rgba(11,13,18,.35)';x.fillRect(0,0,w,h);
+for(const p of P)for(const q of P){if(p==q)continue;const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1;
+if(d<D*2){const F=(d-D)*.004;p.vx+=dx/d*F;p.vy+=dy/d*F}}
+for(const p of P){p.vx*=.9;p.vy*=.9;p.x+=p.vx;p.y+=p.vy}
+x.lineWidth=1;let tri=0;
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+if(d<D*1.3){x.strokeStyle=`rgba(232,200,130,${1-d/(D*1.3)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
+for(let l=j+1;l<P.length;l++){const q=P[l];if(Math.hypot(a.x-q.x,a.y-q.y)<D*1.3&&Math.hypot(b.x-q.x,b.y-q.y)<D*1.3){x.fillStyle='rgba(120,170,255,.05)';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.lineTo(q.x,q.y);x.fill()}}}}
+for(const p of P){x.fillStyle=p.s?'#fff':'#e8c882';x.beginPath();x.arc(p.x,p.y,p.s?3:1.8,0,7);x.fill();
+if(p.s){x.fillStyle='rgba(232,220,192,.7)';x.fillText(p.w,p.x+7,p.y-6)}}
+if(P.length>400)P.splice(0,50);requestAnimationFrame(f)})()})()
+</script>
+</section>
