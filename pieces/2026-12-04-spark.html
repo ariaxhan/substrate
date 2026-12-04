@@ -1,0 +1,38 @@
+<section data-date='2026-12-04' data-type='spark'>
+<style>
+#m{position:relative;background:#07060d;font:11px/1.4 Georgia,serif;color:#9a93b0;overflow:hidden;max-width:560px;margin:auto}
+#m canvas{display:block;width:100%;cursor:crosshair}
+#m p{position:absolute;left:12px;bottom:8px;margin:0;letter-spacing:.2em;text-transform:lowercase;pointer-events:none}
+</style>
+<div id="m"><canvas id="c" width="560" height="360"></canvas><p id="t">two things, approaching</p></div>
+<script>
+(function(){
+var c=document.getElementById('c'),x=c.getContext('2d'),t=document.getElementById('t'),
+W=560,H=360,P=[],mx=W*.75,my=H/2,syn=0,
+words=['two things, approaching','contact','neither survives as itself','a third color','synthesis'];
+for(var i=0;i<90;i++){var s=i%2;P.push({x:s?W-40-Math.random()*60:40+Math.random()*60,y:H/2+(Math.random()-.5)*160,vx:0,vy:0,s:s,h:s?200:20,f:0})}
+c.onmousemove=function(e){var r=c.getBoundingClientRect();mx=(e.clientX-r.left)*W/r.width;my=(e.clientY-r.top)*H/r.height};
+c.onclick=function(e){var r=c.getBoundingClientRect(),cx=(e.clientX-r.left)*W/r.width,cy=(e.clientY-r.top)*H/r.height;
+P.forEach(function(p){var a=Math.atan2(p.y-cy,p.x-cx),d=Math.hypot(p.x-cx,p.y-cy)+1,k=300/d;p.vx+=Math.cos(a)*k;p.vy+=Math.sin(a)*k;});};
+function f(){
+x.fillStyle='rgba(7,6,13,.18)';x.fillRect(0,0,W,H);
+P.forEach(function(p){
+var tx=p.s?mx:W-mx,ty=p.s?my:H-my;
+p.vx+=(tx-p.x)*.0009+(Math.random()-.5)*.15;p.vy+=(ty-p.y)*.0009+(Math.random()-.5)*.15;
+p.vx*=.97;p.vy*=.97;p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+p.f*=.96;});
+for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){
+var a=P[i],b=P[j];if(a.s==b.s)continue;
+var d=Math.hypot(a.x-b.x,a.y-b.y);
+if(d<34){var m=(a.h+b.h)/2+(a.s?-1:1)*0;a.f=b.f=1;syn+=.02;
+x.strokeStyle='hsla(300,90%,'+(55+20*(1-d/34))+'%,'+(1-d/34)+')';
+x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
+a.h+=(300-a.h)*.01;b.h+=(300-b.h)*.01;}}
+P.forEach(function(p){x.fillStyle='hsl('+p.h+',85%,'+(55+p.f*35)+'%)';x.beginPath();x.arc(p.x,p.y,1.8+p.f*2.5,0,6.3);x.fill();});
+t.textContent=words[Math.min(4,syn/40|0)];
+requestAnimationFrame(f)}
+f();
+})();
+</script>
+</section>
