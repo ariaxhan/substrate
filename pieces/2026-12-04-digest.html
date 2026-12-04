@@ -1,0 +1,42 @@
+<section data-date='2026-12-04' data-type='digest'>
+<style>
+#k{position:relative;height:100vh;background:#f1ebdd;overflow:hidden;cursor:crosshair;font:italic 15px Georgia,serif;color:#2a2622}
+#k canvas{position:absolute;inset:0}
+#k p{position:absolute;left:5vw;bottom:4vh;margin:0;transition:opacity 2s;pointer-events:none}
+</style>
+<div id=k><canvas></canvas><p>dust, until you touch it</p></div>
+<script>
+(()=>{
+const k=document.getElementById('k'),c=k.firstChild,x=c.getContext('2d'),p=k.lastChild;
+let W,H,P=[],n=0,R=120;
+const sz=()=>{W=c.width=k.clientWidth;H=c.height=k.clientHeight;R=Math.min(W,H)/5};
+sz();addEventListener('resize',sz);
+const add=(a,b,s)=>P.push({x:a,y:b,vx:Math.random()*.4-.2,vy:Math.random()*.4-.2,s,t:0});
+for(let i=0;i<40;i++)add(Math.random()*W,Math.random()*H,0);
+k.onclick=e=>{
+  const r=k.getBoundingClientRect(),a=e.clientX-r.left,b=e.clientY-r.top;
+  add(a,b,1);n++;
+  for(const q of P)if(Math.hypot(q.x-a,q.y-b)<R*1.5&&!q.s)q.s=1;
+  p.textContent=["a point","a line","a shape","structure","it knows itself","you were the missing vertex"][Math.min(n,5)]||p.textContent;
+};
+(function f(){
+  x.fillStyle='rgba(241,235,221,.25)';x.fillRect(0,0,W,H);
+  for(const q of P){
+    q.x+=q.vx*(q.s?.3:1);q.y+=q.vy*(q.s?.3:1);
+    if(q.x<0||q.x>W)q.vx*=-1;if(q.y<0||q.y>H)q.vy*=-1;
+    q.t=Math.min(1,q.t+.01);
+  }
+  const S=P.filter(q=>q.s),L=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)<R;
+  for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){
+    if(!L(S[i],S[j]))continue;
+    x.strokeStyle='rgba(120,40,30,.5)';x.beginPath();x.moveTo(S[i].x,S[i].y);x.lineTo(S[j].x,S[j].y);x.stroke();
+    for(let m=j+1;m<S.length;m++)if(L(S[i],S[m])&&L(S[j],S[m])){
+      x.fillStyle='rgba(180,70,40,.06)';x.beginPath();x.moveTo(S[i].x,S[i].y);x.lineTo(S[j].x,S[j].y);x.lineTo(S[m].x,S[m].y);x.fill();
+    }
+  }
+  for(const q of P){x.fillStyle=q.s?'#7a2a1e':'rgba(42,38,34,.35)';x.beginPath();x.arc(q.x,q.y,q.s?3:1.5,0,7);x.fill()}
+  requestAnimationFrame(f);
+})();
+})();
+</script>
+</section>
