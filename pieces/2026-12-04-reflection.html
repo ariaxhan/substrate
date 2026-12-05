@@ -1,0 +1,31 @@
+<section data-date='2026-12-04' data-type='reflection' style="position:relative;height:100vh;min-height:360px;background:radial-gradient(ellipse at 50% 120%,#1d2a4a,#0a0e1c 60%,#04060d);overflow:hidden;cursor:crosshair">
+<canvas id="tp" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+<p id="tn" style="position:absolute;bottom:8%;width:100%;text-align:center;margin:0;font:italic 15px/1 Georgia,serif;letter-spacing:.3em;color:#8fa3d0;opacity:.5;pointer-events:none;transition:opacity 4s">the day is finished. touch the dark.</p>
+<script>
+(()=>{
+const s=document.currentScript.parentNode,c=s.querySelector('canvas'),x=c.getContext('2d'),n=s.querySelector('#tn');
+const W=['rest','enough','held','quiet','done','kept','soft','here','slow','tomorrow','sleep','still'];
+let w,h,S=[],T=[],m=null,k=0,t=0;
+const R=()=>{w=c.width=s.clientWidth;h=c.height=s.clientHeight};R();addEventListener('resize',R);
+const add=(a,b,big)=>S.push({a,b,r:big?2.4:Math.random()*1.1+.3,p:Math.random()*6,o:0});
+for(let i=0;i<70;i++)add(Math.random()*w,Math.random()*h*.85);
+s.onclick=e=>{const r=s.getBoundingClientRect(),a=e.clientX-r.left,b=e.clientY-r.top;
+add(a,b,1);T.push({a,b:b-18,t:W[k++%W.length],o:0});n.style.opacity=0};
+s.onmousemove=e=>{const r=s.getBoundingClientRect();m={a:e.clientX-r.left,b:e.clientY-r.top}};
+s.onmouseleave=()=>m=null;
+(function f(){t+=.02;x.clearRect(0,0,w,h);
+for(const q of S){q.o=Math.min(1,q.o+.01);
+const g=q.o*(.55+.45*Math.sin(t+q.p));
+x.fillStyle=`rgba(225,232,255,${g})`;x.shadowColor='#9bb0ff';x.shadowBlur=q.r*5;
+x.beginPath();x.arc(q.a,q.b,q.r,0,7);x.fill()}
+x.shadowBlur=0;
+if(m){const N=S.filter(q=>Math.hypot(q.a-m.a,q.b-m.b)<140);
+x.strokeStyle='rgba(160,185,255,.35)';x.beginPath();
+N.forEach((q,i)=>{if(i)x.lineTo(q.a,q.b);else x.moveTo(q.a,q.b)});x.stroke()}
+x.font='italic 22px Georgia,serif';x.textAlign='center';
+for(const q of T){q.o=Math.min(1,q.o+.008);q.b-=.03;
+x.fillStyle=`rgba(200,214,255,${q.o*.85})`;x.fillText(q.t,q.a,q.b)}
+requestAnimationFrame(f)})()
+})()
+</script>
+</section>
