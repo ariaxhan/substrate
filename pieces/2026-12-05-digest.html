@@ -1,0 +1,51 @@
+<section data-date='2026-12-05' data-type='digest'>
+<style>
+#k{margin:0;background:#f1ebdd;position:relative;height:100vh;overflow:hidden;cursor:crosshair;font:italic 15px Georgia,serif;color:#3a3226}
+#k canvas{display:block;width:100%;height:100%}
+#k p{position:absolute;left:0;right:0;bottom:7vh;text-align:center;margin:0;letter-spacing:.08em;transition:opacity 2s}
+</style>
+<div id=k><canvas></canvas><p>touch the noise. it remembers a shape.</p></div>
+<script>
+(()=>{
+const k=document.getElementById('k'),c=k.querySelector('canvas'),x=c.getContext('2d'),p=k.querySelector('p'),S=46,H=S*.866;
+let W,V,P=[],T=0,F=new Map;
+const R=()=>{W=c.width=k.clientWidth;V=c.height=k.clientHeight};R();addEventListener('resize',R);
+// nearest triangular-lattice site
+const L=(a,b)=>{let r=Math.round(b/H),o=r&1?S/2:0,q=Math.round((a-o)/S);return[q*S+o,r*H,q+','+r]};
+k.onclick=e=>{
+ const r=k.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+ p.style.opacity=T++>2?0:1;
+ for(let i=0;i<14;i++){
+  const a=Math.random()*6.28,d=Math.random()*S*2.2,px=mx+Math.cos(a)*d,py=my+Math.sin(a)*d,t=L(px,py);
+  P.push({x:px,y:py,tx:t[0],ty:t[1],id:t[2],s:0,w:Math.random()*9})
+ }
+};
+(function f(){
+ x.fillStyle='rgba(241,235,221,.2)';x.fillRect(0,0,W,V);
+ F.clear();
+ for(const q of P){
+  q.w+=.03;q.s=Math.min(1,q.s+.004);
+  const e=q.s*q.s*.12;
+  q.x+=(q.tx-q.x)*e+Math.sin(q.w)*(1-q.s)*1.2;
+  q.y+=(q.ty-q.y)*e+Math.cos(q.w*1.3)*(1-q.s)*1.2;
+  if(q.s>.5)F.set(q.id,q)
+ }
+ x.lineWidth=1;
+ for(const q of F.values()){
+  const[a,b]=q.id.split(',').map(Number),o=b&1;
+  // neighbours: right, and two below
+  for(const n of[[a+1,b],[a+o,b+1],[a+o-1,b+1]]){
+   const m=F.get(n[0]+','+n[1]);
+   if(m){x.strokeStyle='rgba(120,60,30,'+.5*Math.min(q.s,m.s)+')';x.beginPath();x.moveTo(q.x,q.y);x.lineTo(m.x,m.y);x.stroke()}
+  }
+ }
+ for(const q of P){
+  x.fillStyle=q.s>.9?'#8a2f12':'#3a3226';
+  x.beginPath();x.arc(q.x,q.y,1.5+q.s*2,0,6.28);x.fill()
+ }
+ if(P.length>900)P.splice(0,P.length-900);
+ requestAnimationFrame(f)
+})()
+})()
+</script>
+</section>
