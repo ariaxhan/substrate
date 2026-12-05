@@ -1,0 +1,28 @@
+<section data-date='2026-12-05' data-type='morning'>
+<style>
+#dw{position:relative;height:100vh;min-height:360px;overflow:hidden;cursor:pointer;font:italic 300 clamp(18px,3.2vw,30px)/1.9 Georgia,serif;text-align:center;color:#fff;background:linear-gradient(#0a0d1f,hsl(calc(20 + var(--l)*30),calc(30% + var(--l)*60%),calc(8% + var(--l)*62%)) 100%);--l:0;--x:50%}
+#dw:before{content:"";position:absolute;left:calc(var(--x) - 25vmax);bottom:calc(-30vmax + var(--l)*34vmax);width:50vmax;height:50vmax;border-radius:50%;background:radial-gradient(#fff6d6,#ffb36b 20%,#ff6a4a44 45%,#0000 70%);transition:bottom .6s,left .6s}
+#dw p{position:relative;margin:0;opacity:0;transition:opacity 2s;mix-blend-mode:difference}
+#dw p.on{opacity:1}
+#dw i{position:absolute;top:14%;left:0;right:0;font-size:.55em;letter-spacing:.4em;opacity:calc(1 - var(--l)*3);font-style:normal}
+#dw div{position:absolute;top:26%;left:0;right:0}
+</style>
+<div id="dw"><i>NOTHING IS WRITTEN YET</i><div></div></div>
+<script>
+(function(){
+var d=document.getElementById('dw'),b=d.lastChild,
+T=['the page is only waiting','a thin seam opens in the east','every window learns its own name','no one has said anything yet','you are the first sentence','begin'],
+n=0,l=0,g=0;
+d.onmousemove=function(e){var r=d.getBoundingClientRect();
+g=1-(e.clientY-r.top)/r.height;
+d.style.setProperty('--x',(e.clientX-r.left)/r.width*100+'%')};
+d.onclick=function(){
+var p=document.createElement('p');p.textContent=T[n%T.length];
+b.appendChild(p);setTimeout(function(){p.className='on'},40);
+if(b.children.length>4)b.removeChild(b.firstChild);
+n++;g=Math.min(1,g+.25)};
+setInterval(function(){l+=(g-l)*.05;g=Math.max(0,g-.0015);
+d.style.setProperty('--l',Math.max(0,l).toFixed(3))},40);
+})();
+</script>
+</section>
