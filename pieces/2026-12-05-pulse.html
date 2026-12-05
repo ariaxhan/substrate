@@ -1,0 +1,39 @@
+<section data-date='2026-12-05' data-type='pulse'>
+<style>
+#t{position:relative;height:100vh;background:linear-gradient(#1b1626,#e9c9a0);overflow:hidden;font:italic 15px Georgia,serif;color:#f4e6d0;cursor:crosshair}
+#t canvas{display:block;width:100%;height:100%}
+#t p{position:absolute;left:0;right:0;bottom:7%;margin:0;text-align:center;letter-spacing:.3em;color:#2a2036;transition:opacity 1.5s}
+</style>
+<div id="t"><canvas></canvas><p id="w">halfway</p></div>
+<script>
+(function(){
+var t=document.getElementById('t'),c=t.querySelector('canvas'),x=c.getContext('2d'),w=document.getElementById('w'),
+W,H,a=0,g=0,f=1,h=new Date().getHours()+new Date().getMinutes()/60;
+function R(){W=c.width=t.clientWidth;H=c.height=t.clientHeight}
+R();onresize=R;
+t.onmousemove=function(e){var u=(e.clientX/W-.5)*2;
+g=Math.sign(u)*Math.pow(Math.abs(u),2.2)*.5*f}
+t.onclick=function(e){
+if(Math.hypot(e.clientX-W/2,e.clientY-H*.6)<40){f=-f;g=0;a=.6*f;w.textContent=f<0?'halfway, mirrored':'halfway'}}
+function L(){
+a+=(g-a)*.06;
+x.clearRect(0,0,W,H);
+var cx=W/2,cy=H*.6,r=Math.min(W*.4,330);
+x.save();x.translate(cx,cy);
+x.fillStyle='#2a2036';x.beginPath();x.moveTo(0,0);x.lineTo(-26,70);x.lineTo(26,70);x.fill();
+x.rotate(a);
+x.strokeStyle='#2a2036';x.lineWidth=3;x.beginPath();x.moveTo(-r,0);x.lineTo(r,0);x.stroke();
+for(var s=-1;s<2;s+=2)for(var i=0;i<12;i++){
+var d=(i+1)/12*r*s,hr=s<0?i:12+i,on=Math.abs(hr+.5-h)<.5,
+q=on?7:3.5;
+x.fillStyle=on?'#ffd27a':(s<0?'#8c7fb5':'#6b3f4a');
+x.beginPath();x.arc(d,-12-q,q,0,7);x.fill()}
+x.restore();
+x.fillStyle='#f4e6d0';x.beginPath();x.arc(cx,cy,5,0,7);x.fill();
+var n=Math.abs(a);
+w.style.opacity=n<.03?1:.15+Math.min(n,.5);
+if(n<.015)x.strokeStyle='rgba(255,210,122,.5)',x.beginPath(),x.arc(cx,cy,16+8*Math.sin(Date.now()/500),0,7),x.stroke();
+requestAnimationFrame(L)}
+L()})()
+</script>
+</section>
