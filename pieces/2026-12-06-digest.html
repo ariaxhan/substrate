@@ -1,0 +1,49 @@
+<section data-date='2026-12-06' data-type='digest'>
+<style>
+.cv{position:relative;background:#0d0b09;height:100vh;overflow:hidden;cursor:crosshair;font:italic 15px Georgia,serif;color:#d9a85b}
+.cv canvas{display:block}
+.cv p{position:absolute;left:0;right:0;bottom:6vh;margin:0;text-align:center;letter-spacing:.2em;opacity:.7;pointer-events:none}
+</style>
+<div class=cv><canvas></canvas><p>scattered. touch it.</p></div>
+<script>
+(()=>{
+const v=document.currentScript.previousElementSibling,c=v.querySelector('canvas'),x=c.getContext('2d'),p=v.querySelector('p');
+let W,H,S=[],D=[],K=0;
+const R=()=>{W=c.width=v.clientWidth||innerWidth;H=c.height=v.clientHeight||innerHeight};
+R();addEventListener('resize',R);
+const dust=(a,b,s)=>D.push({x:a,y:b,vx:(Math.random()-.5)*s,vy:(Math.random()-.5)*s,t:0});
+for(let i=0;i<150;i++)dust(Math.random()*W,Math.random()*H,1.2);
+const rect=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+c.onclick=e=>{const[a,b]=rect(e);S.push({x:a,y:b,n:0})};
+c.onmousemove=e=>{const[a,b]=rect(e);dust(a,b,2);
+if(D.length>340){const i=D.findIndex(d=>!d.t);if(i>=0)D.splice(i,1)}};
+const L=(a,b,c2,d,al)=>{x.strokeStyle=`rgba(217,168,91,${al})`;x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke()};
+(function f(){
+x.fillStyle='rgba(13,11,9,.2)';x.fillRect(0,0,W,H);
+for(const d of D){
+if(d.t){
+const s=d.t,k=d.i,l=Math.floor(k/6)+1,a=(k%6)*Math.PI/3+l*Math.PI/6,
+tx=s.x+Math.cos(a)*20*l,ty=s.y+Math.sin(a)*20*l;
+d.x+=(tx-d.x)*.08;d.y+=(ty-d.y)*.08;
+L(s.x,s.y,d.x,d.y,.25);
+if(d.q)L(d.q.x,d.q.y,d.x,d.y,.35);
+}else{
+d.x+=d.vx;d.y+=d.vy;d.vx+=(Math.random()-.5)*.1;d.vy+=(Math.random()-.5)*.1;
+if(d.x<0||d.x>W)d.vx*=-1;if(d.y<0||d.y>H)d.vy*=-1;
+let m=null,md=220;
+for(const s of S){const z=Math.hypot(s.x-d.x,s.y-d.y);if(z<md&&s.n<24){md=z;m=s}}
+if(m){d.vx+=(m.x-d.x)/md*.08;d.vy+=(m.y-d.y)/md*.08;
+if(md<26){d.t=m;d.i=m.n;d.q=m.last||null;m.last=d;m.n++;K++;
+p.textContent=K+' fragments, '+S.length+' kernels. it holds.'}}
+}
+x.fillStyle=d.t?'#f2d9a0':'#8a6a3c';
+x.fillRect(d.x,d.y,d.t?3:2,d.t?3:2);
+}
+for(const s of S){
+for(const o of S)if(o!==s){const z=Math.hypot(s.x-o.x,s.y-o.y);if(z<260)L(s.x,s.y,o.x,o.y,(1-z/260)*.5)}
+x.fillStyle='#fff3d0';x.beginPath();x.arc(s.x,s.y,4+Math.sin(Date.now()/400+s.x)*1.2,0,7);x.fill();
+}
+requestAnimationFrame(f)})();
+})();
+</script>
+</section>
