@@ -1,0 +1,24 @@
+<section data-date='2026-12-05' data-type='reflection'>
+<style>
+.nt{position:relative;height:100vh;background:radial-gradient(ellipse at 50% 120%,#1b2145,#07091a 70%);overflow:hidden;cursor:crosshair;font:italic 1.3rem Georgia,serif;color:#cfd6ff}
+.nt canvas{position:absolute;inset:0;width:100%;height:100%}
+.nt p{position:absolute;margin:0;pointer-events:none;letter-spacing:.2em;opacity:0;animation:w 6s forwards}
+.nt i{position:absolute;bottom:6%;width:100%;text-align:center;font-size:.8rem;opacity:.35;letter-spacing:.3em}
+@keyframes w{15%{opacity:.8}to{opacity:0;transform:translateY(-30px)}}
+</style>
+<div class="nt"><canvas></canvas><i>the day is done. touch the dark.</i>
+<script>
+(()=>{const d=document.currentScript.parentNode,c=d.firstChild,x=c.getContext('2d'),S=[],W=['rest','enough','still','held','soft','tomorrow','breathe','here'];let m=[-9,-9],t=0;
+const fit=()=>{c.width=d.clientWidth;c.height=d.clientHeight};fit();onresize=fit;
+const add=(a,b)=>S.push({a,b,r:Math.random()*1.5+.6,p:Math.random()*6});
+for(let i=0;i<30;i++)add(Math.random()*c.width,Math.random()*c.height*.8);
+d.onclick=e=>{const r=d.getBoundingClientRect(),a=e.clientX-r.left,b=e.clientY-r.top;add(a,b);S[S.length-1].r=2.5;
+const p=document.createElement('p');p.textContent=W[S.length%W.length];p.style.left=a+10+'px';p.style.top=b+'px';d.appendChild(p);setTimeout(()=>p.remove(),6e3)};
+d.onmousemove=e=>{const r=d.getBoundingClientRect();m=[e.clientX-r.left,e.clientY-r.top]};
+(function f(){t+=.02;x.clearRect(0,0,c.width,c.height);
+S.forEach((s,i)=>{const g=.5+.5*Math.sin(t+s.p),h=Math.hypot(s.a-m[0],s.b-m[1]);
+S.forEach((q,j)=>{if(j>i){const k=Math.hypot(s.a-q.a,s.b-q.b);if(k<120&&h<160){x.strokeStyle=`rgba(180,195,255,${(1-k/120)*(1-h/160)*.6})`;x.beginPath();x.moveTo(s.a,s.b);x.lineTo(q.a,q.b);x.stroke()}}});
+x.fillStyle=`rgba(230,235,255,${.3+.7*g})`;x.shadowBlur=h<80?14:4;x.shadowColor='#9fb0ff';x.beginPath();x.arc(s.a,s.b,s.r*(h<80?1.8:1),0,7);x.fill()});
+requestAnimationFrame(f)})()})()
+</script></div>
+</section>
