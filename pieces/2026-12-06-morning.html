@@ -1,0 +1,21 @@
+<section data-date='2026-12-06' data-type='morning'>
+<style>
+#d{--x:50%;--y:60%;--h:0;position:relative;height:100vh;overflow:hidden;cursor:crosshair;font:italic 5vmin/1.5 Georgia,serif;
+background:linear-gradient(#0a0e24,hsl(calc(250 - var(--h)*210),60%,calc(10% + var(--h)*70%)) calc(100% - var(--h)*10%),hsl(30,95%,calc(15% + var(--h)*65%)));transition:background 2s}
+#d p{position:absolute;left:12%;margin:0;color:transparent;background:radial-gradient(circle 22vmin at var(--x) var(--y),#ffe9b0,#ffe9b000) fixed;-webkit-background-clip:text;background-clip:text;transition:opacity 2s}
+#d i{position:absolute;left:calc(var(--x) - 3vmin);top:calc(var(--y) - 3vmin);width:6vmin;height:6vmin;border-radius:50%;background:#ffd98a;filter:blur(calc(1vmin + var(--h)*2vmin));opacity:.7;pointer-events:none}
+#d s{position:absolute;bottom:0;width:100%;height:calc(8% + var(--h)*4%);background:#05060f;transition:2s}
+</style>
+<div id=d>
+<p style="top:18%">nothing is written yet.</p>
+<p style="top:30%;left:20%">the light is not a verdict,</p>
+<p style="top:42%;left:28%">only a place to begin.</p>
+<p style="top:54%;left:16%">touch the dark. it opens.</p>
+<i></i><s></s>
+</div>
+<script>
+var d=document.getElementById('d'),h=0;
+d.onmousemove=d.ontouchmove=function(e){e=e.touches?e.touches[0]:e;d.style.setProperty('--x',e.clientX+'px');d.style.setProperty('--y',e.clientY+'px')};
+d.onclick=function(){h=h>=1?0:Math.min(1,h+.34);d.style.setProperty('--h',h)};
+</script>
+</section>
