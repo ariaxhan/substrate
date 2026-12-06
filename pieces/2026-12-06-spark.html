@@ -1,0 +1,62 @@
+<section data-date='2026-12-06' data-type='spark'>
+<style>
+#t{margin:0;background:#0b0a12;color:#8a85a0;font:12px Georgia,serif;text-align:center}
+#t canvas{display:block;width:100%;max-width:600px;margin:auto;cursor:crosshair}
+</style>
+<div id=t><canvas id=c width=600 height=400></canvas>drag one word toward the other &middot; click to force the meeting</div>
+<script>
+(()=>{
+const c=document.getElementById('c'),x=c.getContext('2d'),W=600,H=400,
+P=[["salt","water"],["stone","wind"],["I","you"],["night","fire"],["then","now"],["ash","seed"]];
+let i=0,A,B,S,ps=[],m=null,hit=0;
+function R(){
+ let p=P[i++%P.length],a=p[0],b=p[1],s='';
+ A={t:a,x:80,y:120+Math.random()*160,c:'#ff7a45'};
+ B={t:b,x:520,y:120+Math.random()*160,c:'#4fd6ff'};
+ for(let k=0;k<Math.max(a.length,b.length);k++)s+=(a[k]||'')+(b[k]||'');
+ S=s;hit=0;
+}
+function boom(){
+ let mx=(A.x+B.x)/2,my=(A.y+B.y)/2;
+ A.x=B.x=mx;A.y=B.y=my;hit=1;
+ for(let k=0;k<110;k++){
+  let a=Math.random()*6.283,v=Math.random()*3+.4;
+  ps.push({x:mx,y:my,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:k%2?A.c:B.c});
+ }
+}
+c.onmousemove=e=>{
+ let r=c.getBoundingClientRect();
+ m={x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
+};
+c.onmouseleave=()=>m=null;
+c.onclick=()=>hit>60?R():hit||boom();
+R();
+(function f(){
+ x.globalCompositeOperation='source-over';
+ x.fillStyle='rgba(11,10,18,.22)';x.fillRect(0,0,W,H);
+ x.globalCompositeOperation='lighter';
+ x.textAlign='center';x.font='italic 38px Georgia,serif';
+ if(!hit){
+  if(m){B.x+=(m.x-B.x)*.07;B.y+=(m.y-B.y)*.07;A.x+=(B.x-A.x)*.015;A.y+=(B.y-A.y)*.015}
+  else{A.x+=(300-A.x)*.004;B.x+=(300-B.x)*.004;A.y+=(200-A.y)*.004;B.y+=(200-B.y)*.004}
+  if(Math.hypot(A.x-B.x,A.y-B.y)<64)boom();
+  for(let w of[A,B]){x.fillStyle=w.c;x.fillText(w.t,w.x,w.y)}
+ }else{
+  hit++;
+  let a=Math.min(1,hit/40);
+  x.fillStyle='rgba(255,255,255,'+a+')';
+  x.font='italic '+(30+a*22)+'px Georgia,serif';
+  x.fillText(S,A.x,A.y);
+  if(hit>300)R();
+ }
+ for(let p of ps){
+  p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy*=.97;p.l-=.012;
+  x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.fillRect(p.x,p.y,2,2);
+ }
+ x.globalAlpha=1;
+ ps=ps.filter(p=>p.l>0);
+ requestAnimationFrame(f);
+})();
+})();
+</script>
+</section>
