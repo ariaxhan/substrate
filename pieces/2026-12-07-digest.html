@@ -1,0 +1,43 @@
+<section data-date='2026-12-07' data-type='digest'>
+<style>
+#k{position:relative;background:#0b0d10;height:100vh;overflow:hidden;font:italic 13px Georgia,serif;color:#8fa6b8}
+#k canvas{width:100%;height:100%;display:block;cursor:crosshair}
+#k p{position:absolute;left:22px;bottom:16px;margin:0;letter-spacing:.14em;pointer-events:none}
+</style>
+<div id=k><canvas></canvas><p id=t></p></div>
+<script>
+(()=>{
+const k=document.getElementById('k'),c=k.firstChild,x=c.getContext('2d'),t=document.getElementById('t'),
+W_="note,claim,trace,thread,proof,echo,seed,graph,memory,link".split(',');
+let W,H,P=[],m={x:-999,y:-999},r=Math.random;
+const R=()=>{W=c.width=k.clientWidth;H=c.height=k.clientHeight};R();onresize=R;
+const add=(a,b)=>P.push({x:a,y:b,vx:0,vy:0,w:W_[P.length%10],s:0,d:0});
+for(let i=0;i<45;i++)add(r()*W,r()*H);
+c.onmousemove=e=>{let b=c.getBoundingClientRect();m={x:e.clientX-b.left,y:e.clientY-b.top}};
+c.onclick=e=>{let b=c.getBoundingClientRect();add(e.clientX-b.left,e.clientY-b.top)};
+const L=(a,b,s,h,al)=>{x.strokeStyle=`hsla(${h},70%,${55+s*20}%,${al})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()};
+(function f(){
+x.fillStyle='rgba(11,13,10,.35)';x.fillRect(0,0,W,H);
+P.forEach(a=>a.d=0);
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
+let a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,s=(a.s+b.s)/2;
+if(d<110){a.d++;b.d++;
+let F=(d-70)*.0006*(.2+s*2);a.vx+=dx/d*F;a.vy+=dy/d*F;b.vx-=dx/d*F;b.vy-=dy/d*F;
+L(a,b,s,200+s*80,.15+s*.7)}
+else if(d<230){let q=Math.hypot((a.x+b.x)/2-m.x,(a.y+b.y)/2-m.y);
+if(q<140)L(a,b,0,35,(1-q/140)*.35)}}
+let n=0;
+P.forEach(a=>{
+a.s=Math.max(0,Math.min(1,a.s+(a.d>2?.01:-.006)));
+if(a.s>.9)n++;
+a.vx+=(r()-.5)*.03*(1-a.s);a.vy+=(r()-.5)*.03*(1-a.s);
+a.vx*=.94;a.vy*=.94;a.x+=a.vx;a.y+=a.vy;
+if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+x.fillStyle=`hsl(${35+a.s*165},${40+a.s*40}%,${40+a.s*40}%)`;
+x.beginPath();x.arc(a.x,a.y,1.5+a.s*3.5,0,7);x.fill();
+if(a.s>.5&&Math.hypot(a.x-m.x,a.y-m.y)<130){x.fillStyle='#cfe3f2';x.fillText(a.w,a.x+8,a.y-6)}});
+t.textContent=`${P.length} fragments · ${n} structure · ${P.length?Math.round(n/P.length*100):0}% knowing`;
+requestAnimationFrame(f)})();
+})();
+</script>
+</section>
