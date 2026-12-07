@@ -1,0 +1,37 @@
+<section data-date='2026-12-07' data-type='morning'>
+<style>
+#dw{position:relative;height:100vh;min-height:360px;overflow:hidden;cursor:crosshair;font:italic 1.2rem Georgia,serif;color:#2a1f3d;user-select:none;background:#10132b}
+#dw i{position:absolute;inset:0;transition:background .3s}
+#dw b{position:absolute;left:0;right:0;bottom:0;height:22%;background:#07080f;font-weight:400}
+#dw u{position:absolute;text-decoration:none;white-space:nowrap;transform:translate(-50%,-50%);animation:f 6s forwards;pointer-events:none}
+#dw h1{position:absolute;bottom:6%;width:100%;text-align:center;margin:0;font:400 .8rem ui-monospace,monospace;letter-spacing:.5em;color:#fff7;z-index:2}
+@keyframes f{0%{opacity:0;letter-spacing:-.1em}20%{opacity:1}100%{opacity:0;letter-spacing:.12em}}
+</style>
+<div id=dw><i></i><b></b><h1>NOT YET WRITTEN</h1></div>
+<script>
+(()=>{
+const d=document.getElementById('dw'),s=d.firstChild,h=d.lastChild,
+L=['the day has not decided','a blank is a promise','nobody has spoken yet','begin anywhere','light arrives before the reason','this hour belongs to no one'];
+let x=.5,y=.15,n=0,t=0;
+const m=(a,b,k)=>Math.round(a+(b-a)*k),
+draw=()=>{
+ const k=Math.min(1,Math.max(0,y)),
+ c=[m(16,255,k),m(19,170,k*k),m(43,90,k)],
+ e=[m(16,255,k*k),m(19,225,k),m(43,170,k)];
+ s.style.background=`radial-gradient(circle at ${x*100}% ${78-k*45}%,#fff ${k*2}%,rgb(${e}) ${6+k*12}%,rgb(${c}) ${45+k*30}%,#10132b)`;
+ h.style.color=k>.6?'#3a2a4a':'#fff7';
+};
+d.onmousemove=e=>{const r=d.getBoundingClientRect();x=(e.clientX-r.left)/r.width;y=1-(e.clientY-r.top)/r.height;draw()};
+d.onclick=e=>{
+ const r=d.getBoundingClientRect(),u=document.createElement('u');
+ u.textContent=L[n++%L.length];
+ u.style.left=e.clientX-r.left+'px';u.style.top=e.clientY-r.top+'px';
+ u.style.color=y>.5?'#2a1f3d':'#ffe9c4';
+ d.append(u);setTimeout(()=>u.remove(),6000);
+ h.textContent=['NOT YET WRITTEN','WRITING','WRITTEN IN LIGHT'][Math.min(2,n>>1)];
+};
+draw();
+setInterval(()=>{t+=.02;if(!d.matches(':hover')){y=.15+.1*Math.sin(t);draw()}},60);
+})();
+</script>
+</section>
