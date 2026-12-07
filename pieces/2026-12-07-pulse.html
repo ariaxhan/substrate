@@ -1,0 +1,32 @@
+<section data-date='2026-12-07' data-type='pulse'>
+<style>
+#t{position:relative;height:360px;overflow:hidden;background:linear-gradient(90deg,#f4e3c1 50%,#14182b 50%);font:italic 15px Georgia,serif;cursor:crosshair;user-select:none}
+#t.f{background:linear-gradient(90deg,#14182b 50%,#f4e3c1 50%)}
+#b{position:absolute;left:10%;width:80%;top:50%;height:3px;background:#c8553d;margin-top:-2px}
+#b i{position:absolute;top:-24px;width:50px;height:50px;border-radius:50%;background:#14182b}
+#b i+i{right:0;background:#f4e3c1}
+#b i:first-child{left:0}
+#t.f #b i{background:#f4e3c1}
+#t.f #b i+i{background:#14182b}
+#p{position:absolute;left:50%;top:50%;margin-top:2px;margin-left:-14px;border:14px solid transparent;border-bottom:36px solid #c8553d;transition:.4s}
+#t.l #p{border-bottom-color:#fff;filter:drop-shadow(0 0 14px #fff);transform:scale(1.3)}
+#w{position:absolute;width:100%;top:78%;text-align:center;color:#c8553d;opacity:0;transition:opacity 1s;mix-blend-mode:difference;letter-spacing:.4em}
+#t.l #w{opacity:1}
+</style>
+<div id=t><div id=b><i></i><i></i></div><div id=p></div><div id=w>halfway</div></div>
+<script>
+(function(){
+var t=document.getElementById('t'),b=document.getElementById('b'),m=null,f=0,c=0;
+t.onmousemove=function(e){var r=t.getBoundingClientRect();m=((e.clientX-r.left)/r.width-.5)*40};
+t.onmouseleave=function(){m=null};
+t.onclick=function(){f^=1;t.classList.toggle('f');c=-c*2};
+function L(T){
+var g=m==null?Math.sin(T/700)*6*(.5+.5*Math.sin(T/5000)):m;
+c+=(g-c)*.08;
+b.style.transform='rotate('+c+'deg)';
+t.classList.toggle('l',Math.abs(c)<1);
+requestAnimationFrame(L)}
+requestAnimationFrame(L)
+})()
+</script>
+</section>
