@@ -1,0 +1,52 @@
+<section data-date='2026-12-07' data-type='spark'>
+<style>
+.tc{display:block;width:100%;max-width:640px;background:#0a0910;cursor:crosshair}
+</style>
+<canvas class=tc></canvas>
+<script>
+(()=>{
+const c=document.currentScript.previousElementSibling,x=c.getContext('2d'),R=Math.random,
+P=[['flint','steel','spark'],['salt','water','sea'],['I','you','we'],['night','day','dusk'],['two','one','all'],['ash','seed','green']];
+c.width=640;c.height=360;
+let k=0,m,ps=[],msg='',mt=0,B;
+const reset=()=>B=[{x:40,y:60+R()*240,vx:0,vy:0,h:20},{x:600,y:60+R()*240,vx:0,vy:0,h:210}];
+reset();
+c.onmousemove=e=>{let r=c.getBoundingClientRect();m=[(e.clientX-r.left)*640/r.width,(e.clientY-r.top)*360/r.height]};
+c.onmouseleave=()=>m=0;
+function hit(){
+ let[a,b]=B,mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+ for(let i=0;i<110;i++){let t=R()*6.3,s=R()*3.2+.4;ps.push({x:mx,y:my,vx:Math.cos(t)*s,vy:Math.sin(t)*s,l:1,h:i%2?a.h:b.h})}
+ msg=P[k][2];mt=1;mx_=mx;my_=my;k=(k+1)%P.length;reset();m=0
+}
+c.onclick=hit;
+let mx_=320,my_=180;
+function step(){
+ x.fillStyle='rgba(10,9,16,.18)';x.fillRect(0,0,640,360);
+ let[a,b]=B;
+ if(m){a.vx+=(m[0]-a.x)*.004;a.vy+=(m[1]-a.y)*.004}
+ else{a.vx+=(b.x-a.x)*.0006;a.vy+=(b.y-a.y)*.0006}
+ b.vx+=(a.x-b.x)*.0012;b.vy+=(a.y-b.y)*.0012;
+ B.map(o=>{o.vx*=.95;o.vy*=.95;o.x+=o.vx;o.y+=o.vy});
+ B.map((o,i)=>{
+  x.fillStyle=`hsl(${o.h},90%,60%)`;x.beginPath();x.arc(o.x,o.y,9,0,6.3);x.fill();
+  x.fillStyle=`hsla(${o.h},70%,75%,.8)`;x.fillText(P[k][i],o.x-9,o.y-16)
+ });
+ if(Math.hypot(a.x-b.x,a.y-b.y)<18)hit();
+ ps=ps.filter(p=>p.l>0);
+ ps.map(p=>{
+  p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy*=.97;p.l-=.008;
+  let h=p.h+(120-p.h)*(1-p.l);
+  x.fillStyle=`hsla(${h},90%,60%,${p.l})`;x.fillRect(p.x,p.y,2.5,2.5)
+ });
+ if(mt>0){
+  x.font='italic 34px Georgia';x.fillStyle=`hsla(120,80%,85%,${mt})`;
+  x.textAlign='center';x.fillText(msg,mx_,my_);
+  x.font='15px Georgia';x.textAlign='left';mt-=.006
+ }
+ requestAnimationFrame(step)
+}
+x.font='15px Georgia';
+step()
+})()
+</script>
+</section>
