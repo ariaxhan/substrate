@@ -1,0 +1,29 @@
+<section data-date='2026-12-06' data-type='reflection'>
+<style>
+.nt{position:relative;height:100vh;min-height:360px;background:linear-gradient(#05060f,#141233 70%,#2a1f3d);overflow:hidden;cursor:crosshair;font:italic 1.1rem Georgia,serif;color:#cfd0ee}
+.nt canvas{position:absolute;inset:0;width:100%;height:100%}
+.nt p{position:absolute;bottom:9%;width:100%;text-align:center;margin:0;letter-spacing:.3em;opacity:.45;pointer-events:none;transition:opacity 3s}
+.nt b{position:absolute;font-weight:400;pointer-events:none;transform:translate(-50%,-190%);animation:w 6s forwards;white-space:nowrap}
+@keyframes w{0%{opacity:0;filter:blur(8px)}20%{opacity:.9;filter:none}100%{opacity:0;letter-spacing:.6em}}
+</style>
+<div class="nt"><canvas></canvas><p>the day is done. touch the dark.</p>
+<script>
+(function(){var d=document.currentScript.parentNode,c=d.querySelector('canvas'),x=c.getContext('2d'),p=d.querySelector('p'),S=[],m={x:-9,y:-9},W,H,
+w='rest,enough,soft,again,slow,held,quiet,begin,breathe,here,kept,still'.split(',');
+function R(){W=c.width=d.clientWidth;H=c.height=d.clientHeight}R();addEventListener('resize',R);
+function A(a,b,k){S.push({x:a,y:b,r:Math.random()*1.5+.6,t:Math.random()*6,k:k})}
+function B(){A(Math.random()*W,Math.random()*H*.8)}
+for(var i=0;i<14;i++)B();
+setInterval(function(){S.length<90&&B()},1800);
+d.onmousemove=function(e){var r=d.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top};
+d.onclick=function(e){var r=d.getBoundingClientRect(),a=e.clientX-r.left,b=e.clientY-r.top,s=document.createElement('b');
+A(a,b,1);p.style.opacity=0;s.textContent=w[Math.random()*w.length|0];s.style.left=a+'px';s.style.top=b+'px';d.appendChild(s);setTimeout(function(){s.remove()},6e3)};
+(function L(t){x.clearRect(0,0,W,H);t/=1e3;
+S.forEach(function(s,i){var g=.5+.5*Math.sin(t+s.t),h=Math.hypot(s.x-m.x,s.y-m.y);
+S.forEach(function(o,j){var q=Math.hypot(s.x-o.x,s.y-o.y);
+if(j>i&&q<150&&h<190){x.strokeStyle='rgba(190,185,255,'+(.4*(1-q/150)*(1-h/190))+')';x.beginPath();x.moveTo(s.x,s.y);x.lineTo(o.x,o.y);x.stroke()}});
+x.fillStyle='rgba(255,246,220,'+(.35+.65*g)+')';x.shadowBlur=s.k?14:h<90?12:3;x.shadowColor='#fff4c8';
+x.beginPath();x.arc(s.x,s.y,s.r*(s.k?2:1)*(1+(h<90)*.8),0,7);x.fill()});
+requestAnimationFrame(L)})(0)})()
+</script></div>
+</section>
