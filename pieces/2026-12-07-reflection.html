@@ -1,0 +1,43 @@
+<section data-date='2026-12-07' data-type='reflection'>
+<style>
+#n{position:relative;height:100vh;min-height:360px;overflow:hidden;background:linear-gradient(#05060f,#141233 70%,#2a1e3c);font:italic 22px Georgia,serif;cursor:crosshair}
+#n canvas{position:absolute;inset:0;width:100%;height:100%}
+#n p{position:absolute;left:0;right:0;bottom:7%;margin:0;text-align:center;color:#a9a3c9;letter-spacing:.2em;opacity:.5;transition:opacity 3s}
+</style>
+<div id="n"><canvas></canvas><p>the day is done. touch the dark.</p></div>
+<script>
+(()=>{
+const n=document.getElementById('n'),c=n.querySelector('canvas'),x=c.getContext('2d'),p=n.querySelector('p');
+const W=['rest','enough','held','quiet','soft','kept','still','here','begin','again'];
+let S=[],w,h,t=0;
+const R=()=>{w=c.width=n.clientWidth;h=c.height=n.clientHeight};
+R();onresize=R;
+const add=(a,b,l)=>S.push({a,b,r:1+Math.random()*2,k:Math.random()*6,l,born:t});
+for(let i=0;i<5;i++)add(Math.random()*w,Math.random()*h*.6);
+n.onclick=e=>{
+ const r=n.getBoundingClientRect();
+ add(e.clientX-r.left,e.clientY-r.top,S.length%3==2?W[S.length%10]:0);
+ p.style.opacity=0;
+};
+(function f(){
+ t+=.016;
+ x.clearRect(0,0,w,h);
+ S.forEach((s,i)=>{
+  const g=Math.min(1,(t-s.born)*.7),m=g*(.6+.4*Math.sin(t*1.3+s.k));
+  x.fillStyle='rgba(255,246,220,'+m+')';
+  x.shadowColor='#fff4cc';x.shadowBlur=12*g;
+  x.beginPath();x.arc(s.a,s.b,s.r*g,0,7);x.fill();
+  x.shadowBlur=0;
+  for(let j=0;j<i;j++){
+   const o=S[j],d=Math.hypot(s.a-o.a,s.b-o.b);
+   if(d<150){x.strokeStyle='rgba(180,170,255,'+.25*g*(1-d/150)+')';
+    x.beginPath();x.moveTo(s.a,s.b);x.lineTo(o.a,o.b);x.stroke()}
+  }
+  if(s.l){x.fillStyle='rgba(255,230,200,'+Math.min(.8,(t-s.born)*.25)+')';
+   x.font='italic 16px Georgia';x.fillText(s.l,s.a+10,s.b-8)}
+ });
+ requestAnimationFrame(f);
+})();
+})();
+</script>
+</section>
