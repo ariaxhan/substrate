@@ -40,7 +40,7 @@ echo "Manifest updated: $(echo "$pieces" | grep -c 'file') pieces"
 # Push to GitHub for Cloudflare auto-deploy
 cd "$SITE_DIR"
 if git status --porcelain | grep -q .; then
-    . "$HOME/Documents/Vaults/_meta/services/git-lock.sh"
+    . "$HOME/Documents/Vaults/_meta/services/runner-lock.sh"
     # Stage only this script's output. No paths here used to mean the "-A"
     # default, which sweeps the whole dirty tree (see 0bab0a3c0).
     locked_commit_push "$SITE_DIR" "feat: add $(date +%Y-%m-%d) pieces
