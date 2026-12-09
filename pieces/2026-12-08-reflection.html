@@ -1,0 +1,40 @@
+<section data-date='2026-12-08' data-type='reflection'>
+<style>
+#n{position:relative;height:100vh;overflow:hidden;background:linear-gradient(#05060f,#141233 70%,#2a1f3d);cursor:crosshair;font-family:Georgia,'Times New Roman',serif}
+#n canvas{position:absolute;inset:0;width:100%;height:100%}
+#w{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#e8e0ff;font-style:italic;letter-spacing:.4em;font-size:1.3rem;opacity:0;transition:opacity 4s;pointer-events:none}
+#h{position:absolute;top:8%;width:100%;text-align:center;color:#8a86b0;font-size:.8rem;letter-spacing:.3em;transition:opacity 3s}
+</style>
+<div id="n"><canvas id="c"></canvas><div id="h">the day is done. touch the dark.</div><div id="w"></div></div>
+<script>
+(function(){
+var n=document.getElementById('n'),c=document.getElementById('c'),x=c.getContext('2d'),
+w=document.getElementById('w'),h=document.getElementById('h'),
+S=[],m={x:-999,y:-999},W,H,words=['rest','still','enough','soon'],k=0;
+function r(){W=c.width=n.clientWidth;H=c.height=n.clientHeight}
+r();window.onresize=r;
+function add(px,py){S.push({x:px,y:py,a:0,s:1+Math.random()*2,p:Math.random()*6});
+if(S.length%5==0&&k<words.length){w.textContent=words[k++];w.style.opacity=1;h.style.opacity=0;
+setTimeout(function(){w.style.opacity=0},5000)}}
+for(var i=0;i<30;i++)add(Math.random()*W,Math.random()*H*.8);
+n.onclick=function(e){var b=n.getBoundingClientRect();add(e.clientX-b.left,e.clientY-b.top)};
+n.onmousemove=function(e){var b=n.getBoundingClientRect();m.x=e.clientX-b.left;m.y=e.clientY-b.top};
+(function f(t){
+x.clearRect(0,0,W,H);
+S.forEach(function(s,i){
+s.a=Math.min(1,s.a+.01);
+var d=Math.hypot(s.x-m.x,s.y-m.y),g=Math.max(0,1-d/160),
+tw=.6+.4*Math.sin(t/900+s.p);
+S.forEach(function(o,j){
+if(j<=i)return;
+var q=Math.hypot(s.x-o.x,s.y-o.y),
+l=Math.min(g,Math.max(0,1-Math.hypot(o.x-m.x,o.y-m.y)/160));
+if(q<140&&l>0){x.strokeStyle='rgba(190,180,255,'+(l*(1-q/140)*.6)+')';
+x.beginPath();x.moveTo(s.x,s.y);x.lineTo(o.x,o.y);x.stroke()}});
+x.fillStyle='rgba(255,246,220,'+(s.a*tw)+')';
+x.shadowColor='#c8bfff';x.shadowBlur=6+g*20;
+x.beginPath();x.arc(s.x,s.y,s.s*(1+g),0,7);x.fill()});
+requestAnimationFrame(f)})(0);
+})();
+</script>
+</section>
