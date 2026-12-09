@@ -1,0 +1,35 @@
+<section data-date='2026-12-09' data-type='morning'>
+<style>
+#d{position:relative;height:100vh;overflow:hidden;cursor:crosshair;font:italic 5vmin Georgia,serif;color:#fff;
+background:linear-gradient(#0b1030,#2a2a6a calc(var(--h)*.5),#e8745a var(--h),#ffd9a0 calc(var(--h) + 25%));
+transition:background .2s}
+#s{position:absolute;left:calc(var(--x)*1% - 8vmin);top:calc(var(--h) - 8vmin);width:16vmin;height:16vmin;border-radius:50%;
+background:#fff4cf;box-shadow:0 0 12vmin 6vmin #ffd27a99}
+#g{position:absolute;inset:auto 0 0;height:30%;background:#0b1030;opacity:calc(1 - var(--k))}
+#t{position:absolute;bottom:12%;width:100%;text-align:center;letter-spacing:1vmin;mix-blend-mode:difference}
+#t span{transition:opacity 2s;opacity:0}
+#t span.on{opacity:1}
+#h{position:absolute;top:4%;width:100%;text-align:center;font-size:2vmin;opacity:.5;letter-spacing:.5vmin}
+</style>
+<div id=d style="--h:90%;--x:50;--k:0">
+<div id=h>move to lift the light &middot; click to write the day</div>
+<div id=s></div><div id=g></div><div id=t></div>
+</div>
+<script>
+(function(){
+var d=document.getElementById('d'),t=document.getElementById('t'),
+w='nothing yet happened. everything might. begin.'.split(' '),i=0;
+d.onmousemove=function(e){
+var y=e.clientY/innerHeight;
+d.style.setProperty('--h',(20+y*70)+'%');
+d.style.setProperty('--x',e.clientX/innerWidth*100);
+d.style.setProperty('--k',1-y)};
+d.onclick=function(){
+var s=document.createElement('span');
+s.textContent=w[i%w.length]+' ';
+t.appendChild(s);
+setTimeout(function(){s.className='on'},30);
+if(++i%w.length==0)t.textContent=''};
+})();
+</script>
+</section>
