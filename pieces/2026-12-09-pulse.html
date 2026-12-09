@@ -1,0 +1,40 @@
+<section data-date='2026-12-09' data-type='pulse'>
+<style>
+#h{position:relative;width:100%;height:100vh;background:#0e0c1f;overflow:hidden;cursor:crosshair}
+#h canvas{display:block;width:100%;height:100%}
+#h i{position:absolute;left:0;right:0;top:12%;text-align:center;font:italic 15px/1 Georgia,serif;letter-spacing:.5em;color:#e9dcc0;opacity:0;transition:opacity 1.5s;pointer-events:none}
+</style>
+<div id="h"><canvas></canvas><i>halfway</i></div>
+<script>
+(()=>{const h=document.getElementById('h'),c=h.firstChild,x=c.getContext('2d'),w=h.lastChild;
+let W,H,a=0,g=0,s=1,S=1,q=0,r=[],G=[];
+for(let i=0;i<60;i++)G.push([Math.random()*2-1,Math.random()]);
+const R=()=>{W=c.width=h.clientWidth;H=c.height=h.clientHeight};R();onresize=R;
+h.onmousemove=e=>{const b=h.getBoundingClientRect();g=((e.clientX-b.left)/W-.5)*.7};
+h.ontouchmove=e=>{g=((e.touches[0].clientX/W)-.5)*.7};
+h.onclick=()=>{S=-S;r.push(0)};
+(function f(t){
+a+=(g-a)*.06+Math.sin(t/900)*.0006;s+=(S-s)*.05;
+const m=W/2,n=H/2,L=W*.36,B=Math.abs(a)<.012;
+q+=B?.01:-.02;q=Math.max(0,Math.min(1,q));w.style.opacity=q;
+x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
+x.translate(m,n);x.rotate(a);x.scale(s,1);
+let k=x.createLinearGradient(-W,0,W,0);
+k.addColorStop(0,'#f4e9d1');k.addColorStop(.5,'#e8a85a');k.addColorStop(.5,'#2a2358');k.addColorStop(1,'#0e0c1f');
+x.fillStyle=k;x.fillRect(-W,-H,2*W,2*H);
+x.strokeStyle='#e9dcc0';x.lineWidth=2;x.beginPath();x.moveTo(-L,0);x.lineTo(L,0);x.stroke();
+x.fillStyle='#d9531e';x.beginPath();x.arc(-L,-18,16+8*(1-g/.35>1?0:0),0,7);x.fill();
+x.fillStyle='#cfd6ff';x.beginPath();x.arc(L,-18,16,0,7);x.fill();
+x.fillStyle='#14122b';x.beginPath();x.arc(L+7,-22,14,0,7);x.fill();
+G.forEach(p=>{p[0]+=a*.03*(.5+p[1]);if(p[0]>1)p[0]=-1;if(p[0]<-1)p[0]=1;
+x.fillStyle=p[0]<0?'#2a2358':'#f4e9d1';x.fillRect(p[0]*L,-5-p[1]*6,2,2)});
+x.setTransform(1,0,0,1,m,n);
+x.fillStyle='#e9dcc0';x.beginPath();x.moveTo(0,0);x.lineTo(-26,60);x.lineTo(26,60);x.fill();
+x.strokeStyle='#e9dcc0';
+r=r.filter(v=>v<1);r=r.map(v=>v+.012);
+if(B&&t%90<16)r.push(0);
+r.forEach(v=>{x.globalAlpha=1-v;x.beginPath();x.arc(0,0,v*W*.6,0,7);x.stroke()});
+x.globalAlpha=1;
+requestAnimationFrame(f)})(0)})();
+</script>
+</section>
