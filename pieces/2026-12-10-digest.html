@@ -1,0 +1,31 @@
+<section data-date='2026-12-10' data-type='digest'><style>
+#s{position:relative;background:#efe8d8;overflow:hidden;font:italic 15px/1.4 Georgia,serif;color:#2b2622}
+#s canvas{display:block;cursor:crosshair}
+#s p{position:absolute;left:18px;bottom:14px;margin:0;pointer-events:none;letter-spacing:.04em}
+</style><div id=s><canvas id=c></canvas><p id=t>dust. touch it. click to keep one.</p></div><script>
+(function(){
+var c=document.getElementById('c'),x=c.getContext('2d'),t=document.getElementById('t'),W,H,P=[],N=[],m={x:-9,y:-9},r=Math.random;
+function R(){W=c.width=innerWidth;H=c.height=Math.max(innerHeight,400)}R();onresize=R;
+function D(){return{x:r()*W,y:r()*H,a:r()*6.28}}
+for(var i=0;i<110;i++)P.push(D());
+c.onmousemove=function(e){m.x=e.offsetX;m.y=e.offsetY};
+c.onclick=function(e){N.push({x:e.offsetX,y:e.offsetY,k:0})};
+function d(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+var T=0;
+function f(){
+x.fillStyle='rgba(239,232,216,.35)';x.fillRect(0,0,W,H);
+var q=0,i,j,k,a,b,n;
+for(i=0;i<P.length;i++){a=P[i];a.a+=(r()-.5)*.5;a.x+=Math.cos(a.a)*.6;a.y+=Math.sin(a.a)*.6;
+for(j=0;j<N.length;j++){n=N[j];var l=d(a,n);if(l<170){a.x+=(n.x-a.x)*.02;a.y+=(n.y-a.y)*.02}
+if(l<7){n.k++;P[i]=D();break}}
+if(d(a,m)<90){x.strokeStyle='rgba(43,38,34,.25)';x.beginPath();x.moveTo(m.x,m.y);x.lineTo(a.x,a.y);x.stroke()}
+x.fillStyle='rgba(43,38,34,.45)';x.fillRect(a.x,a.y,2,2)}
+for(i=0;i<N.length;i++)for(j=i+1;j<N.length;j++)if(d(N[i],N[j])<230){
+x.strokeStyle='rgba(180,50,25,.6)';x.beginPath();x.moveTo(N[i].x,N[i].y);x.lineTo(N[j].x,N[j].y);x.stroke();
+for(k=j+1;k<N.length;k++)if(d(N[i],N[k])<230&&d(N[j],N[k])<230){q++;
+x.fillStyle='rgba(180,50,25,.08)';x.beginPath();x.moveTo(N[i].x,N[i].y);x.lineTo(N[j].x,N[j].y);x.lineTo(N[k].x,N[k].y);x.fill()}}
+for(i=0;i<N.length;i++){n=N[i];x.strokeStyle='#b43219';x.beginPath();x.arc(n.x,n.y,4+n.k*.8,0,6.3);x.stroke()}
+if(N.length)t.textContent=N.length+' kept · '+q+(q==1?' form':' forms')+(q>3?' — it was always going to be a lattice':'');
+requestAnimationFrame(f)}
+f()})();
+</script></section>
