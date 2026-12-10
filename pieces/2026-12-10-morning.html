@@ -1,0 +1,24 @@
+<section data-date='2026-12-10' data-type='morning'>
+<style>
+#d{position:relative;height:100vh;overflow:hidden;cursor:crosshair;font:italic 22px Georgia,serif;color:#2a1a2e;
+--x:50%;--h:8%;background:radial-gradient(circle at var(--x) calc(100% - var(--h)),#fff4c2 0,#ffb27a calc(var(--h) + 6%),#c77a9a calc(var(--h) + 24%),#2b2650 calc(var(--h) + 70%),#0d0b1f 100%);transition:background .6s}
+#d i{position:absolute;transform:translate(-50%,-50%);opacity:0;animation:b 5s forwards;pointer-events:none;white-space:nowrap}
+@keyframes b{20%{opacity:1;letter-spacing:.2em}to{opacity:.0;letter-spacing:.6em;margin-top:-60px}}
+#t{position:absolute;bottom:4%;width:100%;text-align:center;font-size:13px;letter-spacing:.4em;color:#fff8;transition:opacity 2s}
+#d:hover #t{opacity:.35}
+</style>
+<div id=d><div id=t>nothing is written yet</div></div>
+<script>
+(function(){
+var d=document.getElementById('d'),t=document.getElementById('t'),
+w='begin,again,still,soft,now,open,gold,breath,maybe,yes,quiet,wake,first,here,almost'.split(','),n=0,h=8;
+d.onmousemove=function(e){d.style.setProperty('--x',e.clientX/d.offsetWidth*100+'%')};
+d.onclick=function(e){
+h=Math.min(h+7,90);d.style.setProperty('--h',h+'%');
+var s=document.createElement('i'),c=h>55?'#3b2548':'#fff';
+s.textContent=w[n++%w.length];s.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;color:'+(h>40?'#4a2a50':'#fff8');
+d.appendChild(s);setTimeout(function(){s.remove()},5000);
+t.textContent=h>=90?'the day is already yours':'light: '+Math.round(h)+' / 90'};
+})();
+</script>
+</section>
