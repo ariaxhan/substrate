@@ -1,0 +1,23 @@
+<section data-date='2026-12-11' data-type='digest'>
+<style>
+#lt{position:relative;height:100vh;background:#efe8d8;overflow:hidden;cursor:crosshair;font:italic 15px Georgia,serif;color:#3a2f26}
+#lt canvas{position:absolute;inset:0;width:100%;height:100%}
+#lt p{position:absolute;left:24px;bottom:18px;margin:0;pointer-events:none;letter-spacing:.04em}
+</style>
+<div id=lt><canvas></canvas><p>drag slowly. nothing is known yet.</p></div>
+<script>
+(()=>{const r=document.getElementById('lt'),c=r.querySelector('canvas'),x=c.getContext('2d'),t=r.querySelector('p'),P=[],G=44,D=80;let W,H,L;
+const S=()=>{W=c.width=r.clientWidth;H=c.height=r.clientHeight};S();onresize=S;
+const add=(a,b)=>{P.push({x:a,y:b,a:0});if(P.length>170)P.shift();L=[a,b]};
+r.onmousemove=e=>{const b=r.getBoundingClientRect(),a=e.clientX-b.left,d=e.clientY-b.top;if(!L||Math.hypot(a-L[0],d-L[1])>26)add(a,d)};
+r.onclick=e=>{const b=r.getBoundingClientRect();add(e.clientX-b.left,e.clientY-b.top)};
+const W2=["nothing is known yet","scattered","a pair","a line","a triangle","a lattice","structure is what remains","it was always there"];
+(function f(){x.clearRect(0,0,W,H);const n=P.length,E=[],N=P.map(()=>[]);let k=0,tr=0;
+P.forEach(p=>{p.a++;const s=Math.min(p.a/900,1)*.04;p.x+=(Math.round(p.x/G)*G-p.x)*s;p.y+=(Math.round(p.y/G)*G-p.y)*s});
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<D){N[i][j]=N[j][i]=1;k++;x.strokeStyle=`rgba(90,50,30,${(1-d/D)*.7})`;x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(N[i][j])for(let m=j+1;m<n;m++)if(N[i][m]&&N[j][m]){tr++;x.fillStyle='rgba(176,64,40,.08)';x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.lineTo(P[m].x,P[m].y);x.fill()}
+P.forEach(p=>{const q=Math.min(p.a/900,1);x.fillStyle=q>.9?'#b04028':'#3a2f26';x.beginPath();x.arc(p.x,p.y,2+q*2,0,7);x.fill()});
+if(n)t.textContent=W2[Math.min(7,Math.floor(Math.log2(1+tr)))]+" · "+n+" facts · "+k+" bonds · "+tr+" faces";
+requestAnimationFrame(f)})()})();
+</script>
+</section>
