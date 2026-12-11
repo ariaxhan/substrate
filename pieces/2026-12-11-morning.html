@@ -1,0 +1,39 @@
+<section data-date='2026-12-11' data-type='morning'>
+<style>
+#d{position:relative;height:100vh;overflow:hidden;cursor:crosshair;font:italic 5vmin Georgia,serif;color:#fff;background:#0b0e1c}
+#d p{position:absolute;margin:0;transition:opacity .4s;opacity:0;white-space:nowrap;text-shadow:0 0 12px #fff8}
+#d b{position:absolute;font-weight:400;font-size:3vmin;color:#2a1a1a;text-shadow:none;animation:u 3s forwards;transform:translate(-50%,-50%)}
+@keyframes u{from{opacity:0}to{opacity:.8}}
+#h{position:absolute;left:0;right:0;bottom:0;height:1px;background:#fff6}
+</style>
+<div id=d><i id=h></i>
+<p style="left:12%;top:22%">the day</p>
+<p style="left:48%;top:46%">is not yet</p>
+<p style="left:22%;top:70%">written</p>
+</div>
+<script>
+(function(){
+var d=document.getElementById('d'),P=d.querySelectorAll('p'),
+x=.5,y=0,ty=0,W=['begin','now','yet','open','light','you'],n=0;
+function f(){
+y+=(ty-y)*.04;
+var r=Math.max(0,y),
+a=Math.round(11+r*230),
+c='radial-gradient(circle at '+x*100+'% '+(100-r*60)+'%,hsl('+(40-r*10)+',100%,'+(30+r*45)+'%) 0,hsl('+(340-r*20)+',70%,'+(20+r*30)+'%) '+(8+r*30)+'%,hsl('+(230-r*20)+',50%,'+(8+r*40)+'%) 90%)';
+d.style.background=c;
+P.forEach(function(p){
+var o=p.offsetTop/d.offsetHeight,
+k=1-Math.abs((1-o)*.8-r)*2.2;
+p.style.opacity=Math.max(0,Math.min(1,k));
+});
+requestAnimationFrame(f)}
+d.onmousemove=function(e){x=e.clientX/innerWidth;ty=1-e.clientY/innerHeight};
+d.onclick=function(e){
+var b=document.createElement('b');
+b.textContent=W[n++%W.length];
+b.style.left=e.clientX+'px';b.style.top=e.clientY+'px';
+d.appendChild(b)};
+f();
+})();
+</script>
+</section>
