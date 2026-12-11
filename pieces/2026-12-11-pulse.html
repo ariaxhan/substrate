@@ -1,0 +1,45 @@
+<section data-date='2026-12-11' data-type='pulse'>
+<style>
+#p{margin:0;height:100vh;overflow:hidden;position:relative;cursor:crosshair;font:italic 15px Georgia,serif}
+#p canvas{display:block;width:100%;height:100%}
+#p i{position:absolute;left:0;right:0;bottom:7vh;text-align:center;color:#fff;mix-blend-mode:difference;letter-spacing:.5em;font-size:13px}
+</style>
+<div id=p><canvas id=c></canvas><i>halfway</i></div>
+<script>
+(()=>{
+const k=document.getElementById('c'),x=k.getContext('2d'),P=document.getElementById('p');
+let W,H,a=0,t=0,m=0,f=1,r=[],h=new Date().getHours()+new Date().getMinutes()/60;
+const z=()=>{W=k.width=P.clientWidth;H=k.height=P.clientHeight};z();onresize=z;
+P.onmousemove=e=>{const q=e.clientX/W-.5;m=q*.7;
+if(Math.hypot(e.clientX-W/2,e.clientY-H*.62)<40&&!r.some(o=>o<9))r.push(0)};
+P.onclick=()=>{f=-f;r.push(0)};
+const L=(y,s)=>{x.fillStyle=s;x.beginPath();x.arc(0,0,y,0,7);x.fill()};
+(function d(){
+t+=.02;
+// rest tilt: the real hour leans the beam until you disturb it
+const rest=(h-12)/12*.25*f;
+const tg=(m||rest)+Math.sin(t*3)*.012;
+a+=(tg-a)*.06;
+let g=x.createLinearGradient(0,0,W,0);
+g.addColorStop(0,f>0?'#f4e4c1':'#0c1033');g.addColorStop(.5,'#8a7f94');g.addColorStop(1,f>0?'#0c1033':'#f4e4c1');
+x.fillStyle=g;x.fillRect(0,0,W,H);
+x.save();x.translate(W/2,H*.62);
+// ripples from the fulcrum
+r=r.map(o=>o+.5).filter(o=>o<Math.max(W,H)/2);
+r.forEach(o=>{x.strokeStyle='rgba(255,255,255,'+(1-o/(W/2))*.5+')';x.beginPath();x.arc(0,0,o*3,0,7);x.stroke()});
+// heartbeat
+const b=Math.pow(Math.sin(t*2.2)*.5+.5,8);
+x.fillStyle='#fff';x.beginPath();x.moveTo(-26-b*8,60);x.lineTo(26+b*8,60);x.lineTo(0,2);x.fill();
+x.rotate(a);
+for(let i=0;i<24;i++){
+ const u=(i-11.5)/11.5,X=u*W*.4,s=i<12?1:-1,v=i<12?'#2a1b0c':'#f4e4c1';
+ x.save();x.translate(X,0);x.rotate(-a);
+ x.fillStyle=f*s>0?v:(i<12?'#0c1033':'#f4e4c1');
+ x.fillStyle=(i<12)==(f>0)?'#2a1b0c':'#f4e4c1';
+ L(3+Math.abs(Math.sin(t+i*.5))*2.5+(Math.abs(u)<.1?b*5:0),x.fillStyle);
+ x.restore()}
+x.restore();
+requestAnimationFrame(d)})();
+})();
+</script>
+</section>
