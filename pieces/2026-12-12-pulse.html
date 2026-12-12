@@ -1,0 +1,29 @@
+<section data-date='2026-12-12' data-type='pulse'>
+<style>
+.f{margin:0;height:100vh;background:#efe9dc;display:flex;align-items:center;justify-content:center;overflow:hidden;font:italic 15px Georgia,serif;color:#2a2622;cursor:pointer;user-select:none}
+.f canvas{position:absolute;inset:0}
+.f p{position:relative;margin:0;letter-spacing:.3em;transition:opacity 2s;opacity:.0}
+</style>
+<div class="f" id="f"><canvas id="c"></canvas><p id="p">halfway</p></div>
+<script>
+(()=>{const c=document.getElementById('c'),x=c.getContext('2d'),f=document.getElementById('f'),p=document.getElementById('p');
+let W,H,tilt=0,tt=0,flip=1,t=0,n=0;
+const R=()=>{W=c.width=f.clientWidth;H=c.height=f.clientHeight};R();addEventListener('resize',R);
+f.onmousemove=e=>{tt=(e.clientX/W-.5)*2};
+f.ontouchmove=e=>{tt=(e.touches[0].clientX/W-.5)*2};
+f.onclick=()=>{flip*=-1;n++;if(n>2)p.style.opacity=.7};
+(function d(){t+=.02;tilt+=(tt*flip-tilt)*.05;
+x.fillStyle='rgba(239,233,220,.14)';x.fillRect(0,0,W,H);
+const cx=W/2,cy=H/2,L=Math.min(W,H)*.4,a=tilt*.5+Math.sin(t)*.01;
+x.save();x.translate(cx,cy);x.rotate(a);
+x.strokeStyle='#2a2622';x.lineWidth=1;x.beginPath();x.moveTo(-L,0);x.lineTo(L,0);x.stroke();
+for(let s=-1;s<2;s+=2){const m=(1+s*tilt*.9);
+for(let i=0;i<40;i++){const u=i/40,px=s*L*(u*.95+.05),r=3+Math.sin(t*2+i*.5+s)*2*m;
+x.fillStyle=s<0?'rgba(190,90,40,.5)':'rgba(40,70,110,.5)';
+x.beginPath();x.arc(px,-(8+u*30*m)*(1+Math.sin(t+i)*.1),r,0,7);x.fill()}}
+x.restore();
+x.fillStyle='#2a2622';x.beginPath();x.moveTo(cx,cy+3);x.lineTo(cx-12,cy+34);x.lineTo(cx+12,cy+34);x.fill();
+p.style.top=(L*.5)+'px';
+requestAnimationFrame(d)})()})();
+</script>
+</section>
