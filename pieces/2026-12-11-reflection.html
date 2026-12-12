@@ -1,0 +1,30 @@
+<section data-date='2026-12-11' data-type='reflection'>
+<style>
+#n{position:relative;height:100vh;margin:0;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#1b2142,#07091a 60%,#020208);cursor:crosshair;font:italic 17px Georgia,serif;color:#cfd6ff}
+#n canvas{position:absolute;inset:0}
+#h{position:absolute;left:0;right:0;top:46%;text-align:center;letter-spacing:.3em;opacity:.55;transition:opacity 3s;pointer-events:none}
+</style>
+<div id="n"><canvas id="c"></canvas><div id="h">the day is done. touch the dark.</div></div>
+<script>
+(()=>{const n=document.getElementById('n'),c=n.querySelector('canvas'),x=c.getContext('2d'),h=n.querySelector('#h');
+let W,H,S=[],L=[],P=[],M=[-9,-9];
+const words=['enough','held','still','kept','soft','whole','rest','begun'];
+const R=()=>{W=c.width=n.clientWidth;H=c.height=n.clientHeight};R();addEventListener('resize',R);
+for(let i=0;i<90;i++)S.push({x:Math.random(),y:Math.random()*.8,r:Math.random()*1.1+.3,p:Math.random()*6});
+n.onmousemove=e=>{const b=n.getBoundingClientRect();M=[e.clientX-b.left,e.clientY-b.top]};
+n.onclick=e=>{const b=n.getBoundingClientRect(),X=e.clientX-b.left,Y=e.clientY-b.top;
+ let q=P[P.length-1];if(q)L.push({a:q,b:{x:X,y:Y},t:0});
+ P.push({x:X,y:Y,t:0,w:words[P.length%words.length]});h.style.opacity=0;h.style.transitionDelay='0s'};
+let T=0;(function f(){T+=.016;x.clearRect(0,0,W,H);
+ for(const s of S){const d=Math.hypot(s.x*W-M[0],s.y*H-M[1]);
+  x.globalAlpha=Math.min(1,.25+.25*Math.sin(T+s.p)+Math.max(0,1-d/110));
+  x.fillStyle='#dfe6ff';x.beginPath();x.arc(s.x*W,s.y*H,s.r+(d<110?1.2:0),0,7);x.fill()}
+ for(const l of L){l.t=Math.min(1,l.t+.01);x.globalAlpha=.35*l.t;x.strokeStyle='#9fb0ff';x.beginPath();x.moveTo(l.a.x,l.a.y);
+  x.lineTo(l.a.x+(l.b.x-l.a.x)*l.t,l.a.y+(l.b.y-l.a.y)*l.t);x.stroke()}
+ for(const p of P){p.t=Math.min(1,p.t+.008);const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,34*p.t+4);
+  g.addColorStop(0,'#fff');g.addColorStop(.15,'rgba(190,205,255,.5)');g.addColorStop(1,'rgba(190,205,255,0)');
+  x.globalAlpha=1;x.fillStyle=g;x.fillRect(p.x-40,p.y-40,80,80);
+  x.globalAlpha=Math.max(0,p.t*1.4-.4)*.8;x.fillStyle='#cfd6ff';x.font='italic 15px Georgia';x.fillText(p.w,p.x+14,p.y-12-6*p.t)}
+ requestAnimationFrame(f)})()})()
+</script>
+</section>
