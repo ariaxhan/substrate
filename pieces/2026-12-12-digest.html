@@ -1,0 +1,34 @@
+<section data-date='2026-12-12' data-type='digest'>
+<style>
+#d{margin:0;background:#0b0a09;position:relative;height:100vh;overflow:hidden;cursor:crosshair}
+#d canvas{display:block}
+#d i{position:absolute;left:24px;bottom:20px;font:italic 15px Georgia,serif;color:#a89a7c;letter-spacing:.05em;pointer-events:none;transition:opacity 2s}
+</style>
+<div id="d"><canvas id="c"></canvas><i id="t">noise, until it is touched</i></div>
+<script>
+(()=>{const c=document.getElementById('c'),x=c.getContext('2d'),G=28,t=document.getElementById('t');
+let W,H,F=[],S=new Map(),n=0,lm=0;
+const R=()=>{W=c.width=innerWidth;H=c.height=innerHeight};R();onresize=R;
+const K=(a,b)=>a+','+b;
+const fix=(gx,gy)=>{if(S.has(K(gx,gy)))return;S.set(K(gx,gy),{gx,gy,a:n++})};
+const spawn=(px,py)=>F.push({x:px,y:py,vx:Math.random()-.5,vy:Math.random()-.5});
+for(let i=0;i<60;i++)spawn(Math.random()*W,Math.random()*H);
+fix(Math.round(W/2/G),Math.round(H/2/G));
+onmousemove=e=>{if(e.timeStamp-lm>60){lm=e.timeStamp;spawn(e.clientX,e.clientY);t.style.opacity=0}};
+onclick=e=>{fix(Math.round(e.clientX/G),Math.round(e.clientY/G));for(let i=0;i<8;i++)spawn(e.clientX,e.clientY);
+t.textContent=S.size+' things known';t.style.opacity=1};
+(function L(){x.fillStyle='rgba(11,10,9,.25)';x.fillRect(0,0,W,H);
+F=F.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vx+=(Math.random()-.5)*.2;p.vy+=(Math.random()-.5)*.2;
+p.x=(p.x+W)%W;p.y=(p.y+H)%H;
+const gx=Math.round(p.x/G),gy=Math.round(p.y/G);
+if(!S.has(K(gx,gy))&&[[1,0],[-1,0],[0,1],[0,-1]].some(d=>S.has(K(gx+d[0],gy+d[1])))&&Math.hypot(p.x-gx*G,p.y-gy*G)<G*.45){fix(gx,gy);return 0}
+x.fillStyle='#6b6253';x.fillRect(p.x,p.y,2,2);return 1});
+if(F.length<50)spawn(Math.random()*W,Math.random()*H);
+S.forEach(s=>{const h=40+(s.a%60)*1.2,px=s.gx*G,py=s.gy*G;
+x.strokeStyle='hsla('+h+',60%,62%,.7)';x.fillStyle='hsl('+h+',70%,70%)';
+[[1,0],[0,1],[1,1],[1,-1]].forEach(d=>{const o=S.get(K(s.gx+d[0],s.gy+d[1]));
+if(o&&(d[0]*d[1]==0||(s.a+o.a)%3==0)){x.beginPath();x.moveTo(px,py);x.lineTo(o.gx*G,o.gy*G);x.stroke()}});
+x.fillRect(px-2,py-2,4,4)});
+requestAnimationFrame(L)})()})();
+</script>
+</section>
