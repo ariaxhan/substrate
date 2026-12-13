@@ -1,0 +1,28 @@
+<section data-date='2026-12-13' data-type='pulse'>
+<style>
+.h{margin:0;height:100vh;background:#0c1018;position:relative;overflow:hidden;cursor:crosshair;user-select:none;font:300 12px ui-monospace,Menlo,monospace;color:#e8dcc0}
+.h canvas{position:absolute;inset:0}
+.h p{position:absolute;left:0;right:0;top:50%;margin:0;transform:translateY(-50%);text-align:center;letter-spacing:.6em;opacity:0;transition:opacity 1.6s}
+</style>
+<div class="h" id="h"><canvas id="c"></canvas><p id="p">12 | 12</p></div>
+<script>
+(()=>{const c=document.getElementById('c'),x=c.getContext('2d'),h=document.getElementById('h'),p=document.getElementById('p');
+let W,H,s=0,g=0,f=1,t=0;
+const R=()=>{W=c.width=h.clientWidth;H=c.height=h.clientHeight};R();addEventListener('resize',R);
+const M=e=>{const q=e.touches?e.touches[0]:e;g=(q.clientX/W-.5)*2};
+h.onmousemove=M;h.ontouchmove=M;
+h.onclick=()=>f*=-1;
+(function d(){t+=.01;s+=(g-s)*.04;
+x.fillStyle='rgba(12,16,24,.18)';x.fillRect(0,0,W,H);
+const cx=W/2,cy=H/2,r=Math.min(W,H)*.38,sp=s*Math.PI*.8*f;
+for(let i=0;i<24;i++){const a=i/24*Math.PI*2-Math.PI/2+sp,day=Math.cos(a-sp+Math.PI/2)<0;
+const k=day?f:-f,w=Math.sin(t*3+i)*.5+.5;
+x.fillStyle=k>0?`rgba(240,${170+w*50|0},90,.85)`:`rgba(110,150,${220+w*30|0},.85)`;
+for(let j=0;j<5;j++){const rr=r*(.55+j*.12)+Math.sin(t*2+i+j)*3,z=(day?4:2.5)*(1+(day?-s*f:s*f)*.8);
+x.beginPath();x.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,Math.max(.6,z*(.5+w*.5)),0,7);x.fill()}}
+x.strokeStyle='rgba(232,220,192,.35)';x.beginPath();x.moveTo(cx+Math.sin(sp)*r*1.15,cy-Math.cos(sp)*r*1.15);x.lineTo(cx-Math.sin(sp)*r*1.15,cy+Math.cos(sp)*r*1.15);x.stroke();
+x.fillStyle='#e8dcc0';x.beginPath();x.arc(cx,cy,2.5,0,7);x.fill();
+p.style.opacity=Math.abs(s)<.03?.8:0;
+requestAnimationFrame(d)})()})();
+</script>
+</section>
