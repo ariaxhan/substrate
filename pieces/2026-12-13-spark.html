@@ -1,0 +1,48 @@
+<section data-date='2026-12-13' data-type='spark'>
+<style>
+#k{position:fixed;inset:0;width:100%;height:100%;background:#0a0710;cursor:crosshair;display:block}
+</style>
+<canvas id=k></canvas>
+<script>
+(function(){
+var c=document.getElementById('k'),x=c.getContext('2d'),W,H,
+P=[["fire","water","steam"],["you","me","us"],["stone","wind","dune"],["night","day","dusk"],["iron","rain","rust"],["ash","seed","bloom"],["salt","sea","brine"],["ear","hand","hear"],["sky","line","skyline"]],
+ps=[],fx=[],sh=[],m={x:0,y:0},tm=0;
+function R(){W=c.width=innerWidth;H=c.height=innerHeight;m.x=W/2;m.y=H/2}
+R();onresize=R;
+function sp(tx,ty){var p=P[Math.random()*P.length|0];
+ps.push({a:p[0],b:p[1],s:p[2],l:-80,r:W+80,y:ty+(Math.random()-.5)*160,tx:tx,ty:ty})}
+function hit(p){
+var X=(p.l+p.r)/2;
+fx.push({s:p.s,x:X,y:p.y,t:0});
+for(var i=0;i<40;i++){var q=Math.random()*6.28,v=1+Math.random()*4;
+sh.push({x:X,y:p.y,vx:Math.cos(q)*v,vy:Math.sin(q)*v,l:1,h:i%2?20:200})}}
+function mv(e){m.x=e.clientX;m.y=e.clientY;ps.forEach(function(p){p.tx=m.x;p.ty=m.y})}
+c.onmousemove=mv;
+c.onclick=function(e){mv(e);sp(e.clientX,e.clientY);sp(e.clientX,e.clientY+60)};
+sp(W/2,H/2);
+function f(){
+x.globalCompositeOperation='source-over';
+x.fillStyle='rgba(10,7,16,.2)';x.fillRect(0,0,W,H);
+x.font='22px Georgia,serif';x.textBaseline='middle';
+if(++tm%150==0&&ps.length<3)sp(m.x,m.y);
+for(var i=ps.length;i--;){var p=ps[i];
+p.l+=(p.tx-p.l)*.025+.6;p.r+=(p.tx-p.r)*.025-.6;p.y+=(p.ty-p.y)*.03;
+x.textAlign='right';x.fillStyle='#ff7a45';x.fillText(p.a,p.l,p.y);
+x.textAlign='left';x.fillStyle='#45c8ff';x.fillText(p.b,p.r,p.y);
+if(p.r-p.l<14){hit(p);ps.splice(i,1)}}
+x.globalCompositeOperation='lighter';
+for(i=sh.length;i--;){var s=sh[i];s.x+=s.vx;s.y+=s.vy;s.vx*=.96;s.vy*=.96;s.l-=.015;
+if(s.l<=0){sh.splice(i,1);continue}
+x.strokeStyle='hsla('+s.h+',90%,60%,'+s.l+')';x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.vx*3,s.y-s.vy*3);x.stroke()}
+x.globalCompositeOperation='source-over';
+for(i=fx.length;i--;){var o=fx[i];o.t++;
+var a=Math.sin(Math.min(o.t/160,1)*3.14);
+if(o.t>160){fx.splice(i,1);continue}
+x.font=(30+o.t*.3)+'px Georgia,serif';x.textAlign='center';
+x.fillStyle='rgba(255,240,220,'+a+')';x.shadowColor='#c06bff';x.shadowBlur=24;
+x.fillText(o.s,o.x,o.y-o.t*.2);x.shadowBlur=0}
+requestAnimationFrame(f)}
+f()})();
+</script>
+</section>
