@@ -1,0 +1,47 @@
+<section data-date='2026-12-13' data-type='digest'>
+<style>
+#k{position:relative;background:#f1ebdd;height:100vh;overflow:hidden;font-family:Georgia,'Times New Roman',serif;cursor:crosshair}
+#k canvas{display:block;width:100%;height:100%}
+#k p{position:absolute;left:5vw;bottom:4vh;margin:0;color:#3b3226;font-style:italic;font-size:15px;letter-spacing:.04em;pointer-events:none;transition:opacity 2s}
+#k b{font-weight:400;font-size:64px;display:block;font-style:normal;line-height:1}
+</style>
+<div id="k"><canvas></canvas><p><b id="n">0</b><span id="t">press anywhere. something is waiting to be known.</span></p></div>
+<script>
+(()=>{
+const k=document.getElementById('k'),c=k.querySelector('canvas'),x=c.getContext('2d'),n=document.getElementById('n'),t=document.getElementById('t');
+let W,H,P=[],L=[],m={x:-1,y:-1},R=130;
+const words=['a fact','then a second','they lean','a lattice','it knows more than you told it','structure','nobody drew this'];
+function rs(){W=c.width=k.clientWidth;H=c.height=k.clientHeight}
+rs();addEventListener('resize',rs);
+function add(px,py,s){P.push({x:px,y:py,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,a:0,s:s,h:0});
+ L=[];n.textContent=P.filter(p=>!p.s).length;
+ let u=P.filter(p=>!p.s).length;if(u&&words[Math.min(u-1,6)])t.textContent=words[Math.min(u-1,6)]}
+for(let i=0;i<60;i++)add(Math.random()*W,Math.random()*H,1);
+k.onclick=e=>{let r=c.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top,0);
+ // clicking pulls dust inward: knowledge recruits noise
+ P.forEach(p=>{if(p.s){let dx=e.clientX-r.left-p.x,dy=e.clientY-r.top-p.y,d=Math.hypot(dx,dy);if(d<R*2){p.vx+=dx/d*1.2;p.vy+=dy/d*1.2}}})};
+k.onmousemove=e=>{let r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top};
+function f(){
+ x.fillStyle='rgba(241,235,221,.35)';x.fillRect(0,0,W,H);
+ P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy*=.985;
+  if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+  let d=Math.hypot(p.x-m.x,p.y-m.y);p.h=d<R?1-d/R:0;
+  if(p.s&&p.a<1)p.a+=.01;if(!p.s)p.a=1});
+ for(let i=0;i<P.length;i++){let a=P[i],nb=[];
+  for(let j=i+1;j<P.length;j++){let b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+   // dust links only appear under the cursor: hidden layer
+   let vis=(!a.s&&!b.s)?1:Math.max(a.h,b.h);
+   if(d<R&&vis>0){let w=(1-d/R)*vis;
+    x.strokeStyle='rgba(59,50,38,'+(w*.7)+')';x.lineWidth=.5+w;
+    x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
+    for(let q=j+1;q<P.length;q++){let e=P[q],d1=Math.hypot(a.x-e.x,a.y-e.y),d2=Math.hypot(b.x-e.x,b.y-e.y);
+     if(d1<R&&d2<R&&(!e.s||e.h>0)&&(!a.s||!b.s||!e.s)){
+      x.fillStyle='rgba('+(150+(i*37)%90)+',70,40,'+(w*.12)+')';
+      x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.lineTo(e.x,e.y);x.fill()}}}}
+  x.fillStyle=a.s?'rgba(59,50,38,'+(.15+a.h*.7)+')':'#a8442a';
+  x.beginPath();x.arc(a.x,a.y,a.s?1.5+a.h*2:4,0,6.3);x.fill()}
+ requestAnimationFrame(f)}
+f();
+})();
+</script>
+</section>
