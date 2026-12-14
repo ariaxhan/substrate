@@ -1,0 +1,35 @@
+<section data-date='2026-12-14' data-type='digest'>
+<style>
+.cx{position:relative;background:#efe8d8;height:100vh;overflow:hidden;cursor:crosshair;font:italic 15px Georgia,serif;color:#3a3226}
+.cx canvas{display:block;width:100%;height:100%}
+.cx p{position:absolute;left:24px;bottom:18px;margin:0;letter-spacing:.08em;pointer-events:none}
+</style>
+<div class="cx"><canvas></canvas><p>scatter. touch it.</p></div>
+<script>
+(()=>{
+const w=document.currentScript.previousElementSibling,c=w.firstChild,x=c.getContext('2d'),t=w.lastChild;
+let W,H,P=[],S=46,R=Math.random;
+const rs=()=>{W=c.width=w.clientWidth;H=c.height=w.clientHeight};rs();onresize=rs;
+const add=(a,b)=>P.push({x:a,y:b,vx:R()-.5,vy:R()-.5,k:0});
+for(let i=0;i<30;i++)add(R()*W,R()*H);
+w.onclick=e=>{const r=c.getBoundingClientRect();for(let i=0;i<5;i++)add(e.clientX-r.left+R()*30-15,e.clientY-r.top+R()*30-15)};
+const L=['noise','pattern','lattice','law'];
+(function f(){
+x.fillStyle='rgba(239,232,216,.25)';x.fillRect(0,0,W,H);
+let q=0;
+P.forEach((p,i)=>{
+let n=0;
+P.forEach((o,j)=>{if(i<j){let d=Math.hypot(p.x-o.x,p.y-o.y);if(d<90){n++;o.k+=.002;p.k+=.002;x.strokeStyle='rgba(58,50,38,'+(1-d/90)*.5+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(o.x,o.y);x.stroke()}}});
+p.k=Math.min(1,p.k*(n?1:.995));
+let g=Math.round(p.x/S)*S,h=Math.round(p.y/S)*S+(Math.round(p.x/S)%2?S/2:0);
+if(p.k>.5)q++;
+p.x+=p.vx*(1-p.k)+(g-p.x)*p.k*.05;p.y+=p.vy*(1-p.k)+(h-p.y)*p.k*.05;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.fillStyle=p.k>.5?'#a8421f':'#3a3226';
+x.fillRect(p.x-2-p.k*2,p.y-2-p.k*2,4+p.k*4,4+p.k*4);
+});
+t.textContent=P.length+' facts · '+q+' structure'+(q-1?'s':'')+' · '+L[Math.min(3,q/12|0)];
+requestAnimationFrame(f)})()
+})()
+</script>
+</section>
