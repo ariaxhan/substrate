@@ -1,0 +1,46 @@
+<section data-date='2026-12-14' data-type='spark'>
+<style>
+#m{position:relative;width:100%;height:360px;background:#0b0d12;overflow:hidden;cursor:crosshair}
+#m canvas{display:block;width:100%;height:100%}
+#m i{position:absolute;left:10px;bottom:6px;font:11px monospace;color:#5a6270;font-style:normal}
+</style>
+<div id="m"><canvas id="c"></canvas><i>move to bend. click to send two.</i></div>
+<script>
+(()=>{
+const c=document.getElementById('c'),x=c.getContext('2d'),m=document.getElementById('m');
+let W,H,mx=-1e3,my=0,P=[],B=[],R=Math.random;
+const A='cold stone slow keep hold wall edge shut still dark'.split(' ');
+const O='warm river fast give open door seam bright moving light'.split(' ');
+function rs(){W=c.width=m.clientWidth;H=c.height=m.clientHeight}
+rs();addEventListener('resize',rs);
+function mk(s,w){P.push({s,w:w||(s?O:A)[R()*10|0],x:s?W+20:-20,y:30+R()*(H-60),vx:(s?-1:1)*(.5+R()),vy:0})}
+for(let i=0;i<8;i++){mk(0);mk(1);P[P.length-1].x=W-R()*W/2;P[P.length-2].x=R()*W/2}
+m.onmousemove=e=>{const r=m.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top};
+m.onmouseleave=()=>mx=-1e3;
+m.onclick=e=>{const r=m.getBoundingClientRect(),y=e.clientY-r.top;mk(0);mk(1);P[P.length-1].y=P[P.length-2].y=y};
+function f(){
+x.fillStyle='rgba(11,13,18,.22)';x.fillRect(0,0,W,H);
+x.font='15px Georgia,serif';
+P.forEach(p=>{
+const dx=mx-p.x,dy=my-p.y,d=Math.hypot(dx,dy);
+if(d<140){p.vx+=dx/d*.04;p.vy+=dy/d*.06}
+p.vy*=.97;p.x+=p.vx;p.y+=p.vy;
+x.fillStyle=p.s?'#ff9a5c':'#5cc8ff';
+x.fillText(p.w,p.x,p.y)});
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
+const a=P[i],b=P[j];
+if(a.s!=b.s&&Math.abs(a.x-b.x)<36&&Math.abs(a.y-b.y)<14){
+const L=a.s?b:a,Rr=a.s?a:b;
+B.push({w:L.w.slice(0,2+R()*2|0)+Rr.w.slice(2),x:(a.x+b.x)/2,y:(a.y+b.y)/2,t:1,r:0});
+P.splice(j,1);P.splice(i,1);mk(0);mk(1);i=P.length;break}}
+B=B.filter(b=>b.t>0);
+B.forEach(b=>{b.t-=.006;b.r+=2.5;b.y-=.2;
+x.strokeStyle='rgba(255,255,255,'+b.t*.4+')';x.beginPath();x.arc(b.x+20,b.y-4,b.r,0,7);x.stroke();
+x.fillStyle='rgba(255,246,220,'+b.t+')';x.font='italic 22px Georgia,serif';x.fillText(b.w,b.x,b.y)});
+P=P.filter(p=>p.x>-80&&p.x<W+80);
+while(P.filter(p=>!p.s).length<8)mk(0);
+while(P.filter(p=>p.s).length<8)mk(1);
+requestAnimationFrame(f)}
+f()})();
+</script>
+</section>
