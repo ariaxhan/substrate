@@ -1,0 +1,45 @@
+<section data-date='2026-12-14' data-type='pulse'>
+<style>
+#fx{position:relative;height:100vh;margin:0;overflow:hidden;background:#111;cursor:crosshair;font:italic 15px Georgia,serif}
+#fx canvas{position:absolute;inset:0;width:100%;height:100%}
+#fx p{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#e8dcc0;letter-spacing:.5em;margin:0;opacity:0;transition:opacity 2s}
+</style>
+<div id="fx"><canvas id="c"></canvas><p id="t">halfway</p></div>
+<script>
+(function(){
+var c=document.getElementById('c'),x=c.getContext('2d'),t=document.getElementById('t'),
+W,H,m=.5,v=.5,flip=1,rip=-1,T=0,held=0;
+function R(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+R();onresize=R;
+var f=document.getElementById('fx');
+f.onmousemove=function(e){m=e.clientX/W};
+f.ontouchmove=function(e){m=e.touches[0].clientX/W};
+f.onclick=function(){flip=-flip;rip=0};
+function L(){
+T++;
+var k=(v-.5)*flip;
+v+=(m-v)*.06;
+var d=Math.abs(v-.5),cx=W/2,cy=H*.6,a=(v-.5)*.9*flip,n=12,s=W*.4;
+var g=x.createLinearGradient(0,0,W,0);
+g.addColorStop(0,'#f1e6c8');g.addColorStop(.5-k*.3,'#8a7f68');g.addColorStop(.5+k*.3,'#2a2a38');g.addColorStop(1,'#07070d');
+x.fillStyle=g;x.fillRect(0,0,W,H);
+x.save();x.translate(cx,cy);
+x.strokeStyle='#e8dcc0';x.beginPath();x.moveTo(0,0);x.lineTo(-30,90);x.lineTo(30,90);x.closePath();x.stroke();
+x.rotate(a);
+x.fillStyle='#e8dcc0';x.fillRect(-s,-1,2*s,2);
+for(var i=0;i<n*2;i++){
+var u=(i+.5)/n-1,px=u*s*.95,L1=i<n,h=Math.abs(u)*70+8+Math.sin(T/30+i)*3;
+x.fillStyle=L1?'#14141c':'#f1e6c8';
+x.beginPath();x.arc(px,-h,4+(L1?1:0)*0,0,7);x.fill();
+x.strokeStyle=L1?'#14141c55':'#f1e6c855';x.beginPath();x.moveTo(px,0);x.lineTo(px,-h);x.stroke();
+}
+x.restore();
+if(d<.012){held++;if(held==40&&rip<0)rip=0}else held=0;
+t.style.opacity=held>40?1:0;
+if(rip>=0){rip+=4;x.strokeStyle='rgba(232,220,192,'+(1-rip/(W*.6))+')';x.beginPath();x.arc(cx,cy,rip,0,7);x.stroke();if(rip>W*.6)rip=-1}
+x.fillStyle=d<.012?'#fff':'#e8dcc0';x.beginPath();x.arc(cx,cy,3+(d<.012?3:0),0,7);x.fill();
+requestAnimationFrame(L)}
+L();
+})();
+</script>
+</section>
