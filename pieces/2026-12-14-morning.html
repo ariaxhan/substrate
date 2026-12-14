@@ -1,0 +1,27 @@
+<section data-date='2026-12-14' data-type='morning'>
+<style>
+.dw{position:relative;height:100vh;min-height:420px;overflow:hidden;cursor:crosshair;font:italic 300 clamp(18px,3.2vw,30px)/1.7 Georgia,'Times New Roman',serif;color:#2a1f2d;user-select:none;background:linear-gradient(#0d1024,#3b2a5a calc(60% - var(--h)*.3),#e8845c calc(85% - var(--h)*.2),#ffd79a 100%);--h:0}
+.dw i{position:absolute;left:var(--x,50%);top:calc(100% - var(--y,0px));width:18vmin;height:18vmin;margin:-9vmin;border-radius:50%;background:radial-gradient(#fff8dc 20%,#ffd27a 45%,#ffb15500 70%);filter:blur(2px);transition:left .8s,top .8s;box-shadow:0 0 12vmin 6vmin #ffb86a88}
+.dw b{position:absolute;bottom:0;left:0;right:0;height:22%;background:#120d1a;font-weight:400}
+.dw p{position:absolute;left:0;right:0;top:12%;margin:0;text-align:center;color:#fff;mix-blend-mode:overlay;opacity:.9}
+.dw p span{display:block;animation:u 3s both}
+@keyframes u{from{opacity:0;letter-spacing:.5em;filter:blur(8px)}}
+.dw em{position:absolute;bottom:6%;width:100%;text-align:center;font:12px monospace;letter-spacing:.3em;color:#ffd79a;opacity:.6;transition:opacity 2s}
+</style>
+<div class="dw"><i></i><p></p><b></b><em>—</em></div>
+<script>
+(function(){
+var d=document.currentScript.previousElementSibling,s=d.querySelector('i'),p=d.querySelector('p'),e=d.querySelector('em'),
+L=['nothing is written yet','a window learns the colour of the sky','the first bird is a question','the kettle, the quiet, the held breath','light arrives without asking','you are the pen','begin'],n=0,t=0;
+function set(f){d.style.setProperty('--h',f*100);d.style.setProperty('--y',(f*d.clientHeight*.62)+'px')}
+function go(f){t=Math.max(0,Math.min(1,f));set(t)}
+go(0);
+d.onmousemove=function(v){var r=d.getBoundingClientRect();d.style.setProperty('--x',(v.clientX-r.left)+'px');go(1-(v.clientY-r.top)/r.height)};
+d.ontouchmove=function(v){var q=v.touches[0],r=d.getBoundingClientRect();d.style.setProperty('--x',(q.clientX-r.left)+'px');go(1-(q.clientY-r.top)/r.height)};
+d.onclick=function(){
+ if(n<L.length){var a=document.createElement('span');a.textContent=L[n++];p.appendChild(a);e.style.opacity=0;go(t+.12)}
+ else{p.innerHTML='';n=0;go(0);e.style.opacity=.6}
+};
+})();
+</script>
+</section>
