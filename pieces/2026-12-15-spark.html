@@ -1,0 +1,46 @@
+<section data-date='2026-12-15' data-type='spark'>
+<style>
+#s{background:#08060f;margin:0;position:relative;font:12px monospace;color:#7d7a99}
+#k{display:block;width:100%;max-width:640px;margin:auto;cursor:crosshair}
+#s i{position:absolute;left:10px;top:6px;font-style:normal}
+</style>
+<div id=s><i>two things meeting. click to send a pair. move to bend them.</i><canvas id=k width=640 height=400></canvas></div>
+<script>
+(()=>{
+const c=document.getElementById('k'),x=c.getContext('2d'),W=640,H=400,R=Math.random,
+P=[["fire","water","steam"],["salt","sweet","brine"],["I","you","we"],["dusk","dawn","blue"],["stone","wind","sand"],["ash","seed","green"],["mouth","map","say"]];
+let o=[],f=[],s=[],m={x:320,y:200},n=0,t=0;
+function go(y){let p=P[n++%P.length],id=n;
+o.push({w:p[0],x:-20,y:y,vx:1.5,vy:0,k:0,p,id},{w:p[1],x:W+20,y:y+R()*160-80,vx:-1.5,vy:0,k:1,p,id})}
+function pos(e){let r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+c.onmousemove=e=>m=pos(e);
+c.onclick=e=>go(pos(e).y);
+function loop(){
+t++;if(t%170==1)go(60+R()*280);
+x.fillStyle='rgba(8,6,15,.22)';x.fillRect(0,0,W,H);
+x.font='20px Georgia';x.textAlign='center';
+for(let a of o){
+let b=o.find(q=>q.id==a.id&&q!=a);
+if(!b)continue;
+let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;
+a.vx+=dx/d*.05+(m.x-a.x)/9e3*(a.k?-1:1);
+a.vy+=dy/d*.05+(m.y-a.y)/9e3;
+a.vx*=.99;a.vy*=.97;a.x+=a.vx;a.y+=a.vy;
+x.fillStyle=a.k?'#59c8ff':'#ff7a59';x.fillText(a.w,a.x,a.y);
+if(d<26&&!a.k){
+f.push({w:a.p[2],x:(a.x+b.x)/2,y:(a.y+b.y)/2,l:260});
+for(let i=0;i<36;i++){let g=R()*6.28,v=R()*3;s.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,vx:Math.cos(g)*v,vy:Math.sin(g)*v,l:60,h:i%2})}
+a.dead=b.dead=1}}
+o=o.filter(q=>!q.dead);
+for(let q of s){q.x+=q.vx;q.y+=q.vy;q.vx*=.96;q.vy*=.96;q.l--;
+x.fillStyle=q.h?'#59c8ff':'#ff7a59';x.fillRect(q.x,q.y,2,2)}
+s=s.filter(q=>q.l>0);
+for(let q of f){q.l--;q.y-=.15;x.globalAlpha=Math.min(1,q.l/80);
+x.font='32px Georgia';x.fillStyle='#fff';x.shadowColor='#c9a0ff';x.shadowBlur=18;
+x.fillText(q.w,q.x,q.y);x.shadowBlur=0;x.globalAlpha=1}
+f=f.filter(q=>q.l>0);
+requestAnimationFrame(loop)}
+go(200);loop();
+})()
+</script>
+</section>
