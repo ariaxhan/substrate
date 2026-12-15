@@ -1,0 +1,32 @@
+<section data-date="2026-12-15" data-type="pulse">
+<style>
+section[data-type=pulse]{position:relative;height:100vh;overflow:hidden;background:linear-gradient(90deg,#efe3c4,#efe3c4 50%,#13111d 50%);font:italic 4vmin Georgia,serif;cursor:crosshair}
+section[data-type=pulse] canvas{display:block;width:100%;height:100%}
+section[data-type=pulse] p{position:absolute;left:0;bottom:9%;width:100%;margin:0;text-align:center;letter-spacing:.5em;color:#fff;mix-blend-mode:difference;opacity:0;transition:opacity 2.5s}
+</style>
+<canvas></canvas><p>noon</p>
+<script>
+(()=>{const s=document.currentScript.parentNode,c=s.querySelector('canvas'),x=c.getContext('2d'),p=s.querySelector('p');
+let W,H,t=0,m=0,a=.5,f=1,R=[],q=0;
+const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
+s.onmousemove=e=>{m=(e.clientX/W-.5)*2;if(Math.hypot(e.clientX-W/2,e.clientY-H/2)<H*.05&&t%9==0)R.push(0)};
+s.onclick=()=>{f=-f;s.style.background='linear-gradient('+(f>0?90:270)+'deg,#efe3c4,#efe3c4 50%,#13111d 50%)';R.push(0)};
+const L=()=>{t++;x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);
+x.globalCompositeOperation='difference';x.strokeStyle=x.fillStyle='#fff';
+a+=(m*.45*f+Math.sin(t/38)*.03-a)*.04;
+const b=Math.abs(a)<.025;
+if(b&&++q%70==1)R.push(0);if(!b)q=0;
+p.style.opacity=b?.9:0;
+const cx=W/2,cy=H/2,l=W*.4,r=H*.05;
+R=R.map(v=>v+2.5).filter(v=>v<W*.6);
+R.forEach(v=>{x.globalAlpha=1-v/(W*.6);x.lineWidth=1;x.beginPath();x.arc(cx,cy,v,0,7);x.stroke()});
+x.globalAlpha=1;
+x.beginPath();x.moveTo(cx-r,cy+r*2.2);x.lineTo(cx+r,cy+r*2.2);x.lineTo(cx,cy);x.fill();
+x.save();x.translate(cx,cy);x.rotate(a);x.lineWidth=2;
+x.beginPath();x.moveTo(-l,0);x.lineTo(l,0);x.stroke();
+const k=1+Math.sin(t/20)*.08;
+x.beginPath();x.arc(-l,-r,r*k,0,7);x.fill();
+x.beginPath();x.arc(l,-r,r/k,0,7);x.stroke();
+x.restore();requestAnimationFrame(L)};L()})()
+</script>
+</section>
