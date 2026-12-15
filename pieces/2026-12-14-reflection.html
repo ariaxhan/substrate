@@ -1,0 +1,32 @@
+<section data-date='2026-12-14' data-type='reflection'>
+<style>
+#nt{position:relative;height:100vh;min-height:420px;background:radial-gradient(ellipse at 50% 120%,#2a2552,#0b0d24 55%,#03040c);overflow:hidden;cursor:crosshair;font:italic 18px Georgia,serif;color:#cfd6ff}
+#nt canvas{position:absolute;inset:0;width:100%;height:100%}
+#nt p{position:absolute;bottom:6%;width:100%;text-align:center;margin:0;letter-spacing:.3em;opacity:.35;pointer-events:none;transition:opacity 3s}
+</style>
+<div id="nt"><canvas></canvas><p>the day is complete</p></div>
+<script>
+(()=>{const w=document.getElementById('nt'),c=w.querySelector('canvas'),x=c.getContext('2d'),p=w.querySelector('p'),
+S=[],W=[],M={x:-9,y:-9},T=['rest','enough','held','soft','still','done','sleep','later'];
+let H,V;
+const R=()=>{H=c.width=w.clientWidth;V=c.height=w.clientHeight};R();addEventListener('resize',R);
+const add=(a,b,s)=>S.push({x:a,y:b,r:s||1+Math.random()*2,t:Math.random()*9,b:0});
+for(let i=0;i<40;i++)add(Math.random()*H,Math.random()*V*.8,.6+Math.random());
+w.onclick=e=>{const r=w.getBoundingClientRect(),a=e.clientX-r.left,b=e.clientY-r.top;
+add(a,b,2.5);S[S.length-1].b=1;p.style.opacity=0;
+W.push({x:a,y:b-14,s:T[Math.random()*T.length|0],l:1})};
+w.onmousemove=e=>{const r=w.getBoundingClientRect();M.x=e.clientX-r.left;M.y=e.clientY-r.top};
+const f=t=>{x.clearRect(0,0,H,V);
+for(const s of S){const q=.5+.5*Math.sin(t/900+s.t),d=Math.hypot(s.x-M.x,s.y-M.y);
+s.g=Math.max(s.g*.97||0,d<150?1-d/150:0);s.b*=.985;
+const k=s.g+s.b;x.fillStyle=`rgba(225,230,255,${.3+.5*q+.4*k})`;
+x.shadowColor='#9fb0ff';x.shadowBlur=4+14*k;x.beginPath();x.arc(s.x,s.y,s.r*(1+.3*k),0,7);x.fill()}
+x.shadowBlur=0;
+for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const a=S[i],b=S[j],d=Math.hypot(a.x-b.x,a.y-b.y),g=Math.min(a.g,b.g);
+if(d<170&&g>.05){x.strokeStyle=`rgba(160,175,255,${g*.5*(1-d/170)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+x.textAlign='center';x.font=w.style.font||'italic 18px Georgia';
+for(const o of W){o.l-=.004;o.y-=.1;x.fillStyle=`rgba(255,240,200,${Math.max(o.l,0)})`;x.fillText(o.s,o.x,o.y)}
+while(W.length&&W[0].l<0)W.shift();
+requestAnimationFrame(f)};f(0)})();
+</script>
+</section>
