@@ -1,0 +1,48 @@
+<section data-date='2026-12-16' data-type='spark'>
+<style>
+.m{position:relative;background:#07080d;width:100%;height:320px;overflow:hidden;cursor:crosshair}
+.m canvas{width:100%;height:100%;display:block}
+.m i{position:absolute;left:8px;bottom:6px;font:11px/1 monospace;color:#667;font-style:normal}
+</style>
+<div class=m><canvas></canvas><i>move: the warm follow you, the cold follow your mirror. click: send two more.</i></div>
+<script>
+(()=>{
+const s=document.querySelector("section[data-date='2026-12-16'] .m"),c=s.firstChild,x=c.getContext('2d');
+const W=c.width=s.offsetWidth||480,H=c.height=320,R=Math.random;
+const words=['meet','spark','fuse','both','touch','alloy','ignite','between','→ us','new'];
+let P=[],F=[],mx=W/2,my=H/2;
+const add=(t,X,Y)=>P.push({t,x:X,y:Y,vx:0,vy:0});
+for(let i=0;i<14;i++){add(0,R()*W/3,R()*H);add(1,W-R()*W/3,R()*H)}
+s.onmousemove=e=>{const r=s.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top};
+s.onclick=e=>{const r=s.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+ for(let i=0;i<4;i++){add(0,0,R()*H);add(1,W,R()*H)}};
+function f(){
+ x.fillStyle='rgba(7,8,13,.22)';x.fillRect(0,0,W,H);
+ if(P.length<30&&R()<.05){add(0,0,R()*H);add(1,W,R()*H)}
+ if(P.length>90)P.splice(0,6);
+ for(const p of P){
+  const tx=p.t?W-mx:mx,ty=p.t?H-my:my;
+  p.vx+=(tx-p.x)*.0006+(R()-.5)*.15;p.vy+=(ty-p.y)*.0006+(R()-.5)*.15;
+  p.vx*=.97;p.vy*=.97;p.x+=p.vx;p.y+=p.vy;
+  x.fillStyle=p.t?'#2fd0ff':'#ff5a36';
+  x.beginPath();x.arc(p.x,p.y,2.5,0,7);x.fill();
+ }
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
+  const a=P[i],b=P[j];
+  if(a.t!=b.t&&Math.hypot(a.x-b.x,a.y-b.y)<10){
+   F.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,k:0,w:words[R()*words.length|0]});
+   P.splice(j,1);P.splice(i,1);i--;break;
+  }
+ }
+ F=F.filter(q=>q.k<90);
+ for(const q of F){
+  const a=1-q.k/90;q.k++;
+  x.strokeStyle=`rgba(255,240,200,${a})`;x.beginPath();x.arc(q.x,q.y,q.k*.7,0,7);x.stroke();
+  x.fillStyle=`rgba(255,240,200,${a})`;x.font='13px Georgia';x.fillText(q.w,q.x+6,q.y-q.k*.3);
+ }
+ requestAnimationFrame(f);
+}
+f();
+})();
+</script>
+</section>
