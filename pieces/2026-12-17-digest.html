@@ -1,0 +1,51 @@
+<section data-date='2026-12-17' data-type='digest'>
+<style>
+#d{position:relative;height:100vh;min-height:360px;background:#ece4d2;overflow:hidden;cursor:crosshair;font:italic 15px Georgia,serif;color:#2b2118}
+#d canvas{position:absolute;inset:0;width:100%;height:100%}
+#d p{position:absolute;left:24px;bottom:18px;margin:0;letter-spacing:.04em;pointer-events:none}
+#d b{font:normal 11px monospace;color:#b3361d;margin-left:10px}
+</style>
+<div id="d"><canvas></canvas><p>digest<b id="n">0</b></p></div>
+<script>
+(()=>{
+const d=document.getElementById('d'),c=d.querySelector('canvas'),g=c.getContext('2d'),n=document.getElementById('n'),
+S=46,H=S*.866,W=['noted','linked','kept','again','held','known','folded','rhymed','stored','return'],P=[];
+let w,h,mx=-999,my=-999,t=0;
+const R=()=>{w=c.width=d.clientWidth;h=c.height=d.clientHeight};R();addEventListener('resize',R);
+const site=(x,y)=>{let j=Math.round(y/H),o=(j&1)*S/2,i=Math.round((x-o)/S);return[i*S+o,j*H]};
+const add=(x,y)=>P.push({x,y,a:0,s:0,w:W[Math.random()*W.length|0]});
+for(let i=0;i<12;i++)add(Math.random()*w,Math.random()*h);
+d.onclick=e=>{const r=d.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top)};
+d.onmousemove=e=>{const r=d.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top};
+d.onmouseleave=()=>mx=my=-999;
+(function f(){
+t++;if(t%100==0&&P.length<160)add(Math.random()*w,Math.random()*h);
+g.clearRect(0,0,w,h);
+// hidden layer: lattice emerges under the cursor
+g.fillStyle='#b3361d';
+for(let y=0;y<h+H;y+=H)for(let x=(Math.round(y/H)&1)*S/2;x<w;x+=S){
+ const q=Math.hypot(x-mx,y-my);if(q<130){g.globalAlpha=(1-q/130)*.5;g.fillRect(x-1,y-1,2,2)}}
+let k=0;
+for(const p of P){
+ p.a++;const[tx,ty]=site(p.x,p.y),e=Math.min(.004+p.a*.00035,.14);
+ p.x+=(tx-p.x)*e+Math.sin(t*.03+p.a)*.4*(1-p.s);
+ p.y+=(ty-p.y)*e+Math.cos(t*.027+p.a)*.4*(1-p.s);
+ p.s=Math.max(0,Math.min(1,1-Math.hypot(tx-p.x,ty-p.y)/10));
+ if(p.s>.9)k++;
+}
+n.textContent=k+'/'+P.length;
+g.lineWidth=1;
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
+ const a=P[i],b=P[j],q=Math.hypot(a.x-b.x,a.y-b.y);
+ if(q<S*1.15){g.globalAlpha=.15+.75*a.s*b.s;g.strokeStyle=a.s*b.s>.8?'#b3361d':'#2b2118';
+ g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+let hv=null;
+for(const p of P){
+ g.globalAlpha=1;g.fillStyle=p.s>.9?'#b3361d':'#2b2118';
+ g.beginPath();g.arc(p.x,p.y,1.5+p.s*2.5,0,7);g.fill();
+ if(p.s>.8&&Math.hypot(p.x-mx,p.y-my)<22)hv=p}
+if(hv){g.font='italic 14px Georgia,serif';g.fillStyle='#2b2118';g.fillText(hv.w,hv.x+10,hv.y-8)}
+requestAnimationFrame(f)})();
+})();
+</script>
+</section>
