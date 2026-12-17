@@ -1,0 +1,45 @@
+<section data-date='2026-12-17' data-type='spark'>
+<style>
+#c{display:block;width:100%;max-width:640px;margin:auto;background:#0b0a10;cursor:crosshair}
+</style>
+<canvas id=c width=640 height=400></canvas>
+<script>
+(function(){
+var c=document.getElementById('c'),g=c.getContext('2d'),W=640,H=400,
+P=[['salt','light'],['stone','water'],['I','you'],['ash','seed'],['wire','bone'],['rust','rain'],['name','silence'],['before','after']],
+m={x:320,y:200},Q=[],S=[],n=0;
+function mix(a,b){return a.slice(0,Math.ceil(a.length/2))+b.slice(b.length>>1)}
+function go(y){var p=P[n++%P.length];Q.push({a:p[0],b:p[1],x:10,X:W-10,y:y,t:0,m:0})}
+function at(e){var r=c.getBoundingClientRect();m.x=(e.clientX-r.left)*W/r.width;m.y=(e.clientY-r.top)*H/r.height}
+c.onmousemove=at;
+c.onclick=function(e){at(e);go(m.y)};
+setInterval(function(){go(40+Math.random()*320)},1800);
+go(140);go(260);
+function burst(x,y){for(var i=0;i<36;i++){var a=Math.random()*6.28,s=.5+Math.random()*2.5;
+S.push({x:x,y:y,u:Math.cos(a)*s,v:Math.sin(a)*s,l:60,k:i%2?'#ff8a5c':'#5cc8ff'})}}
+function f(){
+g.globalAlpha=1;g.fillStyle='rgba(11,10,16,.22)';g.fillRect(0,0,W,H);
+g.font='22px Georgia';g.textBaseline='middle';
+Q.forEach(function(q){
+if(!q.m){
+var d=Math.hypot(m.x-q.x,m.y-q.y)<100||Math.hypot(m.x-q.X,m.y-q.y)<100?4:1;
+q.x+=d*.8;q.X-=d*.8;q.y+=(m.y-q.y)*.004;
+g.textAlign='left';g.fillStyle='#ff8a5c';g.fillText(q.a,q.x,q.y);
+g.textAlign='right';g.fillStyle='#5cc8ff';g.fillText(q.b,q.X,q.y);
+if(q.X-q.x<(q.a.length+q.b.length)*5){q.m=mix(q.a,q.b);q.x=(q.x+q.X)/2;burst(q.x,q.y)}
+}else{
+q.t++;q.y-=.25;g.globalAlpha=Math.max(0,1-q.t/300);
+g.textAlign='center';g.fillStyle='#f4e9c8';g.font='italic 30px Georgia';
+g.fillText(q.m,q.x,q.y);g.globalAlpha=1
+}});
+Q=Q.filter(function(q){return q.t<300});
+S.forEach(function(s){s.x+=s.u;s.y+=s.v;s.u*=.97;s.v*=.97;s.l--;
+g.globalAlpha=s.l/60;g.fillStyle=s.k;g.fillRect(s.x,s.y,2,2)});
+S=S.filter(function(s){return s.l>0});
+g.globalAlpha=.5;g.strokeStyle='#f4e9c8';g.beginPath();g.arc(m.x,m.y,100,0,6.28);g.stroke();
+g.globalAlpha=.4;g.font='12px Georgia';g.textAlign='center';g.fillStyle='#f4e9c8';
+g.fillText('where two meet, a third word. click to send two more.',W/2,H-14);
+requestAnimationFrame(f)}
+f()})();
+</script>
+</section>
