@@ -1,0 +1,25 @@
+<section data-date='2026-12-17' data-type='morning'>
+<style>
+#d{position:relative;height:100vh;min-height:420px;overflow:hidden;cursor:crosshair;font-family:Georgia,'Times New Roman',serif;
+--h:.08;background:linear-gradient(#0b0d1f,hsl(calc(250 - var(--h)*210) 55% calc(10% + var(--h)*40%)) 55%,hsl(calc(10 + var(--h)*40) 90% calc(14% + var(--h)*58%)))}
+#s{position:absolute;left:calc(var(--x,.5)*100%);top:calc(100% - var(--h)*70%);width:90px;height:90px;margin:-45px;border-radius:50%;
+background:radial-gradient(#fff6d8 20%,#ffb75e 45%,#ff7a4d00 70%);filter:blur(2px);transition:top .6s,left .6s}
+#g{position:absolute;left:0;right:0;bottom:0;height:22%;background:#05060d}
+#t{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-size:clamp(18px,4vw,34px);letter-spacing:.12em;
+font-style:italic;color:hsl(0 0% calc(30% + var(--h)*70%));min-height:1.4em;padding:0 1em}
+#t i{font-style:normal;opacity:.6}
+#n{position:absolute;top:1em;width:100%;text-align:center;font:11px monospace;letter-spacing:.3em;color:#fff8;pointer-events:none}
+</style>
+<div id=d><div id=s></div><div id=g></div><div id=n>NOTHING IS WRITTEN YET</div><div id=t><i>the day is blank</i></div></div>
+<script>
+(function(){
+var d=document.getElementById('d'),t=document.getElementById('t'),n=document.getElementById('n'),
+w='breathe,open,a window,whatever comes,yes,slowly,begin,again,light,you,unfinished,now'.split(','),k=0,h=.08;
+function set(v){h=Math.max(0,Math.min(1,v));d.style.setProperty('--h',h)}
+d.onmousemove=function(e){var r=d.getBoundingClientRect();
+d.style.setProperty('--x',(e.clientX-r.left)/r.width);set(1-(e.clientY-r.top)/r.height)};
+d.onclick=function(){if(!k)t.innerHTML='';t.innerHTML+=(k?' · ':'')+w[k%w.length];k++;
+n.textContent=k+(k>1?' LINES':' LINE')+' OF A DAY';set(h+.08)};
+})();
+</script>
+</section>
