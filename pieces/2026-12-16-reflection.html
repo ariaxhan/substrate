@@ -1,0 +1,41 @@
+<section data-date='2026-12-16' data-type='reflection'>
+<style>
+#n{position:relative;height:100vh;margin:0;overflow:hidden;background:linear-gradient(#03040a,#0b1030 70%,#1a1638);cursor:crosshair;font:italic 15px Georgia,serif;color:#cfd6ff}
+#n canvas{position:absolute;inset:0}
+#h{position:absolute;bottom:12%;width:100%;text-align:center;letter-spacing:.3em;opacity:.5;transition:opacity 3s;pointer-events:none}
+</style>
+<div id=n><canvas id=c></canvas><div id=h>the day is whole. touch the dark.</div></div>
+<script>
+(function(){
+var n=document.getElementById('n'),c=document.getElementById('c'),x=c.getContext('2d'),
+W=["rest","enough","held","soon","breathe","done","still","again","kept"],
+S=[],m={x:-9,y:-9},T=0;
+function z(){c.width=n.clientWidth;c.height=n.clientHeight}
+z();onresize=z;
+n.onclick=function(e){
+var r=n.getBoundingClientRect();
+S.push({x:e.clientX-r.left,y:e.clientY-r.top,w:W[S.length%W.length],t:T,p:Math.random()*6});
+document.getElementById('h').style.opacity=0;
+};
+n.onmousemove=function(e){var r=n.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top};
+function f(){
+T++;x.clearRect(0,0,c.width,c.height);
+S.forEach(function(a,i){
+var d=Math.hypot(a.x-m.x,a.y-m.y),g=Math.max(0,1-d/160),
+b=Math.min(1,(T-a.t)/60)*(.6+.4*Math.sin(T/30+a.p));
+S.forEach(function(o,j){
+if(j<=i)return;
+var k=Math.hypot(a.x-o.x,a.y-o.y),q=Math.max(0,1-Math.hypot((a.x+o.x)/2-m.x,(a.y+o.y)/2-m.y)/220);
+if(k<260&&q>0){x.strokeStyle='rgba(180,195,255,'+q*.5*(1-k/260)+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(o.x,o.y);x.stroke()}
+});
+x.shadowColor='#aab8ff';x.shadowBlur=8+g*24;
+x.fillStyle='rgba(235,240,255,'+(b+g)+')';
+x.beginPath();x.arc(a.x,a.y,1.5+g*2.5,0,7);x.fill();
+x.shadowBlur=0;
+if(g>0){x.font='italic 15px Georgia';x.fillStyle='rgba(207,214,255,'+g+')';x.fillText(a.w,a.x+10,a.y-8)}
+});
+requestAnimationFrame(f)}
+f();
+})();
+</script>
+</section>
