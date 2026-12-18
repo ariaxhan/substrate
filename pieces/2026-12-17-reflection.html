@@ -1,0 +1,40 @@
+<section data-date='2026-12-17' data-type='reflection'>
+<style>
+#n{position:relative;height:100vh;overflow:hidden;cursor:crosshair;background:linear-gradient(#05060f,#0d1230 70%,#2a1b3d);font:italic 18px Georgia,serif;color:#cfd6ff}
+#n canvas{position:absolute;inset:0}
+#n p{position:absolute;bottom:7%;width:100%;text-align:center;margin:0;letter-spacing:.3em;opacity:.45;animation:b 6s infinite alternate}
+#n i{position:absolute;pointer-events:none;transform:translate(-50%,-30px);animation:w 6s forwards;white-space:nowrap}
+@keyframes b{to{opacity:.12}}
+@keyframes w{0%{opacity:0}25%{opacity:.9}100%{opacity:0;transform:translate(-50%,-60px)}}
+</style>
+<div id="n"><canvas></canvas><p>the day is done</p>
+<script>
+(()=>{
+const d=document.getElementById('n'),c=d.querySelector('canvas'),x=c.getContext('2d'),S=[],M={x:-9,y:-9},
+W=['rest','breathe','enough','held','soft','still','kept','dark is a door','nothing owed','sleep'];
+let w,h,k=0;
+const f=()=>{w=c.width=d.clientWidth;h=c.height=d.clientHeight};f();onresize=f;
+for(let i=0;i<40;i++)S.push({x:Math.random()*w,y:Math.random()*h*.8,r:Math.random()+.4,p:Math.random()*9,b:0});
+d.onclick=e=>{
+const r=d.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;
+S.push({x:X,y:Y,r:2.2,p:0,b:1});
+const i=document.createElement('i');i.textContent=W[k++%W.length];i.style.left=X+'px';i.style.top=Y+'px';d.appendChild(i);setTimeout(()=>i.remove(),6000)};
+d.onmousemove=e=>{const r=d.getBoundingClientRect();M.x=e.clientX-r.left;M.y=e.clientY-r.top};
+(function t(T){
+x.clearRect(0,0,w,h);
+const n=S.filter(s=>Math.hypot(s.x-M.x,s.y-M.y)<170);
+x.strokeStyle='#9fb0ff';
+for(let i=0;i<n.length;i++)for(let j=i+1;j<n.length;j++){
+const a=n[i],b=n[j],D=Math.hypot(a.x-b.x,a.y-b.y);
+if(D<150){x.globalAlpha=(1-D/150)*.5;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+S.forEach(s=>{
+const g=Math.hypot(s.x-M.x,s.y-M.y)<170?1:0,
+tw=.5+.5*Math.sin(T/900+s.p);
+x.globalAlpha=Math.min(1,.25+.5*tw+g*.4+s.b*.4);
+x.fillStyle=s.b?'#ffe9b0':'#e6ebff';
+x.beginPath();x.arc(s.x,s.y,s.r*(1+g*.6),0,7);x.fill()});
+requestAnimationFrame(t)})(0)
+})()
+</script>
+</div>
+</section>
