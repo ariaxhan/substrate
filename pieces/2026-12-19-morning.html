@@ -1,0 +1,22 @@
+<section data-date='2026-12-19' data-type='morning'>
+<style>
+#d{position:relative;height:100vh;overflow:hidden;margin:0;cursor:crosshair;font:italic 22px Georgia,serif;color:#fff;
+--x:50%;--y:92%;--h:0;
+background:radial-gradient(circle at var(--x) var(--y),#ffd9a0 0,#f08a5d calc(8% + var(--h)*14%),#6b3a6e calc(30% + var(--h)*30%),#0b0d1f 85%)}
+#d p{position:absolute;margin:0;left:0;right:0;text-align:center;letter-spacing:.3em;mix-blend-mode:overlay;opacity:.9;transition:opacity 2s}
+#d i{position:absolute;bottom:0;left:0;right:0;height:14%;background:#0b0d1f;opacity:.85}
+#d b{position:absolute;font:normal 12px monospace;bottom:3%;width:100%;text-align:center;color:#ffd9a0;opacity:.5;letter-spacing:.2em}
+</style>
+<div id="d"><i></i><b>the page is blank. touch the horizon.</b></div>
+<script>
+(function(){var d=document.getElementById('d'),W='begin hush warm breath open yet again this one nothing written'.split(' '),n=0;
+d.onmousemove=function(e){var r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+d.style.setProperty('--x',x*100+'%');d.style.setProperty('--y',(40+y*55)+'%');d.style.setProperty('--h',1-y)};
+d.onclick=function(e){var r=d.getBoundingClientRect(),p=document.createElement('p'),w=W[n++%W.length];
+p.textContent=w;p.style.top=(e.clientY-r.top-14)+'px';p.style.fontSize=(18+Math.random()*30)+'px';p.style.opacity=0;
+d.appendChild(p);setTimeout(function(){p.style.opacity=.9},30);
+if(n>=W.length)d.querySelector('b').textContent='every day starts like this';
+else d.querySelector('b').textContent=''}
+})()
+</script>
+</section>
