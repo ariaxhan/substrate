@@ -1,0 +1,32 @@
+<section data-date='2026-12-20' data-type='spark' tabindex='0' aria-label='Move toward the center to make the words meet'>
+<style>
+[data-type=spark]{--ink:#19232b;--paper:#f2ecdf;display:block;position:relative;box-sizing:border-box;min-height:420px;height:82vh;overflow:hidden;background:var(--paper);color:var(--ink);font-family:Georgia,serif;cursor:crosshair;isolation:isolate}
+[data-type=spark] *{box-sizing:border-box}
+[data-type=spark] .top{position:absolute;top:24px;left:30px;right:30px;display:flex;justify-content:space-between;border-top:1px solid currentColor;padding-top:9px;font:10px/1.4 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}
+[data-type=spark] .field{position:absolute;inset:55px 0 80px;display:grid;place-items:center}
+[data-type=spark] .line{position:absolute;left:50%;top:50%;height:1px;width:70%;background:#19232b35;transform:translate(-50%,-50%)}
+[data-type=spark] .line:after{content:'';position:absolute;left:50%;top:50%;width:7px;height:7px;border:1px solid var(--ink);border-radius:50%;background:var(--paper);transform:translate(-50%,-50%)}
+[data-type=spark] .word{position:absolute;top:50%;font-size:clamp(30px,7vw,92px);font-style:italic;line-height:1;white-space:nowrap;transform:translate(-50%,-50%);transition:left .55s cubic-bezier(.2,.8,.2,1),opacity .3s,filter .3s}
+[data-type=spark] .a{left:24%;color:#c9503d}
+[data-type=spark] .b{left:76%;color:#347a88}
+[data-type=spark] .field.meet .word{left:50%;filter:blur(3px);opacity:.35}
+[data-type=spark] .result{position:absolute;top:50%;left:50%;width:90%;text-align:center;transform:translate(-50%,28px);font-size:clamp(18px,3vw,34px);font-style:italic;opacity:0;transition:opacity .65s,transform .65s;pointer-events:none}
+[data-type=spark] .field.meet .result{opacity:1;transform:translate(-50%,46px)}
+[data-type=spark] .echoes{position:absolute;bottom:48px;left:30px;right:30px;display:flex;gap:8px 20px;flex-wrap:wrap;align-items:end;min-height:26px;color:#5d5a53;font:12px/1.5 ui-monospace,monospace}
+[data-type=spark] .hint{position:absolute;bottom:17px;left:30px;right:30px;border-top:1px solid #19232b55;padding-top:7px;color:#5d5a53;font:10px/1.4 ui-monospace,monospace;}
+</style>
+<div class='top'><span>an experiment in contact</span><span>01 / ∞</span></div>
+<div class='field'><div class='line'></div><span class='word a'>shore</span><span class='word b'>wave</span><div class='result' aria-live='polite'></div></div>
+<div class='echoes' ></div>
+<div class='hint'>move toward the seam · click or press enter to meet again</div>
+<script>
+(()=>{const s=document.currentScript.closest('section'),f=s.querySelector('.field'),a=f.querySelector('.a'),b=f.querySelector('.b'),out=f.querySelector('.result'),echo=s.querySelector('.echoes'),count=s.querySelector('.top span:last-child');
+const pairs=[['shore','wave','the border learns to breathe'],['flint','rain','a small weather of sparks'],['silence','name','someone turns toward you'],['root','stone','the slow grammar of staying'],['night','window','the dark discovers an inside'],['hand','hand','a bridge without a river']];
+let n=0,met=false,timer;
+function meet(){if(met)return;met=true;f.classList.add('meet');out.textContent=pairs[n][2];const e=document.createElement('span');e.textContent=pairs[n][0]+' + '+pairs[n][1]+' → '+pairs[n][2];echo.append(e);while(echo.children.length>3)echo.firstElementChild.remove()}
+function next(){clearTimeout(timer);if(!met){meet();return}n=(n+1)%pairs.length;count.textContent=String(n+1).padStart(2,'0')+' / ∞';f.classList.remove('meet');met=false;a.textContent=pairs[n][0];b.textContent=pairs[n][1];out.textContent=''}
+s.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=s.getBoundingClientRect(),d=Math.abs(e.clientX-r.left-r.width/2)/r.width;if(d<.08){meet()}else if(!met){const gap=Math.min(30,8+d*43);a.style.left=50-gap+'%';b.style.left=50+gap+'%'}});
+s.addEventListener('click',next);s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}});
+})();
+</script>
+</section>
