@@ -1,0 +1,53 @@
+<section data-date='2026-12-21' data-type='digest'>
+<style>
+#crystal{position:relative;height:100vh;min-height:380px;overflow:hidden;background:radial-gradient(circle at 72% 18%,#f6cdbb,#e7a9a8 43%,#a66b8c 100%);color:#38213f;cursor:crosshair;touch-action:manipulation}
+#crystal *{box-sizing:border-box}
+#crystal svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#crystal .title{position:absolute;z-index:2;top:6%;left:7%;font:italic clamp(32px,6vw,90px)/.92 Georgia,serif;letter-spacing:-.065em;pointer-events:none}
+#crystal .title em{display:block;margin-left:1.4em;font-weight:normal}
+#crystal .hint{position:absolute;z-index:2;bottom:7%;left:7%;font:11px/1.6 Courier New,monospace;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+#crystal .count{position:absolute;z-index:2;bottom:7%;right:7%;font:11px Courier New,monospace;letter-spacing:.14em;pointer-events:none}
+#crystal .grain{position:absolute;z-index:1;transform:translate(-50%,-50%);font:italic clamp(14px,2.3vw,29px) Georgia,serif;white-space:nowrap;pointer-events:none;animation:arrive .7s both}
+#crystal .grain:before{content:'✦';display:block;text-align:center;font:12px Courier New,monospace;color:#fff4e3}
+@keyframes arrive{from{opacity:0;filter:blur(8px);transform:translate(-50%,-50%) scale(.5)}to{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){#crystal .grain{animation:none}}
+</style>
+<div id="crystal" role="button" tabindex="0" aria-label="Add a thought to the field">
+<div class="title">a thought<em>finds a form</em></div>
+<svg aria-hidden="true"><g id="crystal-lines"></g></svg>
+<div class="hint" id="crystal-hint">touch the field / leave a thought</div>
+<div class="count" id="crystal-count">00 / ∞</div>
+</div>
+<script>
+(function(){
+var root=document.getElementById('crystal'),lines=document.getElementById('crystal-lines'),hint=document.getElementById('crystal-hint'),count=document.getElementById('crystal-count');
+var words=['perhaps','because','therefore','almost','again','between','if','then','we','know'],points=[];
+function add(x,y){
+var w=root.clientWidth,h=root.clientHeight;
+x=Math.max(30,Math.min(w-30,x));y=Math.max(35,Math.min(h-35,y));
+if(points.some(function(p){return Math.hypot(p.x-x,p.y-y)<38}))return;
+var p={x:x,y:y},near=points.map(function(q){return{q:q,d:Math.hypot(q.x-x,q.y-y)}}).sort(function(a,b){return a.d-b.d}).slice(0,3);
+points.push(p);
+var word=document.createElement('span');word.className='grain';word.textContent=words[(points.length-1)%words.length];word.style.left=x+'px';word.style.top=y+'px';root.appendChild(word);
+near.forEach(function(n){
+var line=document.createElementNS('http://www.w3.org/2000/svg','line');
+line.setAttribute('x1',x);line.setAttribute('y1',y);line.setAttribute('x2',n.q.x);line.setAttribute('y2',n.q.y);
+line.setAttribute('stroke','#fff3df');line.setAttribute('stroke-opacity',Math.max(.12,.68-n.d/900));line.setAttribute('stroke-width','1');lines.appendChild(line);
+});
+if(near.length>1){
+var a=near[0].q,b=near[1].q;
+if(Math.hypot(a.x-b.x,a.y-b.y)<Math.min(w,h)*.34){
+var shape=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+shape.setAttribute('points',x+','+y+' '+a.x+','+a.y+' '+b.x+','+b.y);
+shape.setAttribute('fill','#fff3df');shape.setAttribute('fill-opacity','.065');lines.insertBefore(shape,lines.firstChild);
+}}
+count.textContent=String(points.length).padStart(2,'0')+' / ∞';
+if(points.length===3)hint.textContent='each thought alters the others';
+if(points.length===8)hint.textContent='a pattern is a kind of memory';
+}
+root.addEventListener('click',function(e){var r=root.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top)});
+root.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();add(root.clientWidth*(.25+Math.random()*.5),root.clientHeight*(.3+Math.random()*.55))}});
+add(root.clientWidth*.48,root.clientHeight*.54);
+})();
+</script>
+</section>
