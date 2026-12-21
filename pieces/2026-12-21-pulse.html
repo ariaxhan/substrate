@@ -1,0 +1,28 @@
+<section data-date='2026-12-21' data-type='pulse'>
+<style>
+section[data-date='2026-12-21']{--cut:50%;position:relative;display:block;width:100vw;height:100vh;min-height:320px;margin:0;overflow:hidden;cursor:crosshair;background:#17233c;user-select:none;touch-action:manipulation}
+section[data-date='2026-12-21'] *{box-sizing:border-box}
+section[data-date='2026-12-21'] .half{position:absolute;top:0;bottom:0;overflow:hidden;transition:width 1.2s cubic-bezier(.2,.8,.2,1),left 1.2s cubic-bezier(.2,.8,.2,1)}
+section[data-date='2026-12-21'] .before{left:0;width:var(--cut);color:#362e2d;background:radial-gradient(circle at 100% 50%,#f7e5bd,#c8a886 85%)}
+section[data-date='2026-12-21'] .after{left:var(--cut);width:calc(100% - var(--cut));color:#f8e7c5;background:radial-gradient(circle at 0 50%,#34446b,#111b32 85%)}
+section[data-date='2026-12-21'] .word{position:absolute;top:50%;width:100%;margin:0;text-align:center;white-space:nowrap;font:italic clamp(42px,10vw,170px)/1 Georgia,serif;letter-spacing:-.075em;transform:translateY(-55%)}
+section[data-date='2026-12-21'] .before .word{padding-right:.08em}
+section[data-date='2026-12-21'] .after .word{padding-left:.08em}
+section[data-date='2026-12-21'] .small{position:absolute;bottom:9%;width:100%;text-align:center;font:10px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.35em;text-transform:uppercase;opacity:.72;white-space:nowrap}
+section[data-date='2026-12-21'] .seam{position:absolute;z-index:2;top:0;bottom:0;left:var(--cut);width:1px;background:#f5dcaa;box-shadow:0 0 24px #f5dcaa88;transition:left 1.2s cubic-bezier(.2,.8,.2,1)}
+section[data-date='2026-12-21'] .now{position:absolute;z-index:3;top:50%;left:var(--cut);width:56px;height:56px;border:1px solid #f6dda9;border-radius:50%;display:grid;place-items:center;transform:translate(-50%,-50%);background:#202b46;color:#f9e5bd;font:11px ui-monospace,SFMono-Regular,monospace;letter-spacing:.1em;box-shadow:0 0 0 8px #f5dfb21a;transition:left 1.2s cubic-bezier(.2,.8,.2,1),transform .5s,background .5s}
+section[data-date='2026-12-21'].turn .now{transform:translate(-50%,-50%) rotate(180deg);background:#af795d}
+section[data-date='2026-12-21']:focus-visible{outline:3px solid #f5dcaa;outline-offset:-3px}
+@media(max-width:600px){section[data-date='2026-12-21'] .word{font-size:clamp(34px,11vw,72px)}section[data-date='2026-12-21'] .small{font-size:8px;letter-spacing:.15em}}
+@media(prefers-reduced-motion:reduce){section[data-date='2026-12-21'] .half,section[data-date='2026-12-21'] .seam,section[data-date='2026-12-21'] .now{transition:none}}
+</style>
+<div class="half before"><p class="word">almost</p><span class="small">the hours kept</span></div>
+<div class="half after"><p class="word">already</p><span class="small">the hours given</span></div>
+<div class="seam" aria-hidden="true"></div><div class="now" aria-hidden="true">now</div>
+<script>
+(()=>{const s=document.currentScript.parentElement;let flip=false;
+function move(x){const r=s.getBoundingClientRect(),p=Math.max(.18,Math.min(.82,(x-r.left)/r.width));s.style.setProperty('--cut',p*100+'%');flip=!flip;s.classList.toggle('turn',flip);s.querySelector('.before .word').textContent=flip?'already':'almost';s.querySelector('.after .word').textContent=flip?'almost':'already'}
+s.addEventListener('click',e=>move(e.clientX));s.tabIndex=0;s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();move(s.getBoundingClientRect().left+s.clientWidth*(flip?.38:.62))}})
+})()
+</script>
+</section>
