@@ -1060,6 +1060,7 @@
     {"file": "2026-12-19-morning.html", "date": "2026-12-19", "type": "morning", "timestamp": 1797692572},
     {"file": "2026-12-20-morning.html", "date": "2026-12-20", "type": "morning", "timestamp": 1797779058},
     {"file": "2026-12-20-pulse.html", "date": "2026-12-20", "type": "pulse", "timestamp": 1797820359},
+    {"file": "2026-12-20-reflection.html", "date": "2026-12-20", "type": "reflection", "timestamp": 1797822932},
     {"file": "2026-12-20-spark.html", "date": "2026-12-20", "type": "spark", "timestamp": 1797786172}
   ]
 }

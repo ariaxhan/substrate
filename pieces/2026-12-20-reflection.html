@@ -1,0 +1,24 @@
+<section data-date='2026-12-20' data-type='reflection' id='night-piece' tabindex='0' aria-label='Night poem. Tap or press Enter to make a star.'>
+<style>
+#night-piece{position:relative;display:block;min-height:100svh;overflow:hidden;isolation:isolate;cursor:crosshair;background:radial-gradient(ellipse at 50% 110%,#292a46 0%,#141b30 43%,#090f20 100%);color:#eee9df;font-family:Georgia,'Times New Roman',serif;touch-action:manipulation}
+#night-piece *{box-sizing:border-box}
+#night-piece .sky{position:absolute;inset:0;pointer-events:none}
+#night-piece .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff7d9;box-shadow:0 0 7px 2px #e7d5ae88;opacity:0;transform:scale(.2);animation:appear 2.6s ease-out forwards}
+#night-piece .star:nth-child(3n){width:1px;height:1px;background:#c6d7fa;box-shadow:0 0 6px 1px #a9bcfa99}
+@keyframes appear{25%{opacity:.95;transform:scale(1.5)}100%{opacity:.72;transform:scale(1)}}
+#night-piece .horizon{position:absolute;left:8%;right:8%;bottom:16%;height:1px;background:linear-gradient(90deg,transparent,#b9a6a844,transparent);pointer-events:none}
+#night-piece .poem{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12vh 8% 18vh;text-align:center;pointer-events:none}
+#night-piece .small{font:10px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.32em;text-transform:uppercase;color:#a5acc6}
+#night-piece h1{font-size:clamp(2.3rem,7vw,6.5rem);font-weight:400;line-height:1.15;letter-spacing:-.045em;margin:1.2em 0 .8em;text-shadow:0 2px 24px #090f20}
+#night-piece h1 i{font-weight:400;color:#e5d7cf}
+#night-piece .hint{font:11px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em;color:#9ca5bf}
+#night-piece .end{position:absolute;bottom:8%;font:10px ui-monospace,SFMono-Regular,monospace;letter-spacing:.2em;color:#777f9e}
+#night-piece:focus-visible{outline:1px solid #b4bddb;outline-offset:-8px}
+@media(prefers-reduced-motion:reduce){#night-piece .star{animation:none;opacity:.75;transform:none}}
+</style>
+<div class='sky' aria-hidden='true'></div><div class='horizon'></div>
+<div class='poem'><span class='small'>after the last hour</span><h1>what is finished<br><i>does not vanish.</i><br>it becomes distance.</h1><span class='hint'>touch the dark</span><span class='end'>and let it be enough</span></div>
+<script>
+(()=>{const piece=document.querySelector('#night-piece'),sky=piece.querySelector('.sky');function star(x,y){const s=document.createElement('span');s.className='star';s.style.left=x+'px';s.style.top=y+'px';sky.append(s)}piece.addEventListener('pointerdown',e=>{const r=piece.getBoundingClientRect();star(e.clientX-r.left,e.clientY-r.top)});piece.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();star(Math.random()*piece.clientWidth,Math.random()*piece.clientHeight)}})})();
+</script>
+</section>
