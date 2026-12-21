@@ -1,0 +1,29 @@
+<section data-date='2026-12-21' data-type='morning'>
+<style>
+#dawn21{--x:50%;--y:64%;--a:0;position:relative;isolation:isolate;box-sizing:border-box;height:100vh;min-height:440px;overflow:hidden;background:#151a2a;color:#f6dfca;cursor:crosshair;user-select:none;outline:none;font-family:Georgia,serif;transition:background 1.4s}
+#dawn21:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),#ffdb93 0,#f2a886 8%,#a47183 24%,#34344f 55%,transparent 85%);opacity:var(--a);transition:opacity 1.6s;pointer-events:none}
+#dawn21:after{content:'';position:absolute;left:0;right:0;top:64%;height:1px;background:linear-gradient(90deg,transparent,#f2c5a4,transparent);opacity:.45;pointer-events:none}
+#dawn21 .sky{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#dawn21 .sun{width:min(25vw,180px);height:min(25vw,180px);border-radius:50%;background:#ffe3a4;position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) scale(var(--s,0));box-shadow:0 0 60px 20px #f5b98377;opacity:var(--a);transition:transform 1.5s,opacity 1.5s,left 1.5s,top 1.5s}
+#dawn21 .page{position:relative;z-index:1;width:min(70vw,650px);margin:8vh auto 0}
+#dawn21 .line{min-height:clamp(36px,6.5vh,64px);border-bottom:1px solid #e8c9b64d;display:flex;align-items:end;padding:0 0 7px 3px;box-sizing:border-box;font-size:clamp(20px,3.4vw,39px);font-style:italic;letter-spacing:.015em;text-shadow:0 2px 18px #342a38}
+#dawn21 .line span{opacity:0;transform:translateY(8px);transition:opacity 1.2s,transform 1.2s}
+#dawn21 .line.written span{opacity:1;transform:none}
+#dawn21 .hint{position:absolute;z-index:2;bottom:6%;width:100%;text-align:center;font:10px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.25em;text-transform:uppercase;color:#e4bca6;opacity:.75}
+#dawn21:focus-visible{outline:2px solid #ffdcaa;outline-offset:-5px}
+@media(prefers-reduced-motion:reduce){#dawn21,#dawn21:before,#dawn21 .sun,#dawn21 .line span{transition-duration:.01ms}}
+</style>
+<div id="dawn21" role="button" tabindex="0" aria-label="Touch to write the first light">
+  <div class="sky" aria-hidden="true"><div class="sun"></div></div>
+  <div class="page" aria-live="polite">
+    <div class="line"><span>before the first word</span></div>
+    <div class="line"><span>the light makes room</span></div>
+    <div class="line"><span>for everything</span></div>
+    <div class="line"><span>that has not happened yet.</span></div>
+  </div>
+  <div class="hint">touch the unwritten day</div>
+</div>
+<script>
+(()=>{const d=document.getElementById('dawn21'),lines=[...d.querySelectorAll('.line')],hint=d.querySelector('.hint');let n=0;function dawn(e){if(n===lines.length){lines.forEach(l=>l.classList.remove('written'));n=0;d.style.setProperty('--a',0);d.style.setProperty('--s',0);hint.textContent='touch the unwritten day';return}if(e&&e.clientX!=null){const r=d.getBoundingClientRect();d.style.setProperty('--x',Math.max(10,Math.min(90,(e.clientX-r.left)/r.width*100))+'%')}d.style.setProperty('--y','64%');lines[n++].classList.add('written');d.style.setProperty('--a',n/lines.length);d.style.setProperty('--s',.35+n*.18);hint.textContent=n===lines.length?'touch to begin again':'touch to let it in'}d.addEventListener('click',dawn);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dawn()}})})();
+</script>
+</section>
