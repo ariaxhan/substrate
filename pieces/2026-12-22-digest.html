@@ -1,0 +1,36 @@
+<section data-date='2026-12-22' data-type='digest'>
+<style>
+section[data-date='2026-12-22']{position:relative;display:block;width:100%;height:100vh;min-height:360px;overflow:hidden;background:#f3f0e8;color:#173f40;cursor:crosshair;touch-action:manipulation;user-select:none}
+section[data-date='2026-12-22'] *{box-sizing:border-box}
+section[data-date='2026-12-22'] canvas{position:absolute;inset:0;width:100%;height:100%}
+section[data-date='2026-12-22'] .verse{position:absolute;left:7%;top:8%;margin:0;font:italic clamp(35px,6vw,82px)/.97 Georgia,serif;letter-spacing:-.055em;pointer-events:none}
+section[data-date='2026-12-22'] .verse span{display:block;opacity:.13;transition:opacity 1.2s}
+section[data-date='2026-12-22'] .verse span.lit{opacity:1}
+section[data-date='2026-12-22'] .note{position:absolute;bottom:7%;left:7%;font:10px/1.5 'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
+section[data-date='2026-12-22'] .number{position:absolute;bottom:7%;right:7%;font:10px 'Courier New',monospace;letter-spacing:.16em;pointer-events:none}
+section[data-date='2026-12-22']:focus-visible{outline:2px solid #b26448;outline-offset:-4px}
+@media(prefers-reduced-motion:reduce){section[data-date='2026-12-22'] .verse span{transition:none}}
+</style>
+<canvas aria-hidden="true"></canvas>
+<p class="verse"><span>the scattered</span><span>learn to hold</span><span>a shape</span></p>
+<div class="note">touch anywhere · give a mark its neighbors</div><div class="number">00 / ∞</div>
+<script>
+(()=>{
+const s=document.currentScript.parentElement,c=s.querySelector('canvas'),x=c.getContext('2d'),v=[...s.querySelectorAll('.verse span')],n=s.querySelector('.number');
+let marks=[],w,h,d=1,step=23,ox,oy,cols,rows;
+function size(){d=Math.min(devicePixelRatio||1,2);w=s.clientWidth;h=s.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);step=Math.max(19,Math.min(27,w/28));cols=Math.ceil(w/step)+2;rows=Math.ceil(h/step)+2;ox=w/2-cols*step/2;oy=h/2-rows*step/2;draw()}
+function draw(){x.clearRect(0,0,w,h);let set=new Set(marks.map(m=>m.i+','+m.j));
+for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){let px=ox+i*step,py=oy+j*step,held=set.has(i+','+j);x.fillStyle=held?'#b26448':'#c4cec5';x.globalAlpha=held?1:.37;x.beginPath();x.arc(px,py,held?2.7:1,0,7);x.fill()}x.globalAlpha=1;
+marks.forEach(m=>{let px=ox+m.i*step,py=oy+m.j*step;
+for(let [a,b] of [[1,0],[0,1],[1,1],[-1,1]])if(set.has(m.i+a+','+(m.j+b))){x.beginPath();x.moveTo(px,py);x.lineTo(ox+(m.i+a)*step,oy+(m.j+b)*step);x.strokeStyle='#b26448';x.globalAlpha=.45;x.lineWidth=1;x.stroke()}x.globalAlpha=1;
+let neighbors=0;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)if(a||b)neighbors+=set.has(m.i+a+','+(m.j+b))?1:0;
+if(neighbors>=2){x.beginPath();x.arc(px,py,Math.min(step*.42,4+neighbors),0,7);x.fillStyle='#e3b87e';x.globalAlpha=.48;x.fill();x.globalAlpha=1}}
+)}
+function add(px,py){let i=Math.round((px-ox)/step),j=Math.round((py-oy)/step);i=Math.max(0,Math.min(cols-1,i));j=Math.max(0,Math.min(rows-1,j));if(marks.some(m=>m.i===i&&m.j===j))return;
+marks.push({i,j});n.textContent=String(marks.length).padStart(2,'0')+' / ∞';v.forEach((e,k)=>e.classList.toggle('lit',marks.length>k*5));draw()}
+s.addEventListener('pointerdown',e=>{let r=s.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top)});
+s.tabIndex=0;s.setAttribute('aria-label','A poem of scattered marks. Tap or press Enter to add a mark.');s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();let k=marks.length;add(w*(.35+Math.sin(k*2.4)*.22),h*(.56+Math.cos(k*1.7)*.23))}});
+new ResizeObserver(size).observe(s);size();
+})()
+</script>
+</section>
