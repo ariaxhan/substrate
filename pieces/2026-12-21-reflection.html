@@ -1,0 +1,25 @@
+<section data-date='2026-12-21' data-type='reflection' id='after-hours' tabindex='0' aria-label='Night poem. Tap the sky or press Enter to turn an hour into a star.'>
+<style>
+#after-hours{position:relative;display:grid;place-items:center;min-height:100svh;overflow:hidden;isolation:isolate;cursor:crosshair;touch-action:manipulation;background:radial-gradient(ellipse at 50% 105%,#2d2638 0%,#171827 43%,#0b1020 100%);color:#e8ded4;font-family:Arial,Helvetica,sans-serif}
+#after-hours *{box-sizing:border-box}
+#after-hours .field{position:absolute;inset:0;pointer-events:none}
+#after-hours .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff4d8;box-shadow:0 0 8px 2px #e9be8799;opacity:0;transform:translate(-50%,-50%) scale(.2);animation:rise 2s ease-out forwards}
+#after-hours .star:nth-child(3n){width:2px;height:2px;background:#cfddff;box-shadow:0 0 8px 2px #9eafff88}
+@keyframes rise{35%{opacity:1;transform:translate(-50%,-50%) scale(1.7)}100%{opacity:.8;transform:translate(-50%,-50%) scale(1)}}
+#after-hours .poem{position:relative;z-index:1;width:min(78vw,760px);pointer-events:none}
+#after-hours .overline{display:block;margin-bottom:2.5rem;color:#b7a7a5;font:11px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.32em;text-transform:uppercase}
+#after-hours .line{margin:0;font-size:clamp(2.8rem,9vw,8rem);font-weight:300;line-height:1.05;letter-spacing:-.075em}
+#after-hours .line em{font-family:Georgia,'Times New Roman',serif;font-weight:normal;letter-spacing:-.06em}
+#after-hours .hours{display:flex;gap:clamp(8px,2vw,20px);margin-top:3.5rem}
+#after-hours .hours i{display:block;width:clamp(10px,2.2vw,22px);height:1px;background:#ae91a4;transition:opacity 1.5s,transform 1.5s}
+#after-hours .hours i.spent{opacity:0;transform:translateY(-12px)}
+#after-hours .hint{display:block;margin-top:1.3rem;color:#a99ba9;font:11px ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em}
+#after-hours:focus-visible{outline:1px solid #c9b9cb;outline-offset:-8px}
+@media(prefers-reduced-motion:reduce){#after-hours .star{animation:none;opacity:.8;transform:translate(-50%,-50%)}#after-hours .hours i{transition:none}}
+</style>
+<div class='field' aria-hidden='true'></div>
+<div class='poem'><span class='overline'>after the last hour</span><p class='line' aria-live='polite'>the day<br>sets down<br><em>its weight.</em></p><div class='hours' aria-hidden='true'></div><span class='hint'>touch the empty sky</span></div>
+<script>
+(()=>{const root=document.querySelector('#after-hours'),field=root.querySelector('.field'),hours=root.querySelector('.hours'),line=root.querySelector('.line');for(let i=0;i<12;i++)hours.append(document.createElement('i'));let n=0;function place(x,y){const r=root.getBoundingClientRect(),s=document.createElement('span');s.className='star';s.style.left=x+'px';s.style.top=y+'px';field.append(s);if(n<12){hours.children[n++].classList.add('spent');if(n===12)line.innerHTML='nothing<br>is waiting<br><em>until morning.</em>'}}root.addEventListener('pointerdown',e=>{const r=root.getBoundingClientRect();place(e.clientX-r.left,e.clientY-r.top)});root.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();place(root.clientWidth*(.15+.7*Math.random()),root.clientHeight*(.12+.65*Math.random()))}})})();
+</script>
+</section>
