@@ -1,0 +1,35 @@
+<section data-date='2026-12-22' data-type='pulse'>
+<style>
+#half22{--p:50%;position:relative;isolation:isolate;height:100vh;min-height:360px;overflow:hidden;background:linear-gradient(90deg,#273b85 var(--p),#f4e7d0 var(--p));cursor:crosshair;user-select:none;outline:none}
+#half22 *{box-sizing:border-box}
+#half22 .side{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:width .8s cubic-bezier(.2,.7,.2,1),left .8s cubic-bezier(.2,.7,.2,1)}
+#half22 .before{left:0;width:var(--p);color:#f4e7d0}
+#half22 .after{left:var(--p);width:calc(100% - var(--p));color:#273b85}
+#half22 .word{font:italic clamp(38px,7vw,112px)/1 Georgia,serif;letter-spacing:-.07em;white-space:nowrap;transform:translateY(-8%)}
+#half22 .seam{position:absolute;top:0;bottom:0;left:var(--p);width:1px;background:#df6f50;transform:translateX(-.5px);transition:left .8s cubic-bezier(.2,.7,.2,1)}
+#half22 .seam:after{content:'';position:absolute;left:50%;top:49%;width:17px;height:17px;border:1px solid #df6f50;border-radius:50%;background:#df6f50;transform:translate(-50%,-50%);box-shadow:0 0 0 8px #df6f5044}
+#half22 .hours{position:absolute;left:10%;right:10%;bottom:17%;height:30px;display:flex;justify-content:space-between;align-items:center}
+#half22 .hours i{height:7px;width:1px;background:#df6f50;opacity:.55;transition:height .5s,opacity .5s}
+#half22 .hours i:nth-child(6n+1){height:15px;opacity:1}
+#half22 .count,#half22 .verse,#half22 .hint{position:absolute;z-index:2;font:11px/1.6 ui-monospace,SFMono-Regular,monospace;letter-spacing:.17em;text-transform:uppercase}
+#half22 .count{top:9%;left:50%;color:#df6f50;transform:translateX(-50%);white-space:nowrap}
+#half22 .verse{left:0;right:0;bottom:25%;text-align:center;color:#df6f50;opacity:0;transition:opacity 1s;white-space:nowrap}
+#half22.touched .verse{opacity:1}
+#half22 .hint{left:0;right:0;bottom:6%;text-align:center;color:#df6f50}
+#half22:focus-visible{outline:2px solid #df6f50;outline-offset:-6px}
+@media(max-width:550px){#half22 .word{font-size:clamp(28px,8vw,50px)}#half22 .verse{font-size:9px;letter-spacing:.08em}}
+@media(prefers-reduced-motion:reduce){#half22 .side,#half22 .seam,#half22 .hours i,#half22 .verse{transition:none}}
+</style>
+<div id="half22" role="button" tabindex="0" aria-label="Move the middle of the day">
+  <div class="side before"><span class="word">already</span></div>
+  <div class="side after"><span class="word">still</span></div>
+  <div class="seam" aria-hidden="true"></div>
+  <div class="count" aria-live="polite">12 / 12</div>
+  <div class="verse">the middle moves · and keeps its name</div>
+  <div class="hours" aria-hidden="true"></div>
+  <div class="hint">touch anywhere to make it halfway</div>
+</div>
+<script>
+(()=>{const d=document.getElementById('half22'),h=d.querySelector('.hours'),c=d.querySelector('.count');for(let i=0;i<25;i++)h.appendChild(document.createElement('i'));function move(x){let p=Math.max(.22,Math.min(.78,x));d.style.setProperty('--p',p*100+'%');let n=Math.round(p*24);c.textContent=String(n).padStart(2,'0')+' / '+String(24-n).padStart(2,'0');d.classList.add('touched')}d.addEventListener('pointerdown',e=>{const r=d.getBoundingClientRect();move((e.clientX-r.left)/r.width)});d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();move(.22+Math.random()*.56)}})})();
+</script>
+</section>
