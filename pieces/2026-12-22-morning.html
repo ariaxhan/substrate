@@ -1,0 +1,35 @@
+<section data-date='2026-12-22' data-type='morning'>
+<style>
+#first22{--n:0;position:relative;isolation:isolate;box-sizing:border-box;height:100vh;min-height:420px;overflow:hidden;background:#101522;color:#ede8dc;font-family:Georgia,'Times New Roman',serif;cursor:pointer;user-select:none;outline:none;transition:background 1.2s,color 1.2s}
+#first22.lit{background:#f6e9d2;color:#352b2d}
+#first22 *{box-sizing:border-box}
+#first22 .sky{position:absolute;inset:0;background:radial-gradient(ellipse 65% 48% at 50% 67%,#ef8f69 0%,#ad6870 36%,#363247 80%,transparent 120%);opacity:0;transition:opacity 1.5s;pointer-events:none}
+#first22.lit .sky{opacity:1}
+#first22 .sun{position:absolute;left:50%;top:67%;width:clamp(130px,23vw,280px);aspect-ratio:1;border-radius:50%;background:#ffe3aa;transform:translate(-50%,42%) scale(.3);opacity:0;box-shadow:0 0 90px #ffd09caa;transition:transform 1.5s,opacity 1.5s;pointer-events:none}
+#first22.lit .sun{transform:translate(-50%,-38%) scale(1);opacity:1}
+#first22 .horizon{position:absolute;left:0;right:0;top:67%;height:1px;background:#c7afa7;opacity:.5;box-shadow:0 0 18px #f9b48a;z-index:2}
+#first22 .top{position:absolute;top:8%;left:8%;font:clamp(11px,1.1vw,15px)/1.5 ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;opacity:.65}
+#first22 .mark{position:absolute;z-index:3;top:67%;left:50%;transform:translate(-50%,-59%);font-size:clamp(170px,30vw,420px);font-weight:normal;line-height:1;letter-spacing:-.07em;text-shadow:0 0 40px #16152255;transition:transform 1.3s,opacity .5s;color:#f2e8d6;pointer-events:none}
+#first22 .mark:after{content:'—'}
+#first22.lit .mark{transform:translate(-50%,-90%);color:#352b2d}
+#first22.lit .mark:after{content:'a'}
+#first22 .poem{position:absolute;z-index:4;left:8%;bottom:12%;max-width:80%;font-size:clamp(22px,4.4vw,58px);line-height:1.15;letter-spacing:-.045em}
+#first22 .poem span{display:block;transition:opacity .6s,transform .8s}
+#first22 .poem .answer{opacity:0;transform:translateY(14px);font-style:italic}
+#first22.lit .poem .answer{opacity:1;transform:none}
+#first22 .instruction{position:absolute;z-index:5;right:8%;bottom:7%;font:10px/1.5 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;opacity:.65}
+#first22:focus-visible{outline:2px solid #f4ad83;outline-offset:-5px}
+@media(max-width:600px){#first22 .poem{bottom:16%}#first22 .instruction{bottom:5%}}
+@media(prefers-reduced-motion:reduce){#first22,#first22 *{transition-duration:.01ms!important}}
+</style>
+<div id="first22" role="button" tabindex="0" aria-label="Touch the horizon to begin">
+  <div class="sky" aria-hidden="true"></div><div class="sun" aria-hidden="true"></div><div class="horizon" aria-hidden="true"></div>
+  <div class="top">a day before its first word</div>
+  <div class="mark" aria-hidden="true"></div>
+  <div class="poem" aria-live="polite"><span>nothing has happened</span><span class="answer"></span></div>
+  <div class="instruction">touch the horizon</div>
+</div>
+<script>
+(()=>{const p=document.getElementById('first22'),a=p.querySelector('.answer'),h=p.querySelector('.instruction');const words=['and already, a beginning','and still, a beginning','and now, a beginning'];let n=0;function begin(){p.classList.add('lit');a.textContent=words[n++%words.length];h.textContent='touch again';p.setAttribute('aria-label','A beginning. Touch for another possibility')}p.addEventListener('click',begin);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();begin()}})})();
+</script>
+</section>
