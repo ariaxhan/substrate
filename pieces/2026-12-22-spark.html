@@ -1,0 +1,33 @@
+<section data-date='2026-12-22' data-type='spark' id='spark' tabindex='0' role='button' aria-label='Bring rain and ember together'>
+<style>
+#spark{--ink:#e9e5d9;position:relative;display:block;height:min(85vh,760px);min-height:460px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 52%,#223640 0%,#101c29 48%,#0b111d 100%);color:var(--ink);cursor:pointer;font-family:Georgia,serif}
+#spark *{box-sizing:border-box}
+#spark:focus-visible{outline:2px solid #eac08e;outline-offset:-8px}
+#spark:before{content:'';position:absolute;inset:9%;border:1px solid #d9e5d320;pointer-events:none}
+#spark .kicker,#spark .hint{position:absolute;left:50%;transform:translateX(-50%);font:10px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.28em;text-align:center;white-space:nowrap;text-transform:uppercase}
+#spark .kicker{top:12%;color:#c9d2c5a8}
+#spark .hint{bottom:12%;color:#c9d2c590;transition:opacity .5s}
+#spark .field{position:absolute;inset:0}
+#spark .word{position:absolute;top:49%;left:50%;width:clamp(120px,20vw,230px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:clamp(30px,5vw,62px);font-style:italic;letter-spacing:-.06em;transition:transform 1.2s cubic-bezier(.62,0,.2,1),opacity .5s .68s,filter 1.2s;will-change:transform}
+#spark .rain{color:#c2e4e7;background:radial-gradient(circle,#8dbbc52c 0%,#8dbbc50d 55%,transparent 72%);border:1px solid #a9d8dc58;transform:translate(calc(-50% - min(24vw,270px)),-50%)}
+#spark .ember{color:#f4b58a;background:radial-gradient(circle,#f0a66a33 0%,#f0a66a0b 55%,transparent 72%);border:1px solid #f0a66a65;transform:translate(calc(-50% + min(24vw,270px)),-50%)}
+#spark .thread{position:absolute;top:49%;left:50%;width:min(31vw,340px);height:1px;transform:translate(-50%,-50%);background:linear-gradient(90deg,#9ecbd688,transparent 42%,transparent 58%,#e9a56b99);transition:opacity .3s;z-index:-1}
+#spark .birth{position:absolute;top:49%;left:50%;width:min(80%,560px);transform:translate(-50%,-39%);text-align:center;opacity:0;transition:opacity .7s,transform .9s;pointer-events:none}
+#spark .birth span{display:block;color:#ead4ad;font:11px ui-monospace,SFMono-Regular,monospace;letter-spacing:.4em;text-transform:uppercase;margin-bottom:20px}
+#spark .birth p{margin:0;font-size:clamp(30px,5vw,66px);line-height:1.1;font-style:italic;letter-spacing:-.045em}
+#spark .birth em{color:#f2b48b;font-weight:normal}
+#spark.met .rain,#spark.met .ember{transform:translate(-50%,-50%) scale(.12);opacity:0;filter:blur(12px)}
+#spark.met .thread{opacity:0}
+#spark.met .birth{opacity:1;transform:translate(-50%,-50%);transition-delay:.73s}
+#spark.met .hint{opacity:.7}
+@media(max-width:520px){#spark{min-height:420px;height:75vh}#spark .rain{transform:translate(calc(-50% - 24vw),-50%)}#spark .ember{transform:translate(calc(-50% + 24vw),-50%)}#spark .word{width:34vw;font-size:9vw}}
+@media(prefers-reduced-motion:reduce){#spark .word,#spark .birth,#spark .thread,#spark .hint{transition-duration:.01ms;transition-delay:0ms}}
+</style>
+<div class='kicker'>an experiment in arrival</div>
+<div class='field' aria-hidden='true'><div class='thread'></div><div class='word rain'>rain</div><div class='word ember'>ember</div></div>
+<div class='birth' aria-hidden='true'><span>at the point of contact</span><p>a cloud learns<br>the shape of <em>fire</em>.</p></div>
+<div class='hint'>click to meet</div>
+<script>
+(()=>{const s=document.currentScript.parentElement,h=s.querySelector('.hint');function turn(){const met=s.classList.toggle('met');h.textContent=met?'click to begin again':'click to meet';s.setAttribute('aria-label',met?'Separate rain and ember':'Bring rain and ember together')}s.addEventListener('click',turn);s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn()}})})();
+</script>
+</section>
