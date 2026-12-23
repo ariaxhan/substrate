@@ -1,0 +1,30 @@
+<section data-date='2026-12-23' data-type='digest' id="therefore23" tabindex="0" aria-label="Perhaps. Tap the field or press Enter to add an observation.">
+<style>
+#therefore23{position:relative;display:block;box-sizing:border-box;width:100%;height:100svh;min-height:420px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 52% 53%,#172338 0%,#0a1221 62%,#050a13 100%);color:#e8e4da;cursor:crosshair;touch-action:manipulation;user-select:none}
+#therefore23 *{box-sizing:border-box}
+#therefore23 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#therefore23 .word{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);margin:0;font:italic clamp(72px,15vw,220px)/1 Georgia,serif;letter-spacing:-.09em;white-space:nowrap;color:#e8e4da;pointer-events:none;transition:letter-spacing 1.5s,color 1.5s;text-shadow:0 0 55px #b6e8ed25}
+#therefore23 .word.set{letter-spacing:-.06em;color:#c9f0eb}
+#therefore23 .edge{position:absolute;inset:6%;border:1px solid #a7d9d51a;pointer-events:none}
+#therefore23 .small{position:absolute;font:11px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.15em;text-transform:uppercase;color:#83a5a9}
+#therefore23 .count{top:10%;left:10%}
+#therefore23 .hint{right:10%;bottom:10%;text-align:right}
+#therefore23:focus-visible{outline:2px solid #c9f0eb;outline-offset:-5px}
+@media(max-width:600px){#therefore23 .word{font-size:19vw}#therefore23 .small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#therefore23 .word{transition:none}}
+</style>
+<canvas aria-hidden="true"></canvas><div class="edge" aria-hidden="true"></div>
+<p class="word" aria-live="polite">perhaps</p>
+<div class="small count">00 / ∞</div><div class="small hint">touch the uncertain</div>
+<script>
+(()=>{const s=document.currentScript.parentElement,c=s.querySelector('canvas'),g=c.getContext('2d'),word=s.querySelector('.word'),count=s.querySelector('.count'),hint=s.querySelector('.hint');let points=[],w=0,h=0,d=1;
+function size(){w=s.clientWidth;h=s.clientHeight;d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);draw()}
+function draw(){g.clearRect(0,0,w,h);const p=points.map(a=>({x:a.x*w,y:a.y*h}));p.forEach((a,i)=>{let near=p.slice(0,i).map((b,j)=>({b,j,dist:(a.x-b.x)**2+(a.y-b.y)**2})).sort((u,v)=>u.dist-v.dist);if(near[0]){g.beginPath();g.moveTo(a.x,a.y);g.lineTo(near[0].b.x,near[0].b.y);g.strokeStyle='#9be7df88';g.lineWidth=1;g.stroke()}if(near[1]&&i>2){g.beginPath();g.moveTo(a.x,a.y);g.lineTo(near[0].b.x,near[0].b.y);g.lineTo(near[1].b.x,near[1].b.y);g.closePath();g.fillStyle=i%3?'#8fdad00c':'#f2bc8d13';g.fill();g.strokeStyle='#d5f0e51c';g.stroke()}});
+p.forEach((a,i)=>{g.beginPath();g.arc(a.x,a.y,i===p.length-1?4:2.5,0,Math.PI*2);g.fillStyle=i===p.length-1?'#f2c49f':'#a8e4dc';g.shadowColor='#a8e4dc';g.shadowBlur=i===p.length-1?22:9;g.fill();g.shadowBlur=0});}
+function add(x,y){points.push({x:Math.max(.08,Math.min(.92,x/w)),y:Math.max(.12,Math.min(.88,y/h))});let n=points.length;count.textContent=String(n).padStart(2,'0')+' / ∞';word.textContent=n<3?'perhaps':n<7?'because':'therefore';word.classList.toggle('set',n>=7);hint.textContent=n<3?'one more':n<7?'the distances begin':'the shape remembers';s.setAttribute('aria-label',word.textContent+'. '+n+' observations. Tap or press Enter to add another.');draw()}
+s.addEventListener('pointerdown',e=>{let r=s.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top)});
+s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();let n=points.length;add(w*(.5+.32*Math.cos(n*2.4)),h*(.5+.31*Math.sin(n*2.4)))}});
+new ResizeObserver(size).observe(s);size();
+})()
+</script>
+</section>
