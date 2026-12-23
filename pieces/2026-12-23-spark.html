@@ -1,0 +1,30 @@
+<section data-date='2026-12-23' data-type='spark' id='meeting23' tabindex='0' role='button' aria-label='Bring I and you together'>
+<style>
+#meeting23{--shift:0vw;position:relative;display:block;box-sizing:border-box;height:min(88svh,760px);min-height:420px;overflow:hidden;isolation:isolate;cursor:crosshair;user-select:none;background:#f0eadb;color:#263a58;font-family:Georgia,'Times New Roman',serif}
+#meeting23 *{box-sizing:border-box}
+#meeting23:focus-visible{outline:2px solid #c24f38;outline-offset:-7px}
+#meeting23:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 38px,#263a580d 39px 40px);pointer-events:none}
+#meeting23 .rule{position:absolute;top:10%;bottom:10%;left:50%;width:1px;background:#263a5840;transition:background .5s,box-shadow .5s}
+#meeting23 .rule:before,#meeting23 .rule:after{content:'';position:absolute;left:-4px;width:9px;height:9px;border:1px solid #263a5870;border-radius:50%;background:#f0eadb}
+#meeting23 .rule:before{top:0}#meeting23 .rule:after{bottom:0}
+#meeting23 .word{position:absolute;top:49%;font-size:clamp(92px,21vw,280px);font-style:italic;line-height:1;letter-spacing:-.12em;white-space:nowrap;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .35s}
+#meeting23 .one{left:27%;color:#263a58;transform:translate(-50%,-50%) translateX(var(--shift))}
+#meeting23 .two{left:73%;color:#c24f38;transform:translate(-50%,-50%) translateX(calc(0px - var(--shift)))}
+#meeting23 .join{position:absolute;left:50%;top:48%;width:80%;text-align:center;transform:translate(-50%,-45%);opacity:0;pointer-events:none;transition:opacity .65s .25s,transform .65s .25s}
+#meeting23 .join strong{display:block;color:#6d526e;font-size:clamp(120px,27vw,350px);font-style:italic;font-weight:normal;line-height:.9;letter-spacing:-.1em}
+#meeting23 .join p{margin:34px 0 0;font-size:clamp(18px,3vw,32px);line-height:1.25;font-style:italic}
+#meeting23 .label,#meeting23 .hint{position:absolute;z-index:2;font:11px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.19em;text-transform:uppercase}
+#meeting23 .label{top:12%;left:9%}#meeting23 .hint{bottom:12%;right:9%;text-align:right;color:#8b574c}
+#meeting23.met .word{opacity:0}#meeting23.met .join{opacity:1;transform:translate(-50%,-50%)}
+#meeting23.met .rule{background:#a75e6c;box-shadow:0 0 70px 35px #a75e6c28}
+@media(max-width:550px){#meeting23{min-height:400px}#meeting23 .word{font-size:27vw}#meeting23 .join p{margin-top:24px}#meeting23 .hint{max-width:55%}}
+@media(prefers-reduced-motion:reduce){#meeting23 *{transition-duration:.01ms!important;transition-delay:0ms!important}}
+</style>
+<div class='rule' aria-hidden='true'></div>
+<div class='word one' aria-hidden='true'>I</div><div class='word two' aria-hidden='true'>you</div>
+<div class='join' aria-hidden='true'><strong>we</strong><p>the smallest word<br>with room for two.</p></div>
+<div class='label'>a grammar of contact</div><div class='hint'>move toward the seam · click to meet</div>
+<script>
+(()=>{const s=document.currentScript.parentElement,h=s.querySelector('.hint');let t=0;function meet(){t=Date.now();s.classList.add('met');s.style.setProperty('--shift',s.clientWidth*.23+'px');s.setAttribute('aria-label','Separate I and you');h.textContent='click to begin again'}function reset(){s.classList.remove('met');s.style.setProperty('--shift','0px');s.setAttribute('aria-label','Bring I and you together');h.textContent='move toward the seam · click to meet'}s.addEventListener('pointermove',e=>{if(s.classList.contains('met'))return;const r=s.getBoundingClientRect(),p=Math.max(0,1-Math.abs(e.clientX-r.left-r.width/2)/(r.width/2));s.style.setProperty('--shift',r.width*.23*p+'px');if(p>.94)meet()});s.addEventListener('pointerleave',()=>{if(!s.classList.contains('met'))s.style.setProperty('--shift','0px')});s.addEventListener('click',()=>s.classList.contains('met')?Date.now()-t>700&&reset():meet());s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.click()}})})();
+</script>
+</section>
