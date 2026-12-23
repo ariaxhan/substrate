@@ -1,0 +1,33 @@
+<section data-date='2026-12-23' data-type='pulse'>
+<style>
+#halfway{--p:50%;--turn:0deg;position:relative;isolation:isolate;box-sizing:border-box;height:100vh;min-height:420px;overflow:hidden;background:#f2eee4;color:#22243a;font-family:Georgia,'Times New Roman',serif;cursor:crosshair;user-select:none;outline:none}
+#halfway *{box-sizing:border-box}
+#halfway:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#e9a58933 0 49.9%,#273e6630 50.1% 100%);pointer-events:none}
+#halfway .top{position:absolute;top:7%;left:0;width:100%;text-align:center;font:10px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.32em;text-transform:uppercase;color:#625f68}
+#halfway .poem{position:absolute;top:22%;left:50%;width:min(80vw,720px);transform:translateX(-50%);display:flex;justify-content:space-between;align-items:baseline;gap:1em;font-size:clamp(38px,8vw,100px);line-height:1;letter-spacing:-.07em}
+#halfway .poem span:first-child{color:#a64f3b}
+#halfway .poem span:last-child{color:#304971;font-style:italic}
+#halfway .stage{position:absolute;left:50%;top:54%;width:min(78vw,690px);height:160px;transform:translateX(-50%)}
+#halfway .beam{position:absolute;top:25px;left:0;width:100%;height:3px;background:#282b3e;transform-origin:var(--p) 50%;transform:rotate(var(--turn));transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+#halfway .beam:after{content:'';position:absolute;left:0;right:0;top:-11px;height:8px;background:repeating-linear-gradient(90deg,#282b3e 0 1px,transparent 1px calc(100% / 24));opacity:.45}
+#halfway .weight{position:absolute;top:-25px;width:50px;height:50px;border-radius:50%;border:2px solid #282b3e;background:#f2eee4;display:grid;place-items:center;font:11px ui-monospace,SFMono-Regular,monospace;letter-spacing:-.08em}
+#halfway .weight:first-child{left:-25px;color:#a64f3b}
+#halfway .weight:last-child{right:-25px;color:#304971}
+#halfway .pivot{position:absolute;top:25px;left:var(--p);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:0;border-top:18px solid #282b3e;transform:translateX(-50%);transition:left .8s cubic-bezier(.2,.8,.2,1)}
+#halfway .pivot:after{content:'';position:absolute;top:20px;left:-1px;height:94px;border-left:1px solid #282b3e55}
+#halfway .thought{position:absolute;top:75%;left:0;width:100%;text-align:center;font-size:clamp(16px,2.3vw,25px);font-style:italic;color:#45445a}
+#halfway .hint{position:absolute;bottom:7%;left:0;width:100%;text-align:center;font:10px ui-monospace,SFMono-Regular,monospace;letter-spacing:.17em;text-transform:uppercase;color:#77717a}
+#halfway:focus-visible{outline:2px solid #304971;outline-offset:-5px}
+@media(prefers-reduced-motion:reduce){#halfway .beam,#halfway .pivot{transition:none}}
+</style>
+<div id="halfway" role="button" tabindex="0" aria-label="Move the fulcrum between two halves of the day">
+  <div class="top">one day / two distances</div>
+  <div class="poem"><span>half</span><span>way</span></div>
+  <div class="stage" aria-hidden="true"><div class="beam"><div class="weight">00</div><div class="weight">24</div></div><div class="pivot"></div></div>
+  <div class="thought" aria-live="polite">for one instant, even</div>
+  <div class="hint">touch to move the middle</div>
+</div>
+<script>
+(()=>{const d=document.getElementById('halfway'),s=d.querySelector('.stage'),t=d.querySelector('.thought');let p=.5;function move(x){p=Math.max(.2,Math.min(.8,x));d.style.setProperty('--p',p*100+'%');d.style.setProperty('--turn',(p-.5)*-28+'deg');t.textContent=Math.abs(p-.5)<.025?'for one instant, even':p<.5?'the hours to come lean closer':'the hours already gone lean closer'}d.addEventListener('click',e=>{const r=s.getBoundingClientRect();move((e.clientX-r.left)/r.width)});d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();move(p>.5?.35:p<.5?.5:.65)}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(p+(e.key==='ArrowRight'?.05:-.05))}})})();
+</script>
+</section>
