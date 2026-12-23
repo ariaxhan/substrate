@@ -1,0 +1,28 @@
+<section id="morning23" data-date='2026-12-23' data-type='morning' role="button" tabindex="0" aria-label="If. Touch the page to begin a possibility">
+<style>
+#morning23{--x:50%;--y:50%;--light:0;position:relative;display:block;box-sizing:border-box;height:100svh;min-height:420px;overflow:hidden;isolation:isolate;cursor:pointer;user-select:none;background:#e9e8e2;color:#253447;font-family:Georgia,'Times New Roman',serif;outline:none}
+#morning23 *{box-sizing:border-box}
+#morning23:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),#ffdda0 0%,#f7eac8 22%,transparent 62%);opacity:var(--light);transition:opacity 1.2s,background-position 1s;pointer-events:none}
+#morning23:after{content:'';position:absolute;inset:9% 7%;border:1px solid #25344722;pointer-events:none}
+#morning23 .lines{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 56px,#2534470b 57px,#2534470b 58px);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);pointer-events:none}
+#morning23 .word{position:absolute;z-index:2;left:50%;top:48%;transform:translate(-50%,-50%);font-size:clamp(160px,34vw,470px);font-weight:400;font-style:italic;letter-spacing:-.12em;line-height:1;white-space:nowrap;transition:color 1.3s,transform 1.3s}
+#morning23.awake .word{color:#b05d3e;transform:translate(-50%,-54%)}
+#morning23 .field{position:absolute;z-index:3;inset:0;pointer-events:none}
+#morning23 .field span{position:absolute;font-size:clamp(19px,3vw,43px);font-style:italic;line-height:1;white-space:nowrap;color:#6c4844;opacity:0;transform:translateY(14px) rotate(-3deg);transition:opacity .9s,transform .9s}
+#morning23 .field span.show{opacity:1;transform:translateY(0) rotate(0)}
+#morning23 .index,#morning23 .hint{position:absolute;z-index:4;font:11px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.16em;text-transform:uppercase}
+#morning23 .index{top:12%;left:10%;color:#52606a}
+#morning23 .hint{bottom:12%;right:10%;color:#765e55;text-align:right}
+#morning23:focus-visible{outline:2px solid #b05d3e;outline-offset:-6px}
+@media(max-width:600px){#morning23 .word{font-size:48vw}#morning23 .hint{right:10%;bottom:13%}}
+@media(prefers-reduced-motion:reduce){#morning23 *,#morning23:before{transition-duration:.01ms!important}}
+</style>
+<div class="lines" aria-hidden="true"></div>
+<div class="word" aria-hidden="true">if</div>
+<div class="field" aria-hidden="true"></div>
+<div class="index" aria-live="polite">00 / ∞</div>
+<div class="hint">touch the unwritten</div>
+<script>
+(()=>{const p=document.getElementById('morning23'),f=p.querySelector('.field'),i=p.querySelector('.index'),h=p.querySelector('.hint');let n=0;const words=['or','and','perhaps','still','again','elsewhere'];function open(x,y){const r=p.getBoundingClientRect();n++;p.classList.add('awake');p.style.setProperty('--x',x/r.width*100+'%');p.style.setProperty('--y',y/r.height*100+'%');p.style.setProperty('--light',Math.min(.4+n*.12,.94));const s=document.createElement('span');s.textContent=n===1?'then':words[Math.floor(Math.random()*words.length)];s.style.left=Math.max(10,Math.min(x/r.width*100,73))+'%';s.style.top=Math.max(17,Math.min(y/r.height*100,79))+'%';f.append(s);requestAnimationFrame(()=>s.classList.add('show'));if(f.children.length>14)f.firstElementChild.remove();i.textContent=String(n).padStart(2,'0')+' / ∞';h.textContent='another beginning'}p.addEventListener('click',e=>{const r=p.getBoundingClientRect();open(e.clientX-r.left,e.clientY-r.top)});p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(p.clientWidth*(.28+Math.random()*.44),p.clientHeight*(.25+Math.random()*.5))}})})();
+</script>
+</section>
