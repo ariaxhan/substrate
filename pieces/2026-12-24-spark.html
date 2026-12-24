@@ -1,0 +1,28 @@
+<section data-date='2026-12-24' data-type='spark' id='confluence24' tabindex='0' aria-label='Move toward the center or click to bring two words together'>
+<style>
+#confluence24{--p:0;position:relative;display:block;box-sizing:border-box;min-height:520px;height:min(88svh,760px);overflow:hidden;isolation:isolate;background:#101e28;color:#f2e9d8;font-family:Georgia,serif;cursor:crosshair;user-select:none}
+#confluence24:focus-visible{outline:2px solid #f1b47e;outline-offset:-8px}
+#confluence24 .top,#confluence24 .foot{position:absolute;left:7%;right:7%;font:11px/1.5 monospace;letter-spacing:.18em;text-transform:uppercase;color:#b0c0bb}
+#confluence24 .top{top:8%;display:flex;justify-content:space-between}
+#confluence24 .foot{bottom:8%;text-align:center}
+#confluence24 .field{position:absolute;inset:18% 7% 18%;display:grid;place-items:center}
+#confluence24 .rail{position:absolute;left:4%;right:4%;top:50%;height:1px;background:#8ab9b0}
+#confluence24 .pair{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 3%;font-size:clamp(39px,8vw,112px);font-style:italic;line-height:1;letter-spacing:-.05em}
+#confluence24 .pair span{position:relative;z-index:1;display:block;max-width:48%;white-space:nowrap;transition:transform .35s,opacity .4s}
+#confluence24 .left{color:#87c8c2;transform:translateX(calc(var(--p) * 36%))}
+#confluence24 .right{color:#ef9d78;transform:translateX(calc(var(--p) * -36%))}
+#confluence24 .result{position:absolute;left:5%;right:5%;top:50%;transform:translateY(-40%) scale(.85);opacity:0;text-align:center;pointer-events:none;transition:opacity .6s,transform .6s}
+#confluence24 .result strong{display:block;font-size:clamp(54px,12vw,160px);font-weight:normal;font-style:italic;line-height:1;text-shadow:0 0 34px #f1b47e66}
+#confluence24 .result small{display:block;margin-top:24px;font-size:clamp(13px,2.4vw,23px);color:#c9d3c9}
+#confluence24.met .pair span{opacity:0}#confluence24.met .result{opacity:1;transform:translateY(-50%) scale(1)}
+#confluence24.met .rail{background:#f1b47e;box-shadow:0 0 45px #ef9d78}
+@media(max-width:600px){#confluence24{min-height:440px}#confluence24 .pair{font-size:9vw}}
+@media(prefers-reduced-motion:reduce){#confluence24 *{transition:none!important}}
+</style>
+<div class='top'><span>contact study</span><span class='count'>01 / 04</span></div>
+<div class='field'><div class='rail' aria-hidden='true'></div><div class='pair' aria-hidden='true'><span class='left'>salt</span><span class='right'>water</span></div><div class='result' aria-live='polite'><strong>sea</strong><small>neither one remembers its edge.</small></div></div>
+<div class='foot'>move to the seam · click to collide</div>
+<script>
+(()=>{const s=document.currentScript.closest('section'),a=s.querySelector('.left'),b=s.querySelector('.right'),c=s.querySelector('.count'),r=s.querySelector('.result'),f=s.querySelector('.foot');const pairs=[['salt','water','sea','neither one remembers its edge.'],['ink','rain','letter','a message learned to run.'],['stone','light','window','the wall practices opening.'],['you','I','we','a word with room inside.']];let i=0,met=false;function collide(){if(met)return;met=true;s.style.setProperty('--p',1);s.classList.add('met');f.textContent='click for another meeting'}function next(){i=(i+1)%pairs.length;const p=pairs[i];a.textContent=p[0];b.textContent=p[1];r.querySelector('strong').textContent=p[2];r.querySelector('small').textContent=p[3];c.textContent=String(i+1).padStart(2,'0')+' / 04';met=false;s.classList.remove('met');s.style.setProperty('--p',0);f.textContent='move to the seam · click to collide'}s.addEventListener('pointermove',e=>{if(met)return;const q=s.getBoundingClientRect(),p=Math.max(0,1-Math.abs(e.clientX-q.left-q.width/2)/(q.width*.5));s.style.setProperty('--p',p);if(p>.94)collide()});s.addEventListener('pointerleave',()=>{if(!met)s.style.setProperty('--p',0)});s.addEventListener('click',()=>met?next():collide());s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.click()}})})();
+</script>
+</section>
