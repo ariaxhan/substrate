@@ -1,0 +1,22 @@
+<section data-date='2026-12-24' data-type='morning'>
+<style>
+section[data-date='2026-12-24']{--d:0;position:relative;display:grid;place-items:center;min-height:100svh;overflow:hidden;background:linear-gradient(to bottom,#15213b 0%,#333f59 52%,#986d70 83%,#e6af8b 100%);color:#fff5e9;font-family:Georgia,serif;isolation:isolate;transition:background 1.2s}
+section[data-date='2026-12-24']::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,#f6e9d3 0%,#f5d5b5 57%,#f3a974 84%,#fbe0ab 100%);opacity:calc(var(--d) * .82);transition:opacity 1.4s;z-index:-2}
+section[data-date='2026-12-24']::after{content:'';position:absolute;left:-10%;right:-10%;top:72%;height:1px;background:#ffe7bc;box-shadow:0 0 20px 3px #ffd296,0 0 90px 15px #ffc88a;opacity:calc(.35 + var(--d) * .65);z-index:-1}
+.m-sun{position:absolute;top:72%;left:50%;width:min(36vw,270px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff8d7 0 30%,#ffd999 65%,transparent 72%);filter:blur(2px);transform:translate(-50%,calc(-10% - var(--d) * 53%));opacity:calc(.08 + var(--d) * .78);transition:transform 1.4s,opacity 1.4s;z-index:-1}
+.m-poem{width:min(82vw,650px);margin-top:-8vh;text-align:center}
+.m-row{display:flex;justify-content:center;gap:clamp(7px,2.4vw,22px);margin:0 0 1.1em;font:clamp(13px,2.6vw,22px)/1.5 Georgia,serif;letter-spacing:.025em}
+.m-row span{min-width:2.7em;transition:color 1s,opacity 1s,transform 1s;opacity:.55}
+.m-row span.woke{color:#fff8dd;opacity:1;transform:translateY(-.12em)}
+.m-poem button{display:block;margin:1.4em auto 0;border:0;border-bottom:1px solid currentColor;padding:.1em .3em .18em;background:none;color:inherit;font:italic clamp(36px,8vw,88px)/1 Georgia,serif;cursor:pointer;transition:color .7s,transform .7s}
+.m-poem button:hover,.m-poem button:focus-visible{transform:translateY(-5px);color:#ffe3a6;outline:none}
+.m-note{position:absolute;bottom:7%;left:0;right:0;text-align:center;font:11px/1.4 ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+@media(prefers-reduced-motion:reduce){.m-sun,.m-row span,.m-poem button,section[data-date='2026-12-24']::before{transition:none}}
+</style>
+<div class='m-sun' aria-hidden='true'></div>
+<div class='m-poem'><div class='m-row' aria-hidden='true'></div><button type='button' aria-label='Begin the day'>if</button></div>
+<div class='m-note'>a day is waiting to be written</div>
+<script>
+(()=>{const s=document.currentScript.closest('section'),row=s.querySelector('.m-row'),button=s.querySelector('button'),note=s.querySelector('.m-note');let n=0;for(let i=0;i<13;i++){const word=document.createElement('span');word.textContent='if';row.append(word)}const words=[...row.children];button.addEventListener('click',()=>{if(n<words.length){const i=Math.floor(words.length/2),j=n%2?i+Math.ceil(n/2):i-Math.ceil(n/2);words[j].textContent='when';words[j].classList.add('woke');n++;s.style.setProperty('--d',n/words.length);button.textContent=n===words.length?'now':'if';note.textContent=n===words.length?'the rest is unwritten':'a day is waiting to be written'}else{n=0;words.forEach(w=>{w.textContent='if';w.classList.remove('woke')});s.style.setProperty('--d',0);button.textContent='if';note.textContent='a day is waiting to be written'}})})();
+</script>
+</section>
