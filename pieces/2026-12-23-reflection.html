@@ -1,0 +1,35 @@
+<section data-date='2026-12-23' data-type='reflection' id='unhour' tabindex='0' aria-label='Touch or press Enter to turn an hour into a star.'>
+<style>
+#unhour{position:relative;box-sizing:border-box;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;cursor:crosshair;color:#f1e8d8;background:radial-gradient(ellipse at 48% 107%,#675363 0%,#292b46 38%,#0b142a 79%,#08101f 100%);font-family:Georgia,serif}
+#unhour *{box-sizing:border-box}
+#unhour .sky{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 23%,#d6b7a018 0 1px,transparent 2px),radial-gradient(circle at 81% 42%,#dce9f11a 0 1px,transparent 2px),radial-gradient(circle at 68% 15%,#dce9f11c 0 1px,transparent 2px)}
+#unhour .clock{position:absolute;left:50%;top:47%;width:min(76vw,62vh,430px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #e7d6c128;border-radius:50%;box-shadow:0 0 0 1px #0b142a66,inset 0 0 90px #e9ccac09;pointer-events:none}
+#unhour .clock:after{content:'';position:absolute;inset:7%;border:1px solid #e7d6c113;border-radius:50%}
+#unhour .hour{position:absolute;left:50%;top:50%;font:12px/1 'Courier New',monospace;letter-spacing:.08em;color:#d1c4bf;transform:translate(-50%,-50%);transition:opacity 1.6s,filter 1.6s}
+#unhour .hour.gone{opacity:0;filter:blur(6px)}
+#unhour .verse{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:clamp(24px,4.2vw,48px);font-style:italic;line-height:1.2;letter-spacing:-.025em;pointer-events:none;text-shadow:0 2px 22px #090f24}
+#unhour .verse span{display:block;transition:opacity 2s,transform 2s}
+#unhour .verse .after{position:absolute;left:0;right:0;top:50%;transform:translateY(-38%);opacity:0}
+#unhour.done .verse .before{opacity:0;transform:translateY(-12px)}
+#unhour.done .verse .after{opacity:1;transform:translateY(-50%)}
+#unhour .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff8e9;box-shadow:0 0 9px 2px #e8d1a6b0,0 0 26px 6px #c3c6ec55;pointer-events:none;animation:arrive 2s ease-out both}
+#unhour .star:nth-of-type(3n){width:2px;height:2px;background:#dceaff;box-shadow:0 0 10px 2px #b4c9f0aa}
+#unhour .note{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);white-space:nowrap;color:#dbc9bdaf;font:10px 'Courier New',monospace;letter-spacing:.25em;text-transform:uppercase;pointer-events:none}
+@keyframes arrive{0%{opacity:0;scale:0}30%{opacity:1;scale:2}100%{opacity:.85;scale:1}}
+@media(max-width:500px){#unhour .clock{width:min(80vw,55vh)}#unhour .verse{font-size:clamp(22px,7vw,34px)}#unhour .note{bottom:9%;font-size:9px}}
+@media(prefers-reduced-motion:reduce){#unhour .star{animation:none}#unhour .hour,#unhour .verse span{transition:none}}
+</style>
+<div class='sky' aria-hidden='true'></div><div class='clock' aria-hidden='true'></div>
+<div class='verse'><span class='before'>the hours loosen<br>their hold</span><span class='after'>and nothing<br>needs a name</span></div>
+<div class='note'>touch the sky · let an hour go</div>
+<script>
+(()=>{
+const s=document.getElementById('unhour'),clock=s.querySelector('.clock'),hours=[];
+for(let i=1;i<=12;i++){const h=document.createElement('span'),a=i*Math.PI/6-Math.PI/2;h.className='hour';h.textContent=i;h.style.left=(50+42*Math.cos(a))+'%';h.style.top=(50+42*Math.sin(a))+'%';clock.append(h);hours.push(h)}
+let n=0;
+function touch(x,y){const r=s.getBoundingClientRect(),star=document.createElement('i');star.className='star';star.style.left=Math.max(2,Math.min(98,(x-r.left)/r.width*100))+'%';star.style.top=Math.max(2,Math.min(98,(y-r.top)/r.height*100))+'%';s.append(star);if(n<12){hours[11-n++].classList.add('gone');if(n===12)s.classList.add('done')}const stars=s.querySelectorAll('.star');if(stars.length>60)stars[0].remove()}
+s.addEventListener('click',e=>touch(e.clientX,e.clientY));
+s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const r=s.getBoundingClientRect(),a=Math.random()*Math.PI*2;touch(r.left+r.width*(.5+.38*Math.cos(a)),r.top+r.height*(.47+.38*Math.sin(a)))}});
+})();
+</script>
+</section>
