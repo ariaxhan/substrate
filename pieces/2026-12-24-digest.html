@@ -1,0 +1,20 @@
+<section data-date='2026-12-24' data-type='digest' id='crystal24' tabindex='0' aria-label='A field of marks. Click or press Enter to add one and discover connections.'>
+<style>
+#crystal24{position:relative;display:block;box-sizing:border-box;height:min(86svh,740px);min-height:460px;overflow:hidden;isolation:isolate;background:#f2eee5;color:#192c46;cursor:crosshair;user-select:none;font-family:Georgia,serif}
+#crystal24 *{box-sizing:border-box}#crystal24:focus-visible{outline:2px solid #c35d3e;outline-offset:-5px}
+#crystal24 canvas{position:absolute;inset:0;width:100%;height:100%}
+#crystal24 .head{position:absolute;z-index:1;top:7%;left:7%;right:7%;display:flex;justify-content:space-between;font:10px/1.3 ui-monospace,SFMono-Regular,monospace;letter-spacing:.19em;text-transform:uppercase;color:#576a78;pointer-events:none}
+#crystal24 .poem{position:absolute;z-index:1;left:7%;bottom:10%;pointer-events:none}
+#crystal24 .poem p{margin:0;font-size:clamp(35px,6.5vw,83px);line-height:1.02;letter-spacing:-.055em;font-weight:normal}
+#crystal24 .poem em{color:#bc5838;font-weight:normal}
+#crystal24 .poem small{display:block;margin-top:20px;font:10px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.15em;text-transform:uppercase;color:#576a78}
+#crystal24 .count{font-variant-numeric:tabular-nums}
+@media(max-width:600px){#crystal24{min-height:520px}#crystal24 .poem{bottom:8%}}
+</style>
+<canvas aria-hidden='true'></canvas>
+<div class='head'><span>an index of almost nothing</span><span class='count'>05 marks</span></div>
+<div class='poem'><p>one thing<br><em>knows</em> another.</p><small>touch the empty field</small></div>
+<script>
+(()=>{const s=document.currentScript.closest('section'),c=s.querySelector('canvas'),x=c.getContext('2d'),count=s.querySelector('.count'),line=s.querySelector('.poem p'),hint=s.querySelector('.poem small');let w,h,d=1,n=0;const points=[[.27,.25],[.41,.34],[.64,.23],[.73,.43],[.53,.49]].map(([u,v])=>({u,v}));function draw(){const r=s.getBoundingClientRect();w=r.width;h=r.height;d=Math.min(devicePixelRatio||1,2);c.width=Math.round(w*d);c.height=Math.round(h*d);x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);const p=points.map(a=>({x:a.u*w,y:a.v*h})),edges=[],links=p.map(()=>[]);for(let i=0;i<p.length;i++)for(let j=0;j<i;j++){const a=p[i],b=p[j];if(Math.hypot(a.x-b.x,a.y-b.y)<Math.min(w,h)*.27){edges.push([i,j]);links[i][j]=links[j][i]=1}}for(let i=0;i<p.length;i++)for(let j=0;j<i;j++)for(let k=0;k<j;k++)if(links[i][j]&&links[j][k]&&links[i][k]){x.beginPath();x.moveTo(p[i].x,p[i].y);x.lineTo(p[j].x,p[j].y);x.lineTo(p[k].x,p[k].y);x.closePath();x.fillStyle='rgba(188,88,56,.035)';x.fill()}edges.forEach(([i,j])=>{x.beginPath();x.moveTo(p[i].x,p[i].y);x.lineTo(p[j].x,p[j].y);x.strokeStyle='rgba(25,44,70,.34)';x.lineWidth=1;x.stroke()});p.forEach((a,i)=>{x.beginPath();x.arc(a.x,a.y,i<5?3:4,0,7);x.fillStyle=i<5?'#192c46':'#bc5838';x.fill();if(i>=5){x.font='10px ui-monospace,monospace';x.fillStyle='#8b766a';x.fillText(String(i+1).padStart(2,'0'),a.x+9,a.y-8)}})}function add(u,v){points.push({u:Math.max(.04,Math.min(.96,u)),v:Math.max(.1,Math.min(.78,v))});if(points.length>64)points.splice(5,1);n++;count.textContent=String(points.length).padStart(2,'0')+' marks';const verses=['one thing<br><em>knows</em> another.','the distance<br><em>learns</em> a name.','a pattern<br><em>holds</em> its breath.','what gathered<br><em>becomes</em> a place.'];line.innerHTML=verses[Math.min(3,Math.floor(n/4))];hint.textContent=n<4?'touch the empty field':n<12?'the lines were already waiting':'keep making room';draw()}s.addEventListener('click',e=>{const r=s.getBoundingClientRect();add((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)});s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();add(.16+Math.random()*.68,.13+Math.random()*.55)}});new ResizeObserver(draw).observe(s);draw()})();
+</script>
+</section>
