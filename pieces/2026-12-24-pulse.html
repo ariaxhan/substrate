@@ -1,0 +1,32 @@
+<section data-date='2026-12-24' data-type='pulse'>
+<style>
+#p24{position:relative;isolation:isolate;height:100vh;min-height:420px;overflow:hidden;background:#171b29;color:#f3e5cd;font-family:Georgia,'Times New Roman',serif;display:grid;place-items:center}
+#p24 *{box-sizing:border-box}
+#p24:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#d48b6640,transparent 34%),linear-gradient(90deg,#443a4e 0%,#252b41 49.8%,#755042 50.2%,#372c3c 100%)}
+#p24 .field{position:relative;width:min(88vw,820px);height:min(70vh,560px);min-height:320px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(12,1fr)}
+#p24 .field:before{content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;background:#efd9b486;z-index:1}
+#p24 .hour{font:clamp(11px,1.5vw,17px)/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em;align-self:center;opacity:.36;transition:color .35s,opacity .35s,transform .5s;white-space:nowrap}
+#p24 .hour:nth-child(odd){text-align:right;padding-right:clamp(34px,7vw,86px)}
+#p24 .hour:nth-child(even){text-align:left;padding-left:clamp(34px,7vw,86px)}
+#p24 .hour.lit{color:#fff1c7;opacity:1;transform:scale(1.2)}
+#p24 .center{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(108px,18vw,166px);height:clamp(108px,18vw,166px);border:1px solid #f7dba7;border-radius:50%;background:#241f2c;color:#f8e6c8;font:italic clamp(29px,5vw,50px) Georgia,serif;cursor:pointer;box-shadow:0 0 0 9px #241f2c,0 0 0 10px #d6a97b66;transition:background .5s,box-shadow .5s}
+#p24 .center:hover,#p24 .center:focus-visible{background:#603f45;outline:none;box-shadow:0 0 0 9px #241f2c,0 0 0 10px #f4d2a0}
+#p24 .center:after{content:'12 : 00';position:absolute;top:105%;left:50%;transform:translateX(-50%);font:10px ui-monospace,monospace;letter-spacing:.23em;white-space:nowrap;color:#e2c5aa}
+#p24 .ring{position:absolute;z-index:1;left:50%;top:50%;width:1px;height:1px;border:1px solid #ffd7aa;border-radius:50%;pointer-events:none;opacity:0}
+#p24 .ring.go{animation:p24wave 1.8s ease-out forwards}
+@keyframes p24wave{0%{opacity:.7;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(690)}}
+#p24 .verse{position:absolute;z-index:2;left:0;right:0;bottom:4%;text-align:center;font:italic clamp(16px,2.4vw,23px) Georgia,serif;letter-spacing:.02em;color:#f0dcc3}
+#p24 .prompt{position:absolute;top:4%;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;letter-spacing:.32em;text-transform:uppercase;color:#d5bca7}
+@media(prefers-reduced-motion:reduce){#p24 .ring.go{animation:none}#p24 .hour{transition:none}}
+</style>
+<div id="p24">
+  <div class="prompt">touch the hour that holds the day</div>
+  <div class="field" aria-hidden="true"></div>
+  <button class="center" type="button" aria-label="Ripple the present through the day">now</button>
+  <div class="ring"></div><div class="ring"></div>
+  <div class="verse" aria-live="polite">halfway is the smallest place</div>
+</div>
+<script>
+(()=>{const p=document.getElementById('p24'),f=p.querySelector('.field'),b=p.querySelector('button'),v=p.querySelector('.verse'),rings=[...p.querySelectorAll('.ring')];let busy=false,n=0;for(let i=0;i<12;i++){for(let side=0;side<2;side++){const s=document.createElement('span');s.className='hour';s.textContent=side?'will':'was';s.dataset.word=s.textContent;f.append(s)}}const h=[...f.children];function pulse(){if(busy)return;busy=true;v.textContent='and everywhere, for a moment, is';const ring=rings[n++%2];ring.classList.remove('go');void ring.offsetWidth;ring.classList.add('go');for(let d=0;d<6;d++)setTimeout(()=>{for(const row of [5-d,6+d])for(const s of h.slice(row*2,row*2+2)){s.textContent='is';s.classList.add('lit');setTimeout(()=>{s.textContent=s.dataset.word;s.classList.remove('lit')},850)}},d*125);setTimeout(()=>{v.textContent='halfway is the smallest place';busy=false},1900)}b.addEventListener('pointerenter',pulse);b.addEventListener('click',pulse)})();
+</script>
+</section>
