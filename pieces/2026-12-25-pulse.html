@@ -1,0 +1,29 @@
+<section data-date='2026-12-25' data-type='pulse' aria-label="Halfway, an interactive poem">
+<style>
+section[data-type='pulse']{--x:50%;--tilt:0deg;position:relative;display:block;min-height:100vh;min-height:100svh;overflow:hidden;background:linear-gradient(90deg,#f2e5cf 0 50%,#192638 50%);color:#192638;font-family:Georgia,serif;isolation:isolate;cursor:pointer;touch-action:manipulation}
+section[data-type='pulse'] *{box-sizing:border-box}
+section[data-type='pulse'] .field{position:absolute;inset:0;background:linear-gradient(90deg,#f2e5cf 0 var(--x),#192638 var(--x));transition:background 1s}
+section[data-type='pulse'] .grain{position:absolute;inset:0;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 5px,#a78562 5px 6px);pointer-events:none}
+section[data-type='pulse'] .word{position:absolute;top:23%;font-size:clamp(2.6rem,9vw,8rem);font-weight:normal;font-style:italic;letter-spacing:-.07em;line-height:1;transition:transform 1s,opacity 1s}
+section[data-type='pulse'] .left{left:8%;transform:translateY(var(--lift,0px))}
+section[data-type='pulse'] .right{right:8%;color:#f2e5cf;transform:translateY(var(--drop,0px))}
+section[data-type='pulse'] .beam{position:absolute;left:var(--x);top:54%;width:min(72vw,720px);height:1px;background:linear-gradient(90deg,#192638 0 50%,#f2e5cf 50%);transform:translate(-50%,-50%) rotate(var(--tilt));transition:left 1.2s cubic-bezier(.2,.8,.2,1),transform 1.2s cubic-bezier(.2,.8,.2,1)}
+section[data-type='pulse'] .beam:before,section[data-type='pulse'] .beam:after{content:'';position:absolute;top:-11px;width:21px;height:21px;border-radius:50%;border:1px solid currentColor}
+section[data-type='pulse'] .beam:before{left:-11px;color:#192638}
+section[data-type='pulse'] .beam:after{right:-11px;color:#f2e5cf}
+section[data-type='pulse'] .pivot{position:absolute;left:var(--x);top:54%;width:58px;height:58px;border:1px solid #b3885e;border-radius:50%;background:#cf9d69;color:#192638;transform:translate(-50%,-50%);transition:left 1.2s cubic-bezier(.2,.8,.2,1),transform .4s;cursor:pointer;font:italic 27px Georgia,serif;z-index:2}
+section[data-type='pulse'] .pivot:hover,section[data-type='pulse'] .pivot:focus-visible{transform:translate(-50%,-50%) scale(1.2);outline:2px solid #cf9d69;outline-offset:5px}
+section[data-type='pulse'] .floor{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);color:#b6885f;font:11px/1.5 ui-monospace,monospace;letter-spacing:.4em;text-align:center;white-space:nowrap}
+section[data-type='pulse'] .floor:before{content:'12 : 00';display:block;margin-bottom:9px;letter-spacing:.6em}
+@media(max-width:600px){section[data-type='pulse'] .word{top:28%;font-size:clamp(2.4rem,13vw,5rem)}section[data-type='pulse'] .left{left:5%}section[data-type='pulse'] .right{right:5%}section[data-type='pulse'] .floor{bottom:17%}}
+@media(prefers-reduced-motion:reduce){section[data-type='pulse'] .field,section[data-type='pulse'] .word,section[data-type='pulse'] .beam,section[data-type='pulse'] .pivot{transition:none}}
+</style>
+<div class="field" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<span class="word left">almost</span><span class="word right">almost</span>
+<div class="beam" aria-hidden="true"></div>
+<button class="pivot" type="button" aria-label="Shift the balance">·</button>
+<div class="floor">the hour holds its breath</div>
+<script>
+(()=>{const s=document.currentScript.closest('section'),b=s.querySelector('button');let side=0;s.addEventListener('click',()=>{side=side===0?1:-side;s.style.setProperty('--x',side>0?'56%':'44%');s.style.setProperty('--tilt',side>0?'7deg':'-7deg');s.style.setProperty('--lift',side>0?'-17px':'17px');s.style.setProperty('--drop',side>0?'17px':'-17px');b.textContent=side>0?'›':'‹'});})();
+</script>
+</section>
