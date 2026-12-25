@@ -1,0 +1,22 @@
+<section data-date='2026-12-24' data-type='reflection' id='night-reflection' tabindex='0' aria-label='Night sky. Tap or press Enter to place a star.'>
+<style>
+#night-reflection{position:relative;display:grid;place-items:center;min-height:100svh;overflow:hidden;isolation:isolate;cursor:crosshair;touch-action:manipulation;background:radial-gradient(ellipse at 50% 115%,#3a3445 0%,#171d33 36%,#080e20 78%);color:#eee7dc;font-family:Georgia,'Times New Roman',serif}
+#night-reflection *{box-sizing:border-box}
+#night-reflection::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#d2a17c0d);pointer-events:none}
+#night-reflection .verse{position:relative;z-index:2;text-align:center;pointer-events:none;padding:2rem;max-width:90vw}
+#night-reflection .verse p{margin:0;font-size:clamp(2.2rem,7vw,6rem);font-weight:400;line-height:1.12;letter-spacing:-.055em;text-wrap:balance}
+#night-reflection .verse i{font-weight:400;color:#e6bfaa}
+#night-reflection .after{display:block;margin-top:1.8em;font-size:clamp(1rem,2vw,1.4rem);font-style:italic;letter-spacing:.01em;opacity:0;transform:translateY(.5em);transition:opacity 2.5s,transform 2.5s}
+#night-reflection[data-awake] .after{opacity:.8;transform:none}
+#night-reflection .hint{position:absolute;z-index:2;bottom:4vh;left:0;width:100%;margin:0;text-align:center;font:10px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:#a8a5b6;pointer-events:none;transition:opacity 2s}
+#night-reflection[data-awake] .hint{opacity:0}
+#night-reflection .star{position:absolute;z-index:1;width:var(--size);height:var(--size);border-radius:50%;background:#fff7e5;box-shadow:0 0 7px 2px #f7d9b780,0 0 24px 5px #d7c5eb35;transform:translate(-50%,-50%) scale(0);animation:night-appear 2.2s ease-out forwards;pointer-events:none}
+@keyframes night-appear{50%{transform:translate(-50%,-50%) scale(1.5)}100%{transform:translate(-50%,-50%) scale(1);opacity:var(--glow)}}
+@media(prefers-reduced-motion:reduce){#night-reflection .star{animation-duration:.01ms}#night-reflection .after,#night-reflection .hint{transition:none}}
+</style>
+<div class='verse'><p>the day<br>sets down its <i>weight.</i></p><span class='after'>even the dark can hold it.</span></div>
+<p class='hint'>touch the quiet</p>
+<script>
+(()=>{const sky=document.currentScript.closest('section');let count=0;function light(x,y){const s=document.createElement('span');s.className='star';s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--size',(2+Math.random()*2.5)+'px');s.style.setProperty('--glow',(.55+Math.random()*.45).toFixed(2));sky.append(s);if(++count===1)sky.setAttribute('data-awake','');}sky.addEventListener('click',e=>{const r=sky.getBoundingClientRect();light(e.clientX-r.left,e.clientY-r.top)});sky.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();light(sky.clientWidth*(.2+Math.random()*.6),sky.clientHeight*(.15+Math.random()*.65))}})})();
+</script>
+</section>
