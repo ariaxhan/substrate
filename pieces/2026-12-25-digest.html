@@ -1,0 +1,27 @@
+<section data-date='2026-12-25' data-type='digest'>
+<style>
+section[data-date='2026-12-25'][data-type='digest']{position:relative;display:block;min-height:570px;height:85svh;overflow:hidden;background:radial-gradient(ellipse at 52% 45%,#1d3445 0%,#101d2b 55%,#080f1b 100%);color:#f4e7c9;font-family:Georgia,'Times New Roman',serif;cursor:crosshair;touch-action:manipulation;isolation:isolate}
+section[data-date='2026-12-25'][data-type='digest'] *{box-sizing:border-box}
+section[data-date='2026-12-25'][data-type='digest'] canvas{position:absolute;inset:0;width:100%;height:100%}
+section[data-date='2026-12-25'][data-type='digest'] .head{position:absolute;top:8%;left:8%;pointer-events:none}
+section[data-date='2026-12-25'][data-type='digest'] h2{margin:0;font-size:clamp(27px,5vw,58px);font-weight:400;font-style:italic;letter-spacing:-.05em;line-height:1}
+section[data-date='2026-12-25'][data-type='digest'] .sub{margin:12px 0 0;color:#8fa6ab;font:10px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.24em;text-transform:uppercase}
+section[data-date='2026-12-25'][data-type='digest'] .foot{position:absolute;bottom:8%;left:8%;right:8%;display:flex;justify-content:space-between;gap:20px;align-items:end;pointer-events:none}
+section[data-date='2026-12-25'][data-type='digest'] .verse{margin:0;font-size:clamp(18px,2.6vw,31px);font-style:italic;line-height:1.25;transition:opacity .5s}
+section[data-date='2026-12-25'][data-type='digest'] .count{color:#8fa6ab;font:10px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.15em;text-align:right;white-space:nowrap}
+@media(max-width:600px){section[data-date='2026-12-25'][data-type='digest'] .head{top:7%}section[data-date='2026-12-25'][data-type='digest'] .foot{bottom:6%}}
+</style>
+<canvas aria-hidden='true'></canvas>
+<div class='head'><h2>the shape of knowing</h2><p class='sub'>touch the dark / leave a fact</p></div>
+<div class='foot'><p class='verse' aria-live='polite'>one point is only a point.</p><div class='count'>00 / ∞</div></div>
+<script>
+(()=>{const s=document.querySelector("section[data-date='2026-12-25'][data-type='digest']"),c=s.querySelector('canvas'),g=c.getContext('2d'),v=s.querySelector('.verse'),q=s.querySelector('.count'),dots=[];let w,h,d=1;
+function size(){const r=s.getBoundingClientRect();w=r.width;h=r.height;d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);draw()}
+function draw(){if(!w)return;g.clearRect(0,0,w,h);let links=0,faces=0;const p=dots.map(a=>({x:a[0]*w,y:a[1]*h})),near=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)<Math.min(w,h)*.29;
+for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++)if(near(p[i],p[j])){links++;g.beginPath();g.moveTo(p[i].x,p[i].y);g.lineTo(p[j].x,p[j].y);g.strokeStyle='rgba(138,205,202,.35)';g.lineWidth=1;g.stroke()}
+for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++)for(let k=j+1;k<p.length;k++)if(near(p[i],p[j])&&near(p[j],p[k])&&near(p[i],p[k])){faces++;g.beginPath();g.moveTo(p[i].x,p[i].y);g.lineTo(p[j].x,p[j].y);g.lineTo(p[k].x,p[k].y);g.closePath();g.fillStyle='rgba(118,203,191,.045)';g.fill();if(faces<16){g.fillStyle='rgba(244,231,201,.72)';g.font='italic 15px Georgia';g.textAlign='center';g.fillText(['perhaps','because','therefore','between','becomes'][faces%5],(p[i].x+p[j].x+p[k].x)/3,(p[i].y+p[j].y+p[k].y)/3)}}
+p.forEach((a,i)=>{g.beginPath();g.arc(a.x,a.y,10,0,7);g.fillStyle='rgba(239,185,107,.08)';g.fill();g.beginPath();g.arc(a.x,a.y,2.5,0,7);g.fillStyle='#efb96b';g.fill();g.fillStyle='rgba(239,185,107,.65)';g.font='10px ui-monospace,monospace';g.textAlign='left';g.fillText(String(i+1).padStart(2,'0'),a.x+9,a.y-9)});
+v.textContent=faces?'what gathers begins to mean.':links?'between two facts, a line.':dots.length?'one point is only a point.':'one point is only a point.';q.textContent=String(dots.length).padStart(2,'0')+' / ∞'}
+s.addEventListener('pointerdown',e=>{if(dots.length>=80)return;const r=s.getBoundingClientRect();dots.push([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]);draw()});new ResizeObserver(size).observe(s);size()})();
+</script>
+</section>
