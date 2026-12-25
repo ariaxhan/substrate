@@ -1,0 +1,30 @@
+<section data-date='2026-12-25' data-type='spark' id='confluence' tabindex='0' aria-label='Move the echo toward the question to make a voice'>
+<style>
+#confluence{position:relative;display:block;height:min(82vh,720px);min-height:420px;overflow:hidden;isolation:isolate;cursor:crosshair;background:#f2eddf;color:#241e37;font-family:Georgia,serif;touch-action:none}
+#confluence *{box-sizing:border-box}
+#confluence:focus-visible{outline:2px solid #533c8d;outline-offset:-6px}
+#confluence:before{content:'';position:absolute;inset:22px;border:1px solid #241e3730;pointer-events:none}
+#confluence .label{position:absolute;top:36px;left:38px;font:10px/1.5 ui-monospace,monospace;letter-spacing:.23em;text-transform:uppercase}
+#confluence .hint{position:absolute;bottom:35px;left:38px;right:38px;font:11px/1.5 ui-monospace,monospace;letter-spacing:.08em;opacity:.65}
+#confluence .field{position:absolute;inset:0;pointer-events:none}
+#confluence .word{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(25px,5vw,66px);font-style:italic;letter-spacing:-.06em;transition:opacity .25s}
+#confluence .question{left:31%;top:50%;color:#533c8d}
+#confluence .echo{left:var(--x,76%);top:var(--y,50%);color:#c05b35}
+#confluence .thread{position:absolute;left:31%;top:50%;width:var(--length,0px);height:1px;background:#a17168;transform-origin:left center;transform:rotate(var(--angle,0deg));opacity:var(--strength,0);transition:opacity .2s}
+#confluence .thread:after{content:'';position:absolute;right:0;top:-3px;width:7px;height:7px;border-radius:50%;background:#c05b35}
+#confluence .answer{position:absolute;left:50%;top:50%;width:85%;transform:translate(-50%,-45%);text-align:center;opacity:0;transition:opacity .45s,transform .45s;pointer-events:none}
+#confluence .answer small{display:block;font:10px ui-monospace,monospace;letter-spacing:.3em;text-transform:uppercase;color:#805b71}
+#confluence .answer strong{display:block;margin:.18em 0;font:italic clamp(60px,13vw,160px)/1 Georgia,serif;letter-spacing:-.08em;color:#422f7c}
+#confluence .answer span{font-size:clamp(16px,2.5vw,28px);font-style:italic;color:#aa553c}
+#confluence.met .word,#confluence.met .thread{opacity:0}
+#confluence.met .answer{opacity:1;transform:translate(-50%,-50%)}
+@media(max-width:520px){#confluence .question{left:26%}#confluence .thread{left:26%}#confluence .label{left:28px}#confluence .hint{left:28px;bottom:26px}}
+@media(prefers-reduced-motion:reduce){#confluence .word,#confluence .thread,#confluence .answer{transition:none}}
+</style>
+<div class='label'>a small experiment in acoustics</div>
+<div class='field' aria-hidden='true'><div class='thread'></div><div class='word question'>question</div><div class='word echo'>echo</div><div class='answer'><small>at the point of return</small><strong>voice</strong><span>the distance learned to speak</span></div></div>
+<div class='hint'>move the echo toward the question · tap to place it</div>
+<script>
+(()=>{const s=document.currentScript.parentElement,h=s.querySelector('.hint');let met=false;function place(x,y){const r=s.getBoundingClientRect(),a=r.width*(innerWidth<=520?.26:.31),b=r.height/2,dx=x-a,dy=y-b,d=Math.hypot(dx,dy);s.style.setProperty('--x',x/r.width*100+'%');s.style.setProperty('--y',y/r.height*100+'%');s.style.setProperty('--length',d+'px');s.style.setProperty('--angle',Math.atan2(dy,dx)+'rad');s.style.setProperty('--strength',Math.max(0,1-d/Math.max(260,r.width*.4)));met=d<Math.min(90,r.width*.15);s.classList.toggle('met',met);h.textContent=met?'move away to hear the distance again':'move the echo toward the question · tap to place it'}s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();place(e.clientX-r.left,e.clientY-r.top)});s.addEventListener('pointerdown',e=>{const r=s.getBoundingClientRect();place(e.clientX-r.left,e.clientY-r.top)});s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const r=s.getBoundingClientRect();place(r.width*(met?.76:innerWidth<=520?.26:.31),r.height/2)}})})();
+</script>
+</section>
