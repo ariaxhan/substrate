@@ -1,0 +1,30 @@
+<section data-date='2026-12-25' data-type='morning'>
+<style>
+section[data-date='2026-12-25']{--light:0;position:relative;box-sizing:border-box;min-height:100svh;padding:clamp(24px,5vw,70px);overflow:hidden;background:#f4eee4;color:#302c3c;font-family:Georgia,serif;isolation:isolate;cursor:pointer;transition:background 1.2s}
+section[data-date='2026-12-25']::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 48% at 51% 82%,#ffd59e 0%,#f8e7d3 55%,transparent 100%);opacity:var(--light);transition:opacity 1.3s;z-index:-1;pointer-events:none}
+.d-page{position:relative;max-width:760px;min-height:calc(100svh - clamp(48px,10vw,140px));margin:auto;display:flex;flex-direction:column}
+.d-head{display:flex;justify-content:space-between;align-items:baseline;gap:1em;font:11px/1.4 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;color:#69616a}
+.d-title{margin:auto 0 4vh;font:italic clamp(58px,12vw,142px)/.9 Georgia,serif;letter-spacing:-.075em;font-weight:400;transition:color .8s}
+.d-title span{display:block;margin-left:clamp(12px,8vw,90px)}
+.d-lines{width:100%;margin:0 0 auto;padding:0;list-style:none;counter-reset:line}
+.d-lines li{position:relative;height:clamp(27px,4.2vh,43px);border-bottom:1px solid #4037433d;box-sizing:border-box;font:italic clamp(18px,2.8vw,27px)/1 Georgia,serif;color:#a44238;transition:border-color .8s}
+.d-lines li::before{counter-increment:line;content:counter(line,decimal-leading-zero);position:absolute;bottom:5px;left:0;font:9px ui-monospace,monospace;color:#a39a9d}
+.d-lines li span{position:absolute;bottom:2px;left:var(--x);opacity:0;transform:translateY(8px);transition:opacity .9s,transform .9s}
+.d-lines li.open span{opacity:1;transform:translateY(0)}
+.d-lines li.open{border-color:#b959428c}
+.d-foot{display:flex;justify-content:space-between;align-items:baseline;gap:1em;margin-top:5vh;font:11px/1.4 ui-monospace,monospace;text-transform:uppercase;color:#69616a}
+.d-foot button{border:0;background:none;padding:8px 0;color:#a44238;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+.d-foot button:focus-visible{outline:2px solid #a44238;outline-offset:4px}
+@media(max-width:500px){.d-title{margin-top:8vh}.d-lines li{height:4.4vh}.d-head,.d-foot{font-size:9px}}
+@media(prefers-reduced-motion:reduce){section[data-date='2026-12-25'],section[data-date='2026-12-25']::before,.d-lines li,.d-lines li span{transition:none}}
+</style>
+<div class='d-page'>
+<div class='d-head'><span>25 · XII · 2026</span><span>page 01 / ∞</span></div>
+<h1 class='d-title'>not<span>yet.</span></h1>
+<ol class='d-lines' aria-label='Possibilities for today'></ol>
+<div class='d-foot'><span class='d-count'>0 of 12 possible lines</span><button type='button'>touch the blank</button></div>
+</div>
+<script>
+(()=>{const s=document.currentScript.closest('section'),list=s.querySelector('.d-lines'),count=s.querySelector('.d-count'),button=s.querySelector('button'),title=s.querySelector('.d-title');const words=['open','listen','wander','stay','risk','make','rest','notice','offer','change','return','begin'];let n=0;const rows=words.map((word,i)=>{const li=document.createElement('li'),span=document.createElement('span');li.style.setProperty('--x',`${15+(i*37%63)}%`);span.textContent=word;li.append(span);list.append(li);return li});function reveal(){if(n===rows.length){rows.forEach(r=>r.classList.remove('open'));n=0;title.innerHTML='not<span>yet.</span>'}else{rows[(n*5)%rows.length].classList.add('open');n++;if(n===1)title.innerHTML='and<span>yet.</span>';if(n===rows.length)title.innerHTML='now<span>what?</span>'}s.style.setProperty('--light',n/rows.length);count.textContent=`${n} of 12 possible lines`;button.textContent=n===rows.length?'begin again':'touch the blank'}s.addEventListener('click',reveal);button.addEventListener('click',e=>e.stopPropagation());button.addEventListener('click',reveal)})();
+</script>
+</section>
