@@ -1,0 +1,21 @@
+<section data-date='2026-12-26' data-type='digest'>
+<style>
+section[data-date='2026-12-26'][data-type='digest']{--ink:#202c4b;position:relative;display:block;min-height:540px;height:82svh;overflow:hidden;isolation:isolate;background:#f3eee4;color:var(--ink);font-family:Arial,Helvetica,sans-serif;cursor:crosshair;touch-action:manipulation}
+section[data-date='2026-12-26'][data-type='digest'] *{box-sizing:border-box}
+section[data-date='2026-12-26'][data-type='digest']:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 31px,#202c4b08 32px),linear-gradient(125deg,#fff9ed,#e8e4da 70%,#dcdce1);pointer-events:none}
+section[data-date='2026-12-26'][data-type='digest'] .top{position:absolute;z-index:2;top:7%;left:8%;right:8%;display:flex;justify-content:space-between;gap:1em;font:10px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.16em;text-transform:uppercase}
+section[data-date='2026-12-26'][data-type='digest'] .field{position:absolute;inset:17% 8% 19%;border-top:1px solid #202c4b35;border-bottom:1px solid #202c4b35}
+section[data-date='2026-12-26'][data-type='digest'] .grain{position:absolute;width:3px;height:3px;border-radius:50%;background:#b24d37;opacity:.32;transition:opacity 1s}
+section[data-date='2026-12-26'][data-type='digest'] .word{position:absolute;z-index:1;white-space:nowrap;font:clamp(16px,2.9vw,35px)/1 Georgia,serif;font-style:italic;letter-spacing:-.035em;transform:translate(-50%,-50%) rotate(var(--tilt));transition:left 1.25s,top 1.25s,transform 1.25s,color 1.25s;user-select:none}
+section[data-date='2026-12-26'][data-type='digest'] .foot{position:absolute;bottom:7%;left:8%;right:8%;display:flex;justify-content:space-between;align-items:end;gap:1em}
+section[data-date='2026-12-26'][data-type='digest'] .hint{margin:0;color:#566076;font:11px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.04em}
+section[data-date='2026-12-26'][data-type='digest'] .count{font:clamp(37px,7vw,88px)/.8 Arial,Helvetica,sans-serif;letter-spacing:-.08em;color:#b24d37}
+@media(max-width:550px){section[data-date='2026-12-26'][data-type='digest'] .field{inset:18% 5% 20%}section[data-date='2026-12-26'][data-type='digest'] .word{font-size:clamp(14px,4vw,23px)}}
+</style>
+<div class='top'><span>an arrangement of evidence</span><span>26 / 12 / 26</span></div>
+<div class='field' aria-live='polite'></div>
+<div class='foot'><p class='hint'>touch anywhere · each mark changes the others</p><span class='count'>00</span></div>
+<script>
+(()=>{const s=document.querySelector("section[data-date='2026-12-26'][data-type='digest']"),f=s.querySelector('.field'),q=s.querySelector('.count'),h=s.querySelector('.hint');if(!f)return;const words=['one thing','beside another','is only near','until a third','makes a direction','and a fourth','makes a place','where the scattered','can hold still','long enough','to be called','a pattern'];const grains=[];let n=0,seed=26;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}for(let i=0;i<90;i++){let e=document.createElement('i');e.className='grain';e.style.left=rand()*100+'%';e.style.top=rand()*100+'%';f.append(e);grains.push(e)}function settle(){const a=[...f.querySelectorAll('.word')];a.forEach((e,i)=>{e.style.left=(i%2?54:3)+'%';e.style.top=(8+i*7.6)+'%';e.style.transform='translate(0,-50%) rotate(0deg)';e.style.color=i<n-1?'#202c4b':'#b24d37'});grains.forEach((e,i)=>{e.style.opacity=i<n*7?'0':'.32';e.style.transform=i<n*7?'scale(0)':'scale(1)'})}s.addEventListener('pointerdown',e=>{if(n>=words.length)return;const r=f.getBoundingClientRect(),x=Math.max(6,Math.min(94,(e.clientX-r.left)/r.width*100)),y=Math.max(5,Math.min(95,(e.clientY-r.top)/r.height*100));let w=document.createElement('span');w.className='word';w.textContent=words[n];w.style.left=x+'%';w.style.top=y+'%';w.style.setProperty('--tilt',((rand()-.5)*42)+'deg');f.append(w);n++;q.textContent=String(n).padStart(2,'0');if(n===words.length)h.textContent='the pattern was here only after we made it';setTimeout(settle,90)})})();
+</script>
+</section>
