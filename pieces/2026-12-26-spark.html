@@ -1,0 +1,38 @@
+<section data-date='2026-12-26' data-type='spark'>
+<style>
+.meet{height:380px;position:relative;overflow:hidden;background:#101629;color:#f7f0da;font-family:Georgia,serif;cursor:crosshair;touch-action:manipulation}
+.meet *{box-sizing:border-box}
+.meet:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#293047 0%,transparent 60%);pointer-events:none}
+.meet .top,.meet .hint{position:absolute;left:5%;right:5%;font:10px/1.5 ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:#b5bac9}
+.meet .top{top:22px;display:flex;justify-content:space-between}
+.meet .hint{bottom:20px;text-align:center}
+.meet .stage{position:absolute;inset:60px 5% 58px;border-top:1px solid #727b913b;border-bottom:1px solid #727b913b}
+.meet .axis{position:absolute;top:50%;left:50%;height:100%;border-left:1px dashed #f7f0da40;transform:translateY(-50%)}
+.meet .word{position:absolute;top:42%;font-size:clamp(28px,6vw,68px);white-space:nowrap;line-height:1;transform:translate(-50%,-50%);will-change:left;transition:opacity .35s}
+.meet .a{color:#ef9c76}.meet .b{color:#8fcee3}
+.meet .result{position:absolute;top:68%;left:0;width:100%;text-align:center;font-size:clamp(17px,3vw,30px);font-style:italic;opacity:0;transform:translateY(12px);transition:opacity .7s,transform .7s;padding:0 12px}
+.meet .result.show{opacity:1;transform:translateY(0)}
+.meet .flash{position:absolute;left:50%;top:42%;width:8px;height:8px;border-radius:50%;background:#fff6d4;transform:translate(-50%,-50%) scale(0);box-shadow:0 0 38px 18px #fff6d470;pointer-events:none}
+.meet .flash.burst{animation:burst .7s ease-out}
+@keyframes burst{25%{transform:translate(-50%,-50%) scale(8);opacity:1}100%{transform:translate(-50%,-50%) scale(18);opacity:0}}
+</style>
+<div class="meet" aria-label="Two words meet and form a new sentence. Move toward the center or click to bring them together.">
+  <div class="top"><span>two bodies</span><span>one sentence</span></div>
+  <div class="stage"><div class="axis"></div><div class="word a"></div><div class="word b"></div><div class="flash"></div><div class="result" aria-live="polite"></div></div>
+  <div class="hint">move toward the seam · click to collide</div>
+</div>
+<script>
+(()=>{
+const box=document.currentScript.previousElementSibling,stage=box.querySelector('.stage'),a=box.querySelector('.a'),b=box.querySelector('.b'),out=box.querySelector('.result'),flash=box.querySelector('.flash');
+const pairs=[['silence','signal','even silence finds a frequency'],['root','rain','the ground learns the weather'],['map','footstep','a road remembers its walker'],['ember','snow','winter keeps a small fire']];
+let n=0,gap=36,target=36,met=false,hold=0;
+function set(){a.textContent=pairs[n][0];b.textContent=pairs[n][1];out.classList.remove('show');met=false;gap=36;target=36}
+function collide(){if(met)return;met=true;out.textContent=pairs[n][2];out.classList.add('show');flash.classList.remove('burst');void flash.offsetWidth;flash.classList.add('burst');hold=performance.now()+1500}
+function frame(t){gap+=(target-gap)*.11;a.style.left=(50-gap)+'%';b.style.left=(50+gap)+'%';if(!met&&gap<8)collide();if(met&&t>hold){n=(n+1)%pairs.length;set()}requestAnimationFrame(frame)}
+box.addEventListener('pointermove',e=>{if(met)return;let r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;target=36-34*Math.max(0,1-Math.abs(x-.5)*2)});
+box.addEventListener('pointerleave',()=>{if(!met)target=36});
+box.addEventListener('click',()=>{if(!met)target=0;else{n=(n+1)%pairs.length;set();target=0}});
+set();requestAnimationFrame(frame)
+})();
+</script>
+</section>
