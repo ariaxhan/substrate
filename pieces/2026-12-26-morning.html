@@ -1,0 +1,26 @@
+<section data-date='2026-12-26' data-type='morning'>
+<style>
+section[data-date='2026-12-26']{--rise:35%;--veil:1;position:relative;display:block;min-height:100svh;overflow:hidden;isolation:isolate;background:linear-gradient(to bottom,#151e31 0%,#423e58 36%,#bd796c 56%,#f5c28a 70%,#f8ebcd 100%);color:#fff4df;font-family:Georgia,'Times New Roman',serif}
+section[data-date='2026-12-26'] *{box-sizing:border-box}
+section[data-date='2026-12-26'] .sky{position:absolute;inset:0 0 44%;background:linear-gradient(to bottom,rgba(9,18,39,.82),rgba(26,31,56,.62) 55%,rgba(96,46,65,.38));opacity:var(--veil);transition:opacity 1.5s;pointer-events:none}
+section[data-date='2026-12-26'] .sun{position:absolute;left:50%;top:56%;width:min(32vw,260px);aspect-ratio:1;border-radius:50%;background:#ffdfab;box-shadow:0 0 45px 12px #ffd5a488,0 0 140px 55px #ffbe8166;transform:translate(-50%,var(--rise));transition:transform 1.5s;pointer-events:none}
+section[data-date='2026-12-26'] .ground{position:absolute;inset:56% 0 0;background:linear-gradient(to bottom,rgba(255,224,174,.2),#f4e4c8 65%,#f7edda);pointer-events:none}
+section[data-date='2026-12-26'] .ground:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 3.4rem,rgba(89,69,70,.13) calc(3.4rem + 1px));mask-image:linear-gradient(to bottom,transparent,#000 24%)}
+section[data-date='2026-12-26'] .horizon{position:absolute;z-index:2;top:56%;left:0;width:100%;height:1px;background:#fff1ce;box-shadow:0 0 18px 2px #fff1ceaa}
+section[data-date='2026-12-26'] .eyebrow{position:absolute;z-index:3;top:8%;left:8%;margin:0;font:500 .72rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.26em;text-transform:uppercase;opacity:.75}
+section[data-date='2026-12-26'] button{position:absolute;z-index:4;top:calc(56% - 2.3rem);left:50%;transform:translateX(-50%);padding:.6rem 1rem;border:0;background:transparent;color:#fff4df;font:500 .72rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;cursor:pointer;text-shadow:0 1px 8px #503b4c}
+section[data-date='2026-12-26'] button:hover,section[data-date='2026-12-26'] button:focus-visible{letter-spacing:.28em;outline-offset:5px;transition:letter-spacing .4s}
+section[data-date='2026-12-26'] .poem{position:relative;z-index:3;width:min(76vw,780px);margin:0 auto;padding-top:63svh;color:#4b3b41;font-size:clamp(1.25rem,3.4vw,2.6rem);line-height:1.28;font-style:italic}
+section[data-date='2026-12-26'] .poem span{display:block;min-height:1.28em;opacity:0;transform:translateY(.4em);transition:opacity 1.2s,transform 1.2s}
+section[data-date='2026-12-26'] .poem span.lit{opacity:1;transform:translateY(0)}
+section[data-date='2026-12-26'] .poem span:nth-child(2){padding-left:12%}section[data-date='2026-12-26'] .poem span:nth-child(3){padding-left:28%}section[data-date='2026-12-26'] .poem span:nth-child(4){padding-left:43%}
+@media(prefers-reduced-motion:reduce){section[data-date='2026-12-26'] *,section[data-date='2026-12-26'] *:after{transition:none!important}}
+</style>
+<div class="sky"></div><div class="sun"></div><div class="ground"></div><div class="horizon"></div>
+<p class="eyebrow">before the first sentence</p>
+<button type="button" aria-label="Touch the horizon to begin the poem">touch the horizon</button>
+<div class="poem" aria-live="polite"><span>the page</span><span>was never</span><span>empty</span><span>only early.</span></div>
+<script>
+(()=>{const root=document.currentScript.closest('section'),button=root.querySelector('button'),lines=[...root.querySelectorAll('.poem span')];let step=0;button.addEventListener('click',()=>{step=step===4?0:step+1;root.style.setProperty('--rise',35-step*20+'%');root.style.setProperty('--veil',1-step*.17);lines.forEach((line,i)=>line.classList.toggle('lit',i<step));button.textContent=step===4?'begin again':'touch the horizon';});})();
+</script>
+</section>
