@@ -1,0 +1,25 @@
+<section data-date='2026-12-25' data-type='reflection' id='afterlight' tabindex='0' aria-label='A night poem. Tap or press Enter to reveal stars.'>
+<style>
+#afterlight{position:relative;display:grid;place-items:center;min-height:100svh;overflow:hidden;isolation:isolate;cursor:crosshair;touch-action:manipulation;background:radial-gradient(ellipse at 52% 115%,#2b3b51 0%,#101a2b 42%,#070d19 82%);color:#ede6d5}
+#afterlight *{box-sizing:border-box}
+#afterlight svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#afterlight .poem{position:relative;z-index:2;width:min(82vw,680px);pointer-events:none;text-align:center}
+#afterlight .small{display:block;font:10px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.35em;text-transform:uppercase;color:#a8bac5}
+#afterlight .line{display:block;margin:1.1em 0 .9em;font:italic clamp(2.8rem,8vw,7rem)/.98 Georgia,'Times New Roman',serif;letter-spacing:-.07em;text-wrap:balance;text-shadow:0 2px 30px #07101b}
+#afterlight .line em{font-weight:normal;color:#d9bda4}
+#afterlight .end{opacity:0;transition:opacity 3s;font:italic clamp(1rem,2vw,1.35rem)/1.5 Georgia,serif;color:#c9d6dc}
+#afterlight[data-rest] .end{opacity:1}
+#afterlight .hint{position:absolute;bottom:4vh;left:0;width:100%;text-align:center;pointer-events:none;font:10px ui-monospace,SFMono-Regular,monospace;letter-spacing:.22em;text-transform:uppercase;color:#8fa5b2;transition:opacity 1.8s}
+#afterlight[data-touched] .hint{opacity:0}
+#afterlight .star{position:absolute;z-index:1;width:4px;height:4px;border-radius:50%;background:#fff4dc;box-shadow:0 0 9px 3px #e9d6b58c,0 0 28px 8px #abc7da3b;transform:translate(-50%,-50%) scale(0);animation:afterlight-bloom 2s ease-out forwards;pointer-events:none}
+#afterlight .star:nth-of-type(3n){width:2px;height:2px;background:#bde1e5}
+@keyframes afterlight-bloom{60%{transform:translate(-50%,-50%) scale(1.6)}100%{transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){#afterlight .star{animation:none;transform:translate(-50%,-50%)}#afterlight .end,#afterlight .hint{transition:none}}
+</style>
+<svg aria-hidden='true'><g fill='none' stroke='#bed5df' stroke-opacity='.19' stroke-width='.7'></g></svg>
+<div class='poem'><span class='small'>after the last hour</span><span class='line'>the day<br>lets go of<br><em>its edges.</em></span><span class='end'>there is room for the next light.</span></div>
+<span class='hint'>touch the unlit places</span>
+<script>
+(()=>{const s=document.currentScript.closest('section'),g=s.querySelector('g');let last,n=0;function place(x,y){const r=s.getBoundingClientRect(),p={x:Math.max(4,Math.min(x,r.width-4)),y:Math.max(4,Math.min(y,r.height-4))};if(last){const line=document.createElementNS('http://www.w3.org/2000/svg','line');for(const [k,v] of Object.entries({x1:last.x,y1:last.y,x2:p.x,y2:p.y}))line.setAttribute(k,v);g.append(line)}const star=document.createElement('i');star.className='star';star.style.left=p.x+'px';star.style.top=p.y+'px';s.append(star);last=p;s.dataset.touched='';if(++n===5)s.dataset.rest=''}s.addEventListener('click',e=>{const r=s.getBoundingClientRect();place(e.clientX-r.left,e.clientY-r.top)});s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();place(s.clientWidth*(.18+Math.random()*.64),s.clientHeight*(.16+Math.random()*.68))}})})();
+</script>
+</section>
