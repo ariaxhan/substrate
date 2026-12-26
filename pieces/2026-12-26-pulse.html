@@ -1,0 +1,31 @@
+<section data-date='2026-12-26' data-type='pulse'>
+<style>
+section[data-type='pulse']{--point:50%;--tilt:0deg;display:block;position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:#f1eee5;color:#292d36;font-family:Georgia,'Times New Roman',serif}
+section[data-type='pulse'] *{box-sizing:border-box}
+section[data-type='pulse']:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#e9cbb3 0%,#f1eee5 var(--point),#d7dfdc 100%);opacity:.5;transition:background .8s}
+section[data-type='pulse'] .head{position:absolute;top:7%;left:7%;right:7%;display:flex;justify-content:space-between;gap:1em;font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase}
+section[data-type='pulse'] .field{position:absolute;inset:20% 5% 18%;cursor:crosshair;touch-action:manipulation}
+section[data-type='pulse'] .beam{position:absolute;left:7%;right:7%;top:50%;height:1px;background:#393b40;transform:rotate(var(--tilt));transform-origin:var(--point) center;transition:transform .8s}
+section[data-type='pulse'] .beam:before,section[data-type='pulse'] .beam:after{content:'';position:absolute;top:-4px;width:9px;height:9px;border:1px solid #393b40;border-radius:50%;background:#f1eee5}
+section[data-type='pulse'] .beam:before{left:0}section[data-type='pulse'] .beam:after{right:0}
+section[data-type='pulse'] .fulcrum{position:absolute;left:var(--point);top:50%;width:34px;height:34px;padding:0;border:1px solid #393b40;border-radius:50%;background:#f1eee5;color:#292d36;transform:translate(-50%,-50%);transition:left .8s;cursor:pointer;z-index:2}
+section[data-type='pulse'] .fulcrum:after{content:'';position:absolute;left:50%;top:100%;height:min(14vh,100px);border-left:1px solid #393b40}
+section[data-type='pulse'] .fulcrum:hover,section[data-type='pulse'] .fulcrum:focus-visible{background:#292d36;color:#f1eee5;outline-offset:5px}
+section[data-type='pulse'] .word{position:absolute;top:25%;font-size:clamp(2.5rem,9vw,9rem);line-height:1;letter-spacing:-.07em;pointer-events:none}
+section[data-type='pulse'] .past{left:9%}section[data-type='pulse'] .future{right:9%;font-style:italic}
+section[data-type='pulse'] .counts{position:absolute;top:65%;left:9%;right:9%;display:flex;justify-content:space-between;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;pointer-events:none}
+section[data-type='pulse'] .line{position:absolute;bottom:7%;left:7%;right:7%;margin:0;text-align:center;font-size:clamp(1rem,2.3vw,1.6rem);font-style:italic}
+@media(max-width:600px){section[data-type='pulse'] .word{font-size:clamp(2.4rem,12vw,5rem)}section[data-type='pulse'] .past{left:3%}section[data-type='pulse'] .future{right:3%}}
+@media(prefers-reduced-motion:reduce){section[data-type='pulse'] *{transition:none!important}}
+</style>
+<div class="head"><span>halfway</span><span>one day / two directions</span></div>
+<div class="field" aria-label="Touch the line to move the middle of the day">
+<span class="word past">already</span><span class="word future">almost</span>
+<div class="beam"></div><button class="fulcrum" type="button" aria-label="Move the fulcrum"></button>
+<div class="counts"><span class="before">12 hours held</span><span class="after">12 hours open</span></div>
+</div>
+<p class="line" aria-live="polite">the middle is a place we make</p>
+<script>
+(()=>{const s=document.currentScript.closest('section'),f=s.querySelector('.field'),b=s.querySelector('.before'),a=s.querySelector('.after'),line=s.querySelector('.line');let n=12;function move(v){n=Math.max(2,Math.min(22,Math.round(v*24)));s.style.setProperty('--point',n/24*100+'%');s.style.setProperty('--tilt',(12-n)*.65+'deg');b.textContent=n+' hours held';a.textContent=24-n+' hours open';line.textContent=n===12?'the middle is a place we make':'even the middle can move'}f.addEventListener('click',e=>{if(e.target.closest('button')){move(n===12?13:12);return}const r=f.getBoundingClientRect();move((e.clientX-r.left)/r.width)});})();
+</script>
+</section>
