@@ -1,0 +1,27 @@
+<section data-date='2026-12-27' data-type='morning'>
+<style>
+section[data-date='2026-12-27']{--d:0;position:relative;isolation:isolate;display:grid;place-items:center;min-height:100svh;overflow:hidden;background:#101b32;color:#d9d9d5;font-family:Georgia,serif;transition:color 1.4s;background-image:linear-gradient(180deg,#101b32 0%,#36445c 53%,#b57979 100%)}
+section[data-date='2026-12-27']:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#c8d7dd 0%,#f5d9b2 55%,#f8a76f 100%);opacity:var(--d);transition:opacity 1.8s;z-index:-1}
+section[data-date='2026-12-27'] .sun{position:absolute;left:50%;top:61%;width:min(24vw,180px);aspect-ratio:1;border-radius:50%;background:#ffe4b0;box-shadow:0 0 70px 35px #ffcb9855;transform:translate(-50%,calc(100% - var(--d)*180%));opacity:calc(.18 + var(--d)*.82);transition:transform 1.8s,opacity 1.8s}
+section[data-date='2026-12-27'] .horizon{position:absolute;left:0;right:0;top:69%;height:1px;background:currentColor;opacity:.55}
+section[data-date='2026-12-27'] .page{width:min(82vw,530px);margin-top:-12vh;z-index:1}
+section[data-date='2026-12-27'] .small{font:11px monospace;letter-spacing:.24em;text-transform:uppercase;opacity:.75}
+section[data-date='2026-12-27'] .lines{margin-top:clamp(30px,7vh,70px)}
+section[data-date='2026-12-27'] .line{height:clamp(38px,6vh,58px);border-bottom:1px solid currentColor;position:relative;opacity:.5}
+section[data-date='2026-12-27'] .line span{position:absolute;bottom:7px;left:0;font-size:clamp(17px,3vw,27px);font-style:italic;letter-spacing:.02em;opacity:0;transform:translateY(9px);transition:opacity 1s,transform 1s}
+section[data-date='2026-12-27'] .line.written{opacity:1}
+section[data-date='2026-12-27'] .line.written span{opacity:1;transform:none}
+section[data-date='2026-12-27'] button{position:absolute;z-index:2;top:69%;left:50%;transform:translate(-50%,-50%);border:1px solid currentColor;border-radius:50%;width:52px;height:52px;background:#101b32;color:#f6d6b9;font:24px Georgia,serif;cursor:pointer}
+section[data-date='2026-12-27'] button:hover,section[data-date='2026-12-27'] button:focus-visible{scale:1.2;outline:2px solid #ffe4b0}
+section[data-date='2026-12-27'] .hint{position:absolute;top:calc(69% + 38px);font:10px ui-monospace,SFMono-Regular,monospace;letter-spacing:.2em;text-transform:uppercase}
+section[data-date='2026-12-27'] .count{position:absolute;bottom:24px;right:28px;font:11px ui-monospace,SFMono-Regular,monospace;letter-spacing:.2em}
+section[data-date='2026-12-27'].day{color:#543c43}
+section[data-date='2026-12-27'].day button{background:#ffe4b0;color:#543c43}
+</style>
+<div class="sun" aria-hidden="true"></div><div class="horizon" aria-hidden="true"></div>
+<div class="page"><div class="small">before anything is named</div><div class="lines" aria-live="polite"><div class="line"><span></span></div><div class="line"><span></span></div><div class="line"><span></span></div><div class="line"><span></span></div><div class="line"><span></span></div></div></div>
+<button type="button" aria-label="Let in the first light">+</button><div class="hint">touch the horizon</div><div class="count">00 / 05</div>
+<script>
+(()=>{const s=document.currentScript.parentElement,lines=[...s.querySelectorAll('.line')],button=s.querySelector('button'),count=s.querySelector('.count'),beginnings=['a small','the unspoken','some distant','an almost','this tender'],things=['window','color','answer','shore','hour'],actions=['opens','arrives','stirs','becomes possible','waits for us'];let n=0;button.addEventListener('click',()=>{if(n===5){lines.forEach(l=>{l.classList.remove('written');l.firstElementChild.textContent=''});n=0}else{lines[n].firstElementChild.textContent=`${beginnings[(n+Math.floor(Math.random()*5))%5]} ${things[Math.floor(Math.random()*5)]} ${actions[Math.floor(Math.random()*5)]}`;lines[n].classList.add('written');n++}s.style.setProperty('--d',n/5);s.classList.toggle('day',n>2);count.textContent=String(n).padStart(2,'0')+' / 05';button.setAttribute('aria-label',n===5?'Begin again':'Let in more light')})})();
+</script>
+</section>
