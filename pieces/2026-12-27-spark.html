@@ -1,0 +1,35 @@
+<section data-date='2026-12-27' data-type='spark'>
+<style>
+section[data-date='2026-12-27']{position:relative;display:block;box-sizing:border-box;height:min(76vh,620px);min-height:390px;overflow:hidden;background:#f5f0e6;color:#24283c;font-family:Georgia,serif;cursor:crosshair;touch-action:none}
+section[data-date='2026-12-27'] *{box-sizing:border-box}
+section[data-date='2026-12-27'] .head{position:absolute;top:7%;left:7%;font:11px/1.6 monospace;letter-spacing:.18em;text-transform:uppercase;color:#746d6b}
+section[data-date='2026-12-27'] .orb{position:absolute;top:49%;width:clamp(106px,20vw,180px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;transform:translate(-50%,-50%);font-size:clamp(20px,3vw,31px);font-style:italic;user-select:none;transition:box-shadow .4s,background .4s}
+section[data-date='2026-12-27'] .a{left:27%;border:1px solid #3358ae;color:#3358ae;z-index:2}
+section[data-date='2026-12-27'] .b{left:73%;border:1px solid #bc5a44;color:#bc5a44}
+section[data-date='2026-12-27'] .line{position:absolute;left:50%;top:49%;width:24%;height:1px;background:#c9beb2;transform:translate(-50%,-50%);pointer-events:none}
+section[data-date='2026-12-27'] .poem{position:absolute;bottom:13%;left:7%;right:7%;min-height:3em;text-align:center;font-size:clamp(19px,3vw,30px);line-height:1.35;opacity:0;transition:opacity .6s}
+section[data-date='2026-12-27'] .hint{position:absolute;bottom:5%;left:7%;right:7%;text-align:center;font:10px monospace;letter-spacing:.11em;color:#746d6b}
+section[data-date='2026-12-27'].met .a{background:#3358ae;color:#f5f0e6;box-shadow:0 0 0 13px #3358ae16}
+section[data-date='2026-12-27'].met .b{background:#bc5a44;color:#f5f0e6;box-shadow:0 0 0 13px #bc5a4416}
+section[data-date='2026-12-27'].met .poem{opacity:1}
+</style>
+<div class="head">A small experiment in contact<br>01 / 02</div>
+<div class="line"></div><div class="orb a">rain</div><div class="orb b">glass</div>
+<div class="poem" aria-live="polite"></div><div class="hint">move rain into glass · click to meet again</div>
+<script>
+(()=>{
+const s=document.currentScript.closest('section'),a=s.querySelector('.a'),b=s.querySelector('.b'),p=s.querySelector('.poem'),h=s.querySelector('.hint');
+const left=['rain','salt','silence','light','dust'],right=['glass','skin','stone','night','paper'];
+const third=['a window','a shoreline','a monument','a dawn','an archive'];
+let n=0,met=false;
+function place(x,y){const r=s.getBoundingClientRect(),bx=b.getBoundingClientRect(),cx=bx.left+bx.width/2,cy=bx.top+bx.height/2;
+x=Math.max(55,Math.min(r.width-55,x));y=Math.max(70,Math.min(r.height-95,y));
+a.style.left=x+'px';a.style.top=y+'px';
+if(!met&&Math.hypot(x+r.left-cx,y+r.top-cy)<Math.min(a.offsetWidth,b.offsetWidth)*.68){
+met=true;s.classList.add('met');p.innerHTML=left[n]+' touches '+right[n]+'<br>and together they become '+third[n]+'.';h.textContent='click to begin another meeting';
+}}
+s.addEventListener('pointermove',e=>{if(!met){let r=s.getBoundingClientRect();place(e.clientX-r.left,e.clientY-r.top)}});
+s.addEventListener('click',()=>{if(met){n=(n+1)%left.length;met=false;s.classList.remove('met');a.textContent=left[n];b.textContent=right[n];p.textContent='';h.textContent='move '+left[n]+' into '+right[n]+' · click to meet';a.style.left='27%';a.style.top='49%'}else{let r=s.getBoundingClientRect();place(r.width*.73,r.height*.49)}});
+})();
+</script>
+</section>
