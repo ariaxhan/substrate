@@ -1,0 +1,27 @@
+<section data-date='2026-12-26' data-type='reflection' id='nightfall' tabindex='0' aria-label='Night poem. Tap the sky or press Enter to release a star.'>
+<style>
+#nightfall{position:relative;display:grid;place-items:center;min-height:100svh;overflow:hidden;isolation:isolate;cursor:crosshair;touch-action:manipulation;background:radial-gradient(ellipse at 50% 110%,#473440 0%,#1b1a2a 43%,#080e1c 85%);color:#f4e9d9}
+#nightfall *{box-sizing:border-box}
+#nightfall:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,#d69a7620);pointer-events:none}
+#nightfall .verse{position:relative;z-index:2;margin-top:-4vh;text-align:center;pointer-events:none}
+#nightfall .verse b{display:block;font:400 clamp(3.3rem,10vw,9rem)/.96 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.085em;text-wrap:balance}
+#nightfall .verse b span{display:block}
+#nightfall .verse i{display:block;margin-top:2.8em;font:italic clamp(1rem,2vw,1.5rem)/1.4 'Times New Roman',serif;color:#d7bdad;letter-spacing:.025em}
+#nightfall .rest{opacity:0;transition:opacity 2.5s}
+#nightfall[data-done] .rest{opacity:1}
+#nightfall .ledger{position:absolute;bottom:8vh;left:0;width:100%;text-align:center;font:11px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.7em;color:#baa6a2;user-select:none}
+#nightfall .ledger span{display:inline-block;transition:opacity 1.3s,transform 1.3s}
+#nightfall .ledger span.gone{opacity:0;transform:translateY(-1.5em)}
+#nightfall .hint{position:absolute;bottom:3vh;left:0;width:100%;text-align:center;font:10px ui-monospace,SFMono-Regular,monospace;letter-spacing:.2em;color:#9c999e;transition:opacity 1s}
+#nightfall[data-started] .hint{opacity:0}
+#nightfall .star{position:absolute;z-index:1;width:3px;height:3px;border-radius:50%;background:#ffeccc;box-shadow:0 0 10px 3px #eac6a080,0 0 28px 7px #d6b7d437;transform:translate(-50%,-50%) scale(0);animation:nightfall-light 2.2s ease-out forwards;pointer-events:none}
+@keyframes nightfall-light{65%{transform:translate(-50%,-50%) scale(1.8)}100%{transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){#nightfall .star{animation:none;transform:translate(-50%,-50%)}#nightfall .ledger span,#nightfall .rest,#nightfall .hint{transition:none}}
+</style>
+<div class='verse'><b><span>the day</span><span>has stopped</span><span>asking.</span></b><i class='rest'>now, even the dark can rest.</i></div>
+<div class='ledger' aria-hidden='true'><span>│</span><span>│</span><span>│</span><span>│</span><span>│</span><span>│</span></div>
+<div class='hint' aria-hidden='true'>release what remains</div>
+<script>
+(()=>{const s=document.currentScript.closest('section'),marks=[...s.querySelectorAll('.ledger span')];let n=0;function release(x,y){const r=s.getBoundingClientRect(),star=document.createElement('i');star.className='star';star.style.left=Math.max(5,Math.min(x,r.width-5))+'px';star.style.top=Math.max(5,Math.min(y,r.height-5))+'px';s.append(star);s.dataset.started='';if(n<marks.length){marks[n++].className='gone';if(n===marks.length)s.dataset.done=''}}s.addEventListener('click',e=>{const r=s.getBoundingClientRect();release(e.clientX-r.left,e.clientY-r.top)});s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();release(s.clientWidth*(.18+Math.random()*.64),s.clientHeight*(.12+Math.random()*.55))}})})();
+</script>
+</section>
