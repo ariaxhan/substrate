@@ -1,0 +1,20 @@
+<section data-date='2026-12-27' data-type='digest' aria-label='A place to begin: tap to let knowledge gather'>
+<style>
+section[data-date='2026-12-27']{position:relative;display:block;min-height:520px;height:100vh;overflow:hidden;cursor:crosshair;touch-action:manipulation;background:radial-gradient(circle at 49% 43%,#fffdf4 0,#f4eddd 70%,#e9dfcc 100%);color:#283650;font-family:Georgia,serif;user-select:none}
+section[data-date='2026-12-27'] *{box-sizing:border-box}
+section[data-date='2026-12-27'] canvas{position:absolute;inset:0;width:100%;height:100%}
+section[data-date='2026-12-27'] .top{position:absolute;top:clamp(20px,4vw,56px);left:clamp(22px,5vw,72px);right:22px;display:flex;justify-content:space-between;gap:1em;align-items:start;pointer-events:none}
+section[data-date='2026-12-27'] .title{font-size:clamp(22px,3.4vw,47px);font-weight:normal;letter-spacing:-.06em;line-height:1;margin:0}
+section[data-date='2026-12-27'] .count{font:10px/1.5 'Courier New',monospace;letter-spacing:.16em;color:#967c68;text-align:right;white-space:nowrap}
+section[data-date='2026-12-27'] .foot{position:absolute;bottom:clamp(26px,5vw,62px);left:clamp(22px,5vw,72px);right:clamp(22px,5vw,72px);border-top:1px solid #c7bca9;padding-top:13px;display:flex;justify-content:space-between;gap:20px;align-items:start;pointer-events:none}
+section[data-date='2026-12-27'] .verse{font-size:clamp(17px,2.3vw,29px);font-style:italic;letter-spacing:-.035em;line-height:1.1}
+section[data-date='2026-12-27'] .hint{font:10px/1.5 'Courier New',monospace;letter-spacing:.12em;text-transform:uppercase;color:#967c68;text-align:right;max-width:150px}
+@media(max-width:520px){section[data-date='2026-12-27'] .top{display:block}section[data-date='2026-12-27'] .count{text-align:left;margin-top:10px}section[data-date='2026-12-27'] .foot{align-items:end}.hint{max-width:90px}}
+</style>
+<canvas aria-hidden='true'></canvas>
+<div class='top'><h2 class='title'>a place to begin</h2><span class='count'>OBSERVATIONS<br><b>000</b></span></div>
+<div class='foot'><span class='verse' aria-live='polite'>one thing, alone</span><span class='hint'>touch the field<br>leave a trace</span></div>
+<script>
+(()=>{const s=document.currentScript.closest('section'),c=s.querySelector('canvas'),x=c.getContext('2d'),b=s.querySelector('b'),v=s.querySelector('.verse');let p=[],w,h,d=1;const lines=['one thing, alone','two things, a distance','three things, a shape','a shape remembers','the distance becomes a path','the path becomes a place'];function size(){let r=s.getBoundingClientRect();w=r.width;h=r.height;d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);draw()}function draw(){x.clearRect(0,0,w,h);let n=p.length,edge=Math.min(w,h)*.42;for(let i=0;i<n;i++){let a=p[i],near=p.slice(0,i).map((q,j)=>({q,j,z:Math.hypot(a.x-q.x,a.y-q.y)})).filter(t=>t.z<edge).sort((u,v)=>u.z-v.z).slice(0,2);if(near.length===2){x.beginPath();x.moveTo(a.x,a.y);near.forEach(t=>x.lineTo(t.q.x,t.q.y));x.closePath();x.fillStyle='rgba(193,109,73,.045)';x.fill()}near.forEach(t=>{x.beginPath();x.moveTo(a.x,a.y);x.lineTo(t.q.x,t.q.y);x.strokeStyle='rgba(62,83,105,'+(.17+.46*(1-t.z/edge))+')';x.lineWidth=.7;x.stroke()})}p.forEach((a,i)=>{x.beginPath();x.arc(a.x,a.y,i===n-1?4:2.6,0,7);x.fillStyle=i===n-1?'#ba6548':'#32475d';x.fill();x.beginPath();x.arc(a.x,a.y,12,0,7);x.strokeStyle='rgba(186,101,72,.18)';x.lineWidth=.7;x.stroke();if(i===n-1){x.fillStyle='#9c8c7c';x.font='10px Courier New';x.fillText(String(n).padStart(2,'0'),a.x+12,a.y-12)}})}s.addEventListener('click',e=>{let r=s.getBoundingClientRect(),a={x:e.clientX-r.left,y:e.clientY-r.top};if(a.y<110||a.y>h-95)return;p.push(a);b.textContent=String(p.length).padStart(3,'0');v.textContent=lines[Math.min(p.length-1,lines.length-1)];draw()});new ResizeObserver(size).observe(s);size()})();
+</script>
+</section>
