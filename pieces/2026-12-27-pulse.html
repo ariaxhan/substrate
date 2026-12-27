@@ -1,0 +1,36 @@
+<section data-date='2026-12-27' data-type='pulse' class='mid'>
+<style>
+.mid{position:relative;isolation:isolate;display:grid;place-items:center;min-height:100svh;overflow:hidden;background:radial-gradient(circle,#302639,#10131b);color:#eee7d7;font-family:Georgia,serif}
+.mid *{box-sizing:border-box}
+.mid .halves{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;pointer-events:none}
+.mid .half{display:grid;place-items:center;overflow:hidden}
+.mid .half:first-child{background:linear-gradient(90deg,#a56a7150,transparent);border-right:1px solid #e9dfc63c}
+.mid .half:last-child{background:linear-gradient(270deg,#b7c68e30,transparent)}
+.mid .large{font-size:clamp(6rem,23vw,23rem);line-height:1;letter-spacing:-.09em;opacity:.08;transition:opacity 1s}
+.mid.awake .large{opacity:.22}
+.mid .edge{position:absolute;left:7%;right:7%;display:flex;justify-content:space-between;gap:1em;font:10px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:#c2baaf}
+.mid .top{top:7%}.mid .bottom{bottom:7%}
+.mid .axis{position:absolute;top:50%;left:7%;right:7%;height:1px;background:linear-gradient(90deg,transparent,#e9dfc680 50%,transparent);pointer-events:none}
+.mid .axis:before,.mid .axis:after{content:'';position:absolute;top:-4px;width:9px;height:9px;border-radius:50%;background:#e9dfc6}
+.mid .axis:before{left:0}.mid .axis:after{right:0}
+.mid button{position:relative;z-index:2;width:min(42vw,300px);aspect-ratio:1;border:1px solid #e9dfc67d;border-radius:50%;background:#1c1b27;color:#f4edda;box-shadow:0 0 0 12px #1c1b2799;cursor:pointer;font:italic clamp(2rem,5vw,4rem) Georgia,serif;transition:background .5s,box-shadow .5s}
+.mid button:hover,.mid button:focus-visible{background:#383041;box-shadow:0 0 0 12px #1c1b2799,0 0 50px #c1bd9b45;outline:1px solid #f4edda;outline-offset:17px}
+.mid .ring{position:absolute;left:50%;top:50%;width:10px;aspect-ratio:1;border:1px solid #d6ceae;border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:1}
+.mid .ring.go{animation:spread 2.5s ease-out forwards;animation-delay:var(--delay)}
+@keyframes spread{5%{opacity:.6}100%{opacity:0;transform:translate(-50%,-50%) scale(var(--reach))}}
+.mid .verse{position:absolute;top:calc(50% + min(23vw,170px));left:5%;right:5%;text-align:center;font-size:clamp(1rem,2.5vw,1.5rem);font-style:italic;letter-spacing:.03em;color:#e2dccb;opacity:.7;transition:opacity .8s}
+.mid.awake .verse{opacity:1}
+@media(max-width:600px){.mid button{width:48vw}.mid .verse{top:calc(50% + 29vw)}.mid .edge{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.mid .ring.go{animation:none}.mid *{transition:none!important}}
+</style>
+<div class="halves" aria-hidden="true"><div class="half"><span class="large">12</span></div><div class="half"><span class="large">12</span></div></div>
+<div class="edge top"><span>what has passed</span><span>what may come</span></div>
+<div class="axis" aria-hidden="true"></div>
+<span class="ring" style="--delay:0s;--reach:85"></span><span class="ring" style="--delay:.25s;--reach:105"></span><span class="ring" style="--delay:.5s;--reach:125"></span>
+<button type="button" aria-label="Touch the middle of the day">between</button>
+<p class="verse" aria-live="polite">the day balances on a word</p>
+<div class="edge bottom"><span>twelve hours</span><span>twelve hours</span></div>
+<script>
+(()=>{const s=document.currentScript.closest('section'),c=s.querySelector('button'),v=s.querySelector('.verse'),rings=[...s.querySelectorAll('.ring')];let n=0;function ripple(){s.classList.add('awake');v.textContent=['neither side can keep the light','for a moment, both are true','the middle has no memory'][n++%3];rings.forEach(r=>{r.classList.remove('go');void r.offsetWidth;r.classList.add('go')})}c.addEventListener('mouseenter',ripple);c.addEventListener('click',ripple)})();
+</script>
+</section>
