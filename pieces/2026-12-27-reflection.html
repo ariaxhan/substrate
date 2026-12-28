@@ -1,0 +1,26 @@
+<section data-date='2026-12-27' data-type='reflection' id='afterlight' tabindex='0' aria-label='A night poem. Tap anywhere, or press Enter, to leave a star.'>
+<style>
+#afterlight{position:relative;display:grid;place-items:center;min-height:100svh;overflow:hidden;isolation:isolate;cursor:crosshair;touch-action:manipulation;background:radial-gradient(ellipse at 48% 115%,#343b56 0%,#151b30 43%,#070d1c 90%);color:#e9e5df}
+#afterlight *{box-sizing:border-box}
+#afterlight:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 51px,#d6d7e006 52px 53px);pointer-events:none}
+#afterlight .poem{position:relative;z-index:2;width:min(88%,720px);margin-top:-3vh;text-align:center;pointer-events:none}
+#afterlight .poem p{margin:0;font:italic 400 clamp(2.7rem,8vw,6.8rem)/1.02 Georgia,'Times New Roman',serif;letter-spacing:-.055em}
+#afterlight .poem p span{display:block}
+#afterlight .poem small{display:block;margin-top:3rem;font:400 clamp(.7rem,1.5vw,.85rem)/1.7 ui-monospace,SFMono-Regular,monospace;letter-spacing:.2em;text-transform:uppercase;color:#b5b9c5}
+#afterlight .horizon{position:absolute;left:8%;right:8%;bottom:15%;height:1px;background:linear-gradient(90deg,transparent,#9ca4bd45,transparent);pointer-events:none}
+#afterlight .horizon:after{content:'the next page can wait';position:absolute;top:1.7rem;left:0;width:100%;text-align:center;font:italic .9rem Georgia,serif;letter-spacing:.06em;color:#b9b7c2;opacity:0;transition:opacity 2s}
+#afterlight[data-lit] .horizon:after{opacity:1}
+#afterlight .star{position:absolute;z-index:1;left:0;top:0;width:3px;height:3px;border-radius:50%;background:#fff4db;box-shadow:0 0 9px 2px #fff4dba6,0 0 32px 8px #a8b9eb36;transform:translate(-50%,-50%) scale(0);animation:afterlight-arrive 1.8s ease-out forwards;pointer-events:none}
+#afterlight .star:after{content:'';position:absolute;inset:-7px;border-radius:50%;border:1px solid #fff4db34;animation:afterlight-ring 1.8s ease-out forwards}
+#afterlight .hint{position:absolute;bottom:4%;width:100%;text-align:center;font:10px ui-monospace,SFMono-Regular,monospace;letter-spacing:.22em;color:#a4aaba;transition:opacity 1s;pointer-events:none}
+#afterlight[data-lit] .hint{opacity:0}
+@keyframes afterlight-arrive{60%{transform:translate(-50%,-50%) scale(1.6)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes afterlight-ring{to{transform:scale(2);opacity:0}}
+@media(prefers-reduced-motion:reduce){#afterlight .star{animation:none;transform:translate(-50%,-50%)}#afterlight .star:after{display:none}#afterlight .horizon:after,#afterlight .hint{transition:none}}
+</style>
+<div class='poem'><p><span>the day</span><span>sets down its name.</span></p><small>nothing more is asked of it</small></div>
+<div class='horizon' aria-hidden='true'></div><div class='hint' aria-hidden='true'>touch the quiet</div>
+<script>
+(()=>{const sky=document.currentScript.closest('section');function light(x,y){const star=document.createElement('i');star.className='star';star.style.left=x+'px';star.style.top=y+'px';sky.append(star);sky.dataset.lit='';}sky.addEventListener('click',e=>{const r=sky.getBoundingClientRect();light(e.clientX-r.left,e.clientY-r.top)});sky.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();light(sky.clientWidth*(.15+Math.random()*.7),sky.clientHeight*(.12+Math.random()*.55))}})})();
+</script>
+</section>
