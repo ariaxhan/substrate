@@ -1,0 +1,29 @@
+<section data-date='2026-12-29' data-type='digest'>
+<style>
+.sediment{height:100vh;min-height:420px;position:relative;overflow:hidden;background:#f1ebdc;color:#302a29;cursor:crosshair;touch-action:manipulation;font-family:Georgia,serif}
+.sediment svg{position:absolute;inset:0;width:100%;height:100%}
+.sediment header{position:absolute;top:7%;left:7%;pointer-events:none;z-index:1}
+.sediment h2{font:clamp(34px,5vw,76px)/.93 Georgia,serif;letter-spacing:-.06em;margin:0}
+.sediment h2 em{color:#9c5546;font-weight:normal}
+.sediment footer{position:absolute;bottom:6%;left:7%;right:7%;display:flex;justify-content:space-between;gap:1em;pointer-events:none;font:10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#756b63}
+.sediment .whisper{position:absolute;right:7%;top:9%;max-width:13em;text-align:right;font:italic clamp(15px,2vw,22px)/1.3 Georgia,serif;color:#9c5546;pointer-events:none}
+</style>
+<div class="sediment" role="button" tabindex="0" aria-label="Tap or press Enter to add a mark to the growing lattice"><svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><header><h2>the dust<br><em>learns</em><br>an alphabet</h2></header><div class="whisper" aria-live="polite">one mark waits for another</div><footer><span>touch the field · leave a trace</span><span class="number">001 / ∞</span></footer></div>
+<script>
+(()=>{const root=document.currentScript.previousElementSibling,svg=root.querySelector('svg'),whisper=root.querySelector('.whisper'),number=root.querySelector('.number'),ns='http://www.w3.org/2000/svg',step=25,held=new Map(),edges=new Set(),filled=new Set();let count=0;
+const key=(x,y)=>x+','+y,words=['between','and','then','we','remember','how','to','hold'];
+function el(tag,attrs,parent=svg){const n=document.createElementNS(ns,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);parent.appendChild(n);return n}
+const planes=el('g',{}),threads=el('g',{}),marks=el('g',{}),speech=el('g',{});
+function place(x,y){const id=key(x,y),p={x,y};held.set(id,p);const X=300+x*step,Y=325+y*step;
+el('circle',{cx:X,cy:Y,r:2.6,fill:'#9c5546'},marks);
+for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const q=held.get(key(x+dx,y+dy));if(!q)continue;const a=[id,key(q.x,q.y)].sort().join(':');if(edges.has(a))continue;edges.add(a);el('line',{x1:X,y1:Y,x2:300+q.x*step,y2:325+q.y*step,stroke:'#765b50','stroke-width':'.75',opacity:'.72'},threads)}
+for(const ox of [-1,0])for(const oy of [-1,0]){const sx=x+ox,sy=y+oy,s=key(sx,sy);if(filled.has(s)||![[0,0],[1,0],[0,1],[1,1]].every(([a,b])=>held.has(key(sx+a,sy+b))))continue;filled.add(s);el('rect',{x:300+sx*step,y:325+sy*step,width:step,height:step,fill:'#b9945a',opacity:'.18'},planes);const t=el('text',{x:300+(sx+.5)*step,y:325+(sy+.62)*step,'text-anchor':'middle','font-size':'6.5','font-family':'Georgia,serif',fill:'#784d42'},speech);t.textContent=words[(filled.size-1)%words.length]}
+count++;number.textContent=String(count).padStart(3,'0')+' / ∞';if(filled.size)whisper.textContent=filled.size<4?'a space remembers its edges':'the empty places have names'}
+place(0,0);
+function grow(clientX,clientY){const box=root.getBoundingClientRect(),scale=Math.min(box.width,box.height)/600,px=(clientX-box.left-box.width/2)/scale,py=(clientY-box.top-box.height/2-25*scale)/scale;let choice,best=Infinity;
+for(const p of held.values())for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=p.x+dx,y=p.y+dy;if(Math.abs(x)>10||Math.abs(y)>10||held.has(key(x,y)))continue;const distance=(x*step-px)**2+(y*step-py)**2;const neighbors=[[1,0],[-1,0],[0,1],[0,-1]].reduce((n,[a,b])=>n+held.has(key(x+a,y+b)),0);const score=distance-neighbors*190;if(score<best){best=score;choice=[x,y]}}
+if(choice)place(...choice)}
+root.addEventListener('pointerdown',e=>grow(e.clientX,e.clientY));root.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const r=root.getBoundingClientRect();grow(r.left+r.width*(.3+Math.random()*.4),r.top+r.height*(.3+Math.random()*.4))}})
+})()
+</script>
+</section>
