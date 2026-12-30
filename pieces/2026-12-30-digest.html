@@ -1,0 +1,40 @@
+<section data-date='2026-12-30' data-type='digest'>
+<style>
+.crystal{position:relative;height:100vh;min-height:440px;overflow:hidden;background:#f4f0e8;color:#233b46;cursor:crosshair;touch-action:manipulation;font-family:Georgia,serif}
+.crystal canvas{position:absolute;inset:0;width:100%;height:100%}
+.crystal .head,.crystal .verse,.crystal .count{position:absolute;pointer-events:none}
+.crystal .head{top:5%;left:6%;font:600 11px/1.5 Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase}
+.crystal .verse{left:6%;bottom:9%;margin:0;font:italic clamp(24px,4vw,54px)/1.1 Georgia,serif;max-width:75%;transition:opacity .3s}
+.crystal .count{right:6%;bottom:9%;font:11px/1.5 Arial,sans-serif;letter-spacing:.16em;text-align:right}
+.crystal .count b{display:block;font:normal 32px/1 Georgia,serif;letter-spacing:0}
+@media(max-width:600px){.crystal .verse{bottom:17%;max-width:88%}.crystal .count{bottom:5%}}
+</style>
+<div class="crystal" aria-label="Tap to add a point to the growing pattern" role="button" tabindex="0"><canvas aria-hidden="true"></canvas><span class="head">a small proof of accumulation</span><p class="verse">nothing knows its shape alone.</p><span class="count"><b>00</b>TOUCH THE FIELD</span></div>
+<script>
+(()=>{
+const root=document.currentScript.previousElementSibling,canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d'),verse=root.querySelector('.verse'),count=root.querySelector('.count b');
+let w,h,dpr,points=[];
+function size(){const box=root.getBoundingClientRect();w=box.width;h=box.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function draw(){
+ctx.clearRect(0,0,w,h);
+const gap=Math.max(36,Math.min(w,h)/12);
+ctx.fillStyle='#dcd7cb';
+for(let y=gap/2;y<h;y+=gap)for(let x=gap/2;x<w;x+=gap){ctx.beginPath();ctx.arc(x,y,.7,0,7);ctx.fill()}
+points.forEach((p,i)=>{
+if(i>1){const [a,b]=p.near;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.closePath();ctx.fillStyle=i%2?'rgba(183,105,71,.13)':'rgba(58,115,119,.12)';ctx.fill()}
+if(i){ctx.strokeStyle='#7c9c99';ctx.lineWidth=1;for(const q of p.near){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
+});
+points.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,4.5,0,7);ctx.fillStyle=i===points.length-1?'#bd6244':'#233b46';ctx.fill();ctx.beginPath();ctx.arc(p.x,p.y,10,0,7);ctx.strokeStyle='rgba(35,59,70,.27)';ctx.stroke()});
+}
+function add(x,y){
+const p={x:Math.max(12,Math.min(w-12,x)),y:Math.max(12,Math.min(h-12,y))};
+p.near=[...points].sort((a,b)=>(a.x-p.x)**2+(a.y-p.y)**2-(b.x-p.x)**2-(b.y-p.y)**2).slice(0,2);
+points.push(p);count.textContent=String(points.length).padStart(2,'0');
+verse.textContent=['nothing knows its shape alone.','one thing, held.','between two: a distance.','three remember an inside.','the field begins to keep its own weather.'][Math.min(points.length,4)];draw();
+}
+root.addEventListener('pointerdown',e=>{const r=root.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top)});
+root.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();add(w*(.25+Math.random()*.5),h*(.2+Math.random()*.55))}});
+new ResizeObserver(size).observe(root);
+})()
+</script>
+</section>
